@@ -144,9 +144,9 @@ export function PortfolioSection() {
 
         <div
           key={category}
-          className="fade-in mt-10 grid grid-cols-2 auto-rows-[110px] gap-2 sm:auto-rows-[140px] md:mt-12 md:grid-cols-4 md:gap-3 lg:auto-rows-[160px]"
+          className="mt-10 grid grid-cols-2 auto-rows-[110px] gap-2 sm:auto-rows-[140px] md:mt-12 md:grid-cols-4 md:gap-3 lg:auto-rows-[160px]"
         >
-          {visibleImages.map((image) => {
+          {visibleImages.map((image, index) => {
             const cols = image.cols ?? 1;
             const rows = image.rows ?? 1;
             const mobileCols = image.mobileCols ?? Math.min(cols, 2);
@@ -157,7 +157,8 @@ export function PortfolioSection() {
                 type="button"
                 onClick={() => setLightboxIndex(visibleImages.indexOf(image))}
                 aria-label={`Abrir fotografia: ${image.alt}`}
-                className={`group relative overflow-hidden bg-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-700 ${COL_CLASS[cols]} ${ROW_CLASS[rows]} ${MOBILE_COL_CLASS[mobileCols]} ${MOBILE_ROW_CLASS[mobileRows]}`}
+                style={{ animationDelay: `${Math.min(index, 12) * 40}ms` }}
+                className={`group grid-item-in relative overflow-hidden bg-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-700 ${COL_CLASS[cols]} ${ROW_CLASS[rows]} ${MOBILE_COL_CLASS[mobileCols]} ${MOBILE_ROW_CLASS[mobileRows]}`}
               >
                 <ProtectedImage
                   src={image.src}

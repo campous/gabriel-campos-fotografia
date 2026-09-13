@@ -10,40 +10,34 @@ export type FeaturedImage = {
 
 export const featuredImages: FeaturedImage[] = [
   {
-    photoId: "eve-01",
-    caption: "Uma história de alma",
+    photoId: "cas-01",
     cols: 2,
-    rows: 3,
-  },
-  {
-    photoId: "ani-01",
-    caption: "Comemoração à luz dourada",
-    cols: 1,
     rows: 2,
   },
   {
-    photoId: "esp-01",
-    caption: "Esforço traduzido em imagem",
-    cols: 1,
-    rows: 2,
+    photoId: "esp-02",
+    cols: 2,
+    rows: 1,
   },
   {
     photoId: "inf-01",
-    caption: "Os protagonistas do dia",
     cols: 2,
-    rows: 2,
+    rows: 1,
   },
   {
-    photoId: "cor-01",
-    caption: "Times que constroem",
+    photoId: "cas-02",
     cols: 1,
     rows: 2,
   },
   {
     photoId: "ens-01",
-    caption: "Simplicidade que emociona",
     cols: 1,
-    rows: 3,
+    rows: 2,
+  },
+  {
+    photoId: "cor-01",
+    cols: 2,
+    rows: 2,
   },
 ];
 

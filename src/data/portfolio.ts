@@ -1,11 +1,9 @@
 export type PortfolioCategoryId =
-  | "aniversarios"
+  | "casamento"
   | "aniversario-infantil"
-  | "corporativo"
-  | "eventos"
-  | "esportes"
   | "ensaios"
-  | "outros";
+  | "corporativo"
+  | "esportes";
 
 export type PortfolioCategory = {
   id: PortfolioCategoryId;
@@ -26,13 +24,11 @@ export type PortfolioImage = {
 };
 
 export const portfolioCategories: PortfolioCategory[] = [
-  { id: "aniversarios", label: "Aniversários" },
+  { id: "casamento", label: "Casamento" },
   { id: "aniversario-infantil", label: "Aniversário Infantil" },
-  { id: "corporativo", label: "Corporativo" },
-  { id: "eventos", label: "Eventos" },
-  { id: "esportes", label: "Esportes" },
   { id: "ensaios", label: "Ensaios" },
-  { id: "outros", label: "Outros" },
+  { id: "corporativo", label: "Corporativo" },
+  { id: "esportes", label: "Esportes" },
 ];
 
 type Draft = Pick<PortfolioImage, "id" | "src" | "alt"> &
@@ -45,347 +41,387 @@ const withCategory =
     category,
   });
 
-const photo = (id: string) => `https://images.unsplash.com/photo-${id}`;
-
-const aniversarios: Draft[] = [
+const casamento: Draft[] = [
   {
-    id: "ani-01",
-    src: photo("1492684223066-81342ee5ff30"),
-    alt: "Comemoração de aniversário com chuva de confetes dourados",
-    title: "Comemoração à luz dourada",
-    cols: 2,
-    rows: 3,
+    id: "cas-01",
+    src: "/images/web/casamento/01072026-IMG_2814.jpg",
+    alt: "Fotografia de casamento – 01",
     watermark: true,
   },
   {
-    id: "ani-02",
-    src: photo("1505373877841-8d25f7d46678"),
-    alt: "Mesa de festa decorada para aniversário",
-    title: "Mesa de celebração",
-    cols: 1,
-    rows: 2,
-  },
-  {
-    id: "ani-03",
-    src: photo("1513151233558-d860c5398176"),
-    alt: "Festas e celebração com confetes coloridos",
-    cols: 1,
-    rows: 2,
-  },
-  {
-    id: "ani-04",
-    src: photo("1464349153735-7db50ed83c84"),
-    alt: "Decoração de aniversário com balões e bolo",
-    title: "Preparação da festa",
-    cols: 1,
-    rows: 3,
+    id: "cas-02",
+    src: "/images/web/casamento/01072026-IMG_2807.jpg",
+    alt: "Fotografia de casamento – 02",
     watermark: true,
   },
   {
-    id: "ani-05",
-    src: photo("1469371670807-013ccf25f16a"),
-    alt: "Pessoas comemorando um aniversário",
-    cols: 1,
-    rows: 2,
+    id: "cas-03",
+    src: "/images/web/casamento/01072026-IMG_2736.jpg",
+    alt: "Fotografia de casamento – 03",
   },
   {
-    id: "ani-06",
-    src: photo("1511795409834-ef04bbd61622"),
-    alt: "Momento festivo com faíscas durante o aniversário",
-    cols: 2,
-    rows: 2,
-    watermark: true,
+    id: "cas-04",
+    src: "/images/web/casamento/01072026-IMG_2600.jpg",
+    alt: "Fotografia de casamento – 04",
+  },
+  {
+    id: "cas-05",
+    src: "/images/web/casamento/01072026-IMG_2722.jpg",
+    alt: "Fotografia de casamento – 05",
+  },
+  {
+    id: "cas-06",
+    src: "/images/web/casamento/01072026-IMG_2595.jpg",
+    alt: "Fotografia de casamento – 06",
+  },
+  {
+    id: "cas-07",
+    src: "/images/web/casamento/01072026-IMG_2713.jpg",
+    alt: "Fotografia de casamento – 07",
   },
 ];
 
 const aniversarioInfantil: Draft[] = [
   {
     id: "inf-01",
-    src: photo("1511895426328-dc8714191300"),
-    alt: "Criança pequena durante festa de aniversário infantil",
-    title: "Os protagonistas do dia",
-    cols: 2,
-    rows: 3,
+    src: "/images/web/aniversario-infantil/ArthurIsOne-220.jpg",
+    alt: "Fotografia de aniversário infantil – 01",
     watermark: true,
+    cols: 2,
   },
   {
     id: "inf-02",
-    src: photo("1533227268428-f9ed0900fb3b"),
-    alt: "Criança sorrindo em evento infantil",
-    cols: 1,
-    rows: 2,
+    src: "/images/web/aniversario-infantil/29062026-IMG_2220.jpg",
+    alt: "Fotografia de aniversário infantil – 02",
   },
   {
     id: "inf-03",
-    src: photo("1476231682828-37e571bc172f"),
-    alt: "Momento autêntico de criança em festa infantil",
-    cols: 1,
-    rows: 2,
+    src: "/images/web/aniversario-infantil/29062026-IMG_2573.jpg",
+    alt: "Fotografia de aniversário infantil – 03",
   },
   {
     id: "inf-04",
-    src: photo("1503919545889-aef636e10ad4"),
-    alt: "Criança em comemoração de aniversário infantil",
-    cols: 1,
-    rows: 3,
+    src: "/images/web/aniversario-infantil/29062026-IMG_2249.jpg",
+    alt: "Fotografia de aniversário infantil – 04",
   },
   {
     id: "inf-05",
-    src: photo("1530549387789-4c1017266635"),
-    alt: "Crianças brincando durante festa ao ar livre",
+    src: "/images/web/aniversario-infantil/29062026-IMG_2221.jpg",
+    alt: "Fotografia de aniversário infantil – 05",
+  },
+  {
+    id: "inf-06",
+    src: "/images/web/aniversario-infantil/ArthurIsOne-117.jpg",
+    alt: "Fotografia de aniversário infantil – 06",
     cols: 2,
-    rows: 2,
-    watermark: true,
-  },
-];
-
-const corporativo: Draft[] = [
-  {
-    id: "cor-01",
-    src: photo("1556761175-b413da4baf72"),
-    alt: "Equipe corporativa em reunião de trabalho",
-    title: "Teams que constroem",
-    cols: 2,
-    rows: 2,
-    watermark: true,
+    rows: 1,
   },
   {
-    id: "cor-02",
-    src: photo("1529333166437-7750a6dd5a70"),
-    alt: "Reunião corporativa executiva",
-    cols: 1,
-    rows: 2,
+    id: "inf-07",
+    src: "/images/web/aniversario-infantil/ArthurIsOne-31.jpg",
+    alt: "Fotografia de aniversário infantil – 07",
   },
   {
-    id: "cor-03",
-    src: photo("1556761175-5973dc0f32e7"),
-    alt: "Executivos em sala de reunião",
-    cols: 1,
-    rows: 2,
+    id: "inf-08",
+    src: "/images/web/aniversario-infantil/ArthurIsOne-32.jpg",
+    alt: "Fotografia de aniversário infantil – 08",
   },
   {
-    id: "cor-04",
-    src: photo("1560250097-0b93528c311a"),
-    alt: "Retrato profissional executivo",
-    cols: 1,
-    rows: 3,
-    watermark: true,
+    id: "inf-09",
+    src: "/images/web/aniversario-infantil/ArthurIsOne-3.jpg",
+    alt: "Fotografia de aniversário infantil – 09",
   },
   {
-    id: "cor-05",
-    src: photo("1573496359142-b8d87734a5a2"),
-    alt: "Retrato profissional em ambiente corporativo",
-    cols: 1,
-    rows: 2,
+    id: "inf-10",
+    src: "/images/web/aniversario-infantil/ArthurIsOne-11.jpg",
+    alt: "Fotografia de aniversário infantil – 10",
   },
   {
-    id: "cor-06",
-    src: photo("1542744173-8e7e53415bb0"),
-    alt: "Profissionais em reunião de negócios",
-    cols: 1,
-    rows: 2,
+    id: "inf-11",
+    src: "/images/web/aniversario-infantil/ArthurIsOne-7.jpg",
+    alt: "Fotografia de aniversário infantil – 11",
   },
   {
-    id: "cor-07",
-    src: photo("1600880292203-757bb62b4baf"),
-    alt: "Aperto de mãos em reunião corporativa",
-    cols: 2,
-    rows: 2,
-  },
-];
-
-const eventos: Draft[] = [
-  {
-    id: "eve-01",
-    src: photo("1511285560929-80b456fea0bc"),
-    alt: "Noiva em evento de casamento",
-    title: "Uma história de alma",
-    cols: 2,
-    rows: 3,
-    watermark: true,
+    id: "inf-12",
+    src: "/images/web/aniversario-infantil/ArthurIsOne-55.jpg",
+    alt: "Fotografia de aniversário infantil – 12",
   },
   {
-    id: "eve-02",
-    src: photo("1522673607200-164d1b6ce486"),
-    alt: "Casal dançando em evento de casamento",
-    cols: 1,
-    rows: 2,
+    id: "inf-13",
+    src: "/images/web/aniversario-infantil/ArthurIsOne-116.jpg",
+    alt: "Fotografia de aniversário infantil – 13",
   },
   {
-    id: "eve-03",
-    src: photo("1519225421980-715cb0215aed"),
-    alt: "Casal celebrando durante cerimônia ao ar livre",
-    cols: 1,
-    rows: 2,
+    id: "inf-14",
+    src: "/images/web/aniversario-infantil/ArthurIsOne-102.jpg",
+    alt: "Fotografia de aniversário infantil – 14",
   },
   {
-    id: "eve-04",
-    src: photo("1511578314322-379afb476865"),
-    alt: "Público animado em evento",
-    title: "Energia da plateia",
-    cols: 1,
-    rows: 3,
+    id: "inf-15",
+    src: "/images/web/aniversario-infantil/ArthurIsOne-90.jpg",
+    alt: "Fotografia de aniversário infantil – 15",
   },
   {
-    id: "eve-05",
-    src: photo("1493225457124-a3eb161ffa5f"),
-    alt: "Show ao vivo registrado durante evento",
-    cols: 1,
-    rows: 2,
-  },
-  {
-    id: "eve-06",
-    src: photo("1465495976277-4387d4b0b4c6"),
-    alt: "Casal em momento íntimo durante evento",
-    cols: 2,
-    rows: 2,
-    watermark: true,
-  },
-];
-
-const esportes: Draft[] = [
-  {
-    id: "esp-01",
-    src: photo("1552674605-db6ffd4facb5"),
-    alt: "Atleta correndo em competição esportiva",
-    title: "Esforço traduzido em imagem",
-    cols: 2,
-    rows: 3,
-    watermark: true,
-  },
-  {
-    id: "esp-02",
-    src: photo("1461896836934-ffe607ba8211"),
-    alt: "Corredor em prova esportiva ao ar livre",
-    cols: 1,
-    rows: 2,
-  },
-  {
-    id: "esp-03",
-    src: photo("1517649763962-0c623066013b"),
-    alt: "Ciclista em pista de ciclismo",
-    cols: 1,
-    rows: 2,
-  },
-  {
-    id: "esp-04",
-    src: photo("1517927033932-b3d18e61fb3a"),
-    alt: "Jogador de futebol durante partida",
-    cols: 1,
-    rows: 3,
-  },
-  {
-    id: "esp-05",
-    src: photo("1571019613454-1cb2f99b2d8b"),
-    alt: "Atleta em treino físico",
-    cols: 2,
-    rows: 2,
+    id: "inf-16",
+    src: "/images/web/aniversario-infantil/ArthurIsOne-71.jpg",
+    alt: "Fotografia de aniversário infantil – 16",
   },
 ];
 
 const ensaios: Draft[] = [
   {
     id: "ens-01",
-    src: photo("1516589178581-6cd7833ae3b2"),
-    alt: "Casal em ensaio fotográfico externo",
-    title: "Simplicidade que emociona",
-    cols: 2,
-    rows: 3,
+    src: "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124302.jpg",
+    alt: "Ensaio fotográfico – 01",
     watermark: true,
   },
   {
     id: "ens-02",
-    src: photo("1508214751196-bcfd4ca60f91"),
-    alt: "Retrato feminino em ensaio de luz natural",
-    cols: 1,
-    rows: 2,
+    src: "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124304.jpg",
+    alt: "Ensaio fotográfico – 02",
   },
   {
     id: "ens-03",
-    src: photo("1521119989659-a83eee488004"),
-    alt: "Retrato feminino em ensaio fotográfico",
-    cols: 1,
-    rows: 2,
+    src: "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124303-1.jpg",
+    alt: "Ensaio fotográfico – 03",
   },
   {
     id: "ens-04",
-    src: photo("1544005313-94ddf0286df2"),
-    alt: "Retrato expressivo em ensaio fotográfico",
-    cols: 1,
-    rows: 3,
+    src: "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124303-2.jpg",
+    alt: "Ensaio fotográfico – 04",
   },
   {
     id: "ens-05",
-    src: photo("1506794778202-cad84cf45f1d"),
-    alt: "Retrato masculino em ensaio editorial",
-    cols: 1,
-    rows: 2,
+    src: "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124303-3.jpg",
+    alt: "Ensaio fotográfico – 05",
   },
   {
     id: "ens-06",
-    src: photo("1524504388940-b1c1722653e1"),
-    alt: "Modelo em ensaio fotográfico",
-    cols: 1,
-    rows: 2,
+    src: "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124301.jpg",
+    alt: "Ensaio fotográfico – 06",
   },
   {
     id: "ens-07",
-    src: photo("1494790108377-be9c29b29330"),
-    alt: "Retrato feminino com expressão espontânea",
-    cols: 2,
-    rows: 2,
-    watermark: true,
+    src: "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124303.jpg",
+    alt: "Ensaio fotográfico – 07",
   },
   {
     id: "ens-08",
-    src: photo("1539571696357-5a69c17a67c6"),
-    alt: "Retrato masculino sorridente",
-    cols: 1,
-    rows: 2,
+    src: "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124302-1.jpg",
+    alt: "Ensaio fotográfico – 08",
   },
 ];
 
-const outros: Draft[] = [
+const corporativo: Draft[] = [
   {
-    id: "out-01",
-    src: photo("1452780212940-6f5c0d14d848"),
-    alt: "Backstage de produção fotográfica com câmera",
-    title: "Por trás das cenas",
-    cols: 2,
-    rows: 3,
+    id: "cor-01",
+    src: "/images/web/corporativo/IMG_5180.jpg",
+    alt: "Fotografia corporativa – 01",
     watermark: true,
   },
   {
-    id: "out-02",
-    src: photo("1516035069371-29a1b244cc32"),
-    alt: "Fotógrafo manuseando câmera durante produção",
-    cols: 1,
-    rows: 2,
+    id: "cor-02",
+    src: "/images/web/corporativo/IMG_7993.jpg",
+    alt: "Fotografia corporativa – 02",
   },
   {
-    id: "out-03",
-    src: photo("1554048612-b6a482bc67e5"),
-    alt: "Equipamento fotográfico em estúdio",
-    cols: 1,
-    rows: 2,
+    id: "cor-03",
+    src: "/images/web/corporativo/IMG_8103.jpg",
+    alt: "Fotografia corporativa – 03",
   },
   {
-    id: "out-04",
-    src: photo("1507003211169-0a1dd7228f2d"),
-    alt: "Retrato em preto e branco com sensibilidade artística",
-    cols: 2,
-    rows: 2,
+    id: "cor-04",
+    src: "/images/web/corporativo/IMG_7677.jpg",
+    alt: "Fotografia corporativa – 04",
+  },
+  {
+    id: "cor-05",
+    src: "/images/web/corporativo/IMG_5186.jpg",
+    alt: "Fotografia corporativa – 05",
+  },
+  {
+    id: "cor-06",
+    src: "/images/web/corporativo/IMG_5181.jpg",
+    alt: "Fotografia corporativa – 06",
+  },
+  {
+    id: "cor-07",
+    src: "/images/web/corporativo/IMG_5188.jpg",
+    alt: "Fotografia corporativa – 07",
+  },
+  {
+    id: "cor-08",
+    src: "/images/web/corporativo/IMG_8108.jpg",
+    alt: "Fotografia corporativa – 08",
+  },
+  {
+    id: "cor-09",
+    src: "/images/web/corporativo/IMG_5184.jpg",
+    alt: "Fotografia corporativa – 09",
+  },
+  {
+    id: "cor-10",
+    src: "/images/web/corporativo/IMG_5192.jpg",
+    alt: "Fotografia corporativa – 10",
+  },
+  {
+    id: "cor-11",
+    src: "/images/web/corporativo/IMG_8114.jpg",
+    alt: "Fotografia corporativa – 11",
+  },
+  {
+    id: "cor-12",
+    src: "/images/web/corporativo/IMG_7682.jpg",
+    alt: "Fotografia corporativa – 12",
+  },
+  {
+    id: "cor-13",
+    src: "/images/web/corporativo/IMG_7686.jpg",
+    alt: "Fotografia corporativa – 13",
+  },
+  {
+    id: "cor-14",
+    src: "/images/web/corporativo/IMG_8044.jpg",
+    alt: "Fotografia corporativa – 14",
+  },
+  {
+    id: "cor-15",
+    src: "/images/web/corporativo/WhatsApp-Image-2026-08-27-at-110608.jpg",
+    alt: "Fotografia corporativa – 15",
+  },
+  {
+    id: "cor-16",
+    src: "/images/web/corporativo/WhatsApp-Image-2026-08-27-at-111345.jpg",
+    alt: "Fotografia corporativa – 16",
+  },
+  {
+    id: "cor-17",
+    src: "/images/web/corporativo/IMG_7649.jpg",
+    alt: "Fotografia corporativa – 17",
+  },
+  {
+    id: "cor-18",
+    src: "/images/web/corporativo/WhatsApp-Image-2026-08-27-at-120000.jpg",
+    alt: "Fotografia corporativa – 18",
+  },
+  {
+    id: "cor-19",
+    src: "/images/web/corporativo/WhatsApp-Image-2026-08-27-at-092231.jpg",
+    alt: "Fotografia corporativa – 19",
+  },
+];
+
+const esportes: Draft[] = [
+  {
+    id: "esp-02",
+    src: "/images/web/esportes/16082026-IMG_4532.jpg",
+    alt: "Fotografia esportiva – 02",
+  },
+  {
+    id: "esp-03",
+    src: "/images/web/esportes/16082026-IMG_4681.jpg",
+    alt: "Fotografia esportiva – 03",
+  },
+  {
+    id: "esp-04",
+    src: "/images/web/esportes/esporte-acao-1370.jpg",
+    alt: "Fotografia esportiva – 04",
+    cols: 1,
+    rows: 3,
+  },
+  {
+    id: "esp-05",
+    src: "/images/web/esportes/16082026-IMG_4736.jpg",
+    alt: "Fotografia esportiva – 05",
+  },
+  {
+    id: "esp-06",
+    src: "/images/web/esportes/MATHEUS1839.jpg",
+    alt: "Fotografia esportiva – 06",
+  },
+  {
+    id: "esp-07",
+    src: "/images/web/esportes/16082026-IMG_4529.jpg",
+    alt: "Fotografia esportiva – 07",
+  },
+  {
+    id: "esp-08",
+    src: "/images/web/esportes/16082026-IMG_4614.jpg",
+    alt: "Fotografia esportiva – 08",
+  },
+  {
+    id: "esp-09",
+    src: "/images/web/esportes/24072026-IMG_0053.jpg",
+    alt: "Fotografia esportiva – 09",
+  },
+  {
+    id: "esp-10",
+    src: "/images/web/esportes/12072026-IMG_7292.jpg",
+    alt: "Fotografia esportiva – 10",
+  },
+  {
+    id: "esp-11",
+    src: "/images/web/esportes/MATHEUS1633.jpg",
+    alt: "Fotografia esportiva – 11",
+  },
+  {
+    id: "esp-12",
+    src: "/images/web/esportes/MATHEUS2152.jpg",
+    alt: "Fotografia esportiva – 12",
+  },
+  {
+    id: "esp-13",
+    src: "/images/web/esportes/11072026-IMG_5651-2.jpg",
+    alt: "Fotografia esportiva – 13",
+  },
+  {
+    id: "esp-14",
+    src: "/images/web/esportes/16082026-IMG_4526.jpg",
+    alt: "Fotografia esportiva – 14",
+  },
+  {
+    id: "esp-15",
+    src: "/images/web/esportes/12072026-IMG_6238.jpg",
+    alt: "Fotografia esportiva – 15",
+  },
+  {
+    id: "esp-16",
+    src: "/images/web/esportes/16082026-IMG_4853.jpg",
+    alt: "Fotografia esportiva – 16",
+  },
+  {
+    id: "esp-17",
+    src: "/images/web/esportes/v2_62dbb7d4-31ae-4bfe-bd07-3fced686369e.jpg",
+    alt: "Fotografia esportiva – 17",
+  },
+  {
+    id: "esp-18",
+    src: "/images/web/esportes/14072026-IMG_7822-2.jpg",
+    alt: "Fotografia esportiva – 18",
+  },
+  {
+    id: "esp-19",
+    src: "/images/web/esportes/v2_d2348280-703c-4628-8ace-ac00cdf30c49.jpg",
+    alt: "Fotografia esportiva – 19",
+  },
+  {
+    id: "esp-20",
+    src: "/images/web/esportes/24072026-IMG_0004.jpg",
+    alt: "Fotografia esportiva – 20",
+  },
+  {
+    id: "esp-21",
+    src: "/images/web/esportes/14072026-IMG_7971-2.jpg",
+    alt: "Fotografia esportiva – 21",
   },
 ];
 
 export const portfolioImages: PortfolioImage[] = [
-  ...aniversarios.map(withCategory("aniversarios")),
+  ...casamento.map(withCategory("casamento")),
   ...aniversarioInfantil.map(withCategory("aniversario-infantil")),
-  ...corporativo.map(withCategory("corporativo")),
-  ...eventos.map(withCategory("eventos")),
-  ...esportes.map(withCategory("esportes")),
   ...ensaios.map(withCategory("ensaios")),
-  ...outros.map(withCategory("outros")),
+  ...corporativo.map(withCategory("corporativo")),
+  ...esportes.map(withCategory("esportes")),
 ];
 
 export function getCategoryLabel(id: PortfolioCategoryId): string {

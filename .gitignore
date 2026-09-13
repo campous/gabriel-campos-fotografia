@@ -36,6 +36,12 @@ yarn-error.log*
 # vercel
 .vercel
 
+# original photo masters (optimized web versions live in /public/images/web)
+/public/images/portfolio
+
+# runtime
+server.log
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

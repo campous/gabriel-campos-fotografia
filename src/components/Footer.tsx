@@ -32,15 +32,18 @@ export function Footer() {
               <WhatsAppIcon className="h-4 w-4" />
               {site.whatsapp.display}
             </a>
-            <a
-              href={site.instagram.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 text-[14px] text-white/75 transition-colors hover:text-white"
-            >
-              <InstagramIcon className="h-4 w-4" />
-              {site.instagram.handle}
-            </a>
+            {site.instagram.map((ig) => (
+              <a
+                key={ig.id}
+                href={ig.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 text-[14px] text-white/75 transition-colors hover:text-white"
+              >
+                <InstagramIcon className="h-4 w-4" />
+                {ig.handle}
+              </a>
+            ))}
             <a
               href={site.email.mailto}
               className="inline-flex items-center gap-3 text-[14px] text-white/75 transition-colors hover:text-white"
@@ -55,7 +58,6 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {site.brand.fullName}. Todos os direitos reservados.
           </p>
-          <p>Fotografias de demonstração via Unsplash.</p>
         </div>
       </Container>
     </footer>

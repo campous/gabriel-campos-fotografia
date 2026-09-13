@@ -5,13 +5,6 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [40, 60, 75, 85],
     minimumCacheTTL: 604800,
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-        pathname: "/photo-*",
-      },
-    ],
   },
   async headers() {
     return [

@@ -5,7 +5,6 @@ import { PortfolioSection } from "@/components/PortfolioSection";
 import { Featured } from "@/components/Featured";
 import { Services } from "@/components/Services";
 import { Process } from "@/components/Process";
-import { Testimonials } from "@/components/Testimonials";
 import { FinalCta } from "@/components/FinalCta";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
@@ -24,7 +23,6 @@ export default function Home() {
         <Featured />
         <Services />
         <Process />
-        <Testimonials />
         <FinalCta />
         <Contact />
       </main>

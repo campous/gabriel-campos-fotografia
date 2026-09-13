@@ -13,8 +13,8 @@ export const services: Service[] = [
     title: "Aniversários",
     description:
       "Cobertura completa de festas de aniversário, dos preparativos à celebração, com atenção aos convidados e aos momentos em família.",
-    image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30",
-    imageAlt: "Festa de aniversário com confetes dourados",
+    image: "/images/web/aniversario-infantil/29062026-IMG_2220.jpg",
+    imageAlt: "Festa de aniversário registrada por Gabriel Campos",
     message:
       "Olá, Gabriel! Gostaria de saber mais sobre a cobertura de um aniversário.",
   },
@@ -23,8 +23,8 @@ export const services: Service[] = [
     title: "Fotografia Infantil",
     description:
       "Registros espontâneos de crianças, celebrando a leveza dos primeiros anos com paciência e sensibilidade.",
-    image: "https://images.unsplash.com/photo-1511895426328-dc8714191300",
-    imageAlt: "Criança durante festa infantil",
+    image: "/images/web/aniversario-infantil/ArthurIsOne-55.jpg",
+    imageAlt: "Criança durante festa de aniversário infantil",
     message:
       "Olá, Gabriel! Gostaria de saber mais sobre uma sessão de fotografia infantil.",
   },
@@ -33,8 +33,8 @@ export const services: Service[] = [
     title: "Eventos Corporativos",
     description:
       "Cobertura de reuniões, lançamentos e confraternizações com discrição e olhar profissional para o que importa à sua marca.",
-    image: "https://images.unsplash.com/photo-1556761175-b413da4baf72",
-    imageAlt: "Equipe corporativa em reunião",
+    image: "/images/web/corporativo/IMG_5186.jpg",
+    imageAlt: "Equipe corporativa em evento registrado",
     message:
       "Olá, Gabriel! Gostaria de saber mais sobre a cobertura de um evento corporativo.",
   },
@@ -43,8 +43,8 @@ export const services: Service[] = [
     title: "Ensaios",
     description:
       "Ensaios individuais, de casal ou gestantes, planejados com calma para traduzir a sua essência em imagem.",
-    image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2",
-    imageAlt: "Casal em ensaio fotográfico externo",
+    image: "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124303-1.jpg",
+    imageAlt: "Ensaio fotográfico registrado por Gabriel Campos",
     message:
       "Olá, Gabriel! Gostaria de saber mais sobre um ensaio fotográfico.",
   },
@@ -53,8 +53,8 @@ export const services: Service[] = [
     title: "Fotografia Esportiva",
     description:
       "Imagens de competições e treinos que capturam a intensidade, o esforço e a emoção do esporte.",
-    image: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5",
-    imageAlt: "Atleta correndo em competição",
+    image: "/images/web/esportes/16082026-IMG_4681.jpg",
+    imageAlt: "Atleta em ação registrado por Gabriel Campos",
     message:
       "Olá, Gabriel! Gostaria de saber mais sobre uma cobertura de fotografia esportiva.",
   },
@@ -63,8 +63,8 @@ export const services: Service[] = [
     title: "Eventos em Geral",
     description:
       "Casamentos, formaturas e celebrações especiais, registrados com discrição e olhar atento aos detalhes.",
-    image: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc",
-    imageAlt: "Noiva em evento de casamento",
+    image: "/images/web/casamento/01072026-IMG_2595.jpg",
+    imageAlt: "Cobertura de casamento registrada por Gabriel Campos",
     message:
       "Olá, Gabriel! Gostaria de saber mais sobre uma cobertura de evento.",
   },

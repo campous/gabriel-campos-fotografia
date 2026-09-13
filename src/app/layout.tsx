@@ -58,7 +58,7 @@ const jsonLd = {
       name: site.brand.fullName,
       jobTitle: "Fotógrafo Profissional",
       url: site.url,
-      sameAs: [site.instagram.url],
+      sameAs: site.instagram.map((ig) => ig.url),
       knowsAbout: [
         "Fotografia de eventos",
         "Fotografia de aniversários",

@@ -14,14 +14,14 @@ const channels = [
     href: whatsappLink(site.whatsapp.messages.geral),
     icon: WhatsAppIcon,
   },
-  {
-    id: "instagram",
+  ...site.instagram.map((ig) => ({
+    id: ig.id,
     label: "Instagram",
-    value: site.instagram.handle,
-    hint: "Trabalhos, bastidores e novidades",
-    href: site.instagram.url,
+    value: ig.handle,
+    hint: ig.hint,
+    href: ig.url,
     icon: InstagramIcon,
-  },
+  })),
   {
     id: "email",
     label: "E-mail",
@@ -44,7 +44,7 @@ export function Contact() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-3 md:grid-cols-3 lg:mt-16 lg:gap-4">
+        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:mt-16 lg:gap-4">
           {channels.map((channel, index) => {
             const Icon = channel.icon;
             return (

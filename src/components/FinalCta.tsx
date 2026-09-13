@@ -9,7 +9,7 @@ export function FinalCta() {
   return (
     <section className="relative overflow-hidden bg-ink py-28 lg:py-40">
       <Image
-        src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&q=80"
+        src="/images/web/corporativo/IMG_5180.jpg"
         alt=""
         fill
         loading="lazy"

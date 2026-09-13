@@ -30,7 +30,6 @@ export const site = {
     { label: "Sobre", href: "#sobre" },
     { label: "Portfólio", href: "#portfolio" },
     { label: "Serviços", href: "#servicos" },
-    { label: "Depoimentos", href: "#depoimentos" },
     { label: "Contato", href: "#contato" },
   ] as const,
 
@@ -40,20 +39,56 @@ export const site = {
     support: "Fotografia profissional para momentos que contam histórias.",
     primaryCta: "VER PORTFÓLIO",
     secondaryCta: "FALAR COM GABRIEL",
-    image:
-      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80",
+    image: "/images/web/hero.jpg",
+    images: [
+      {
+        src: "/images/web/hero.jpg",
+        alt: "Banner principal — Gabriel Campos Fotografia",
+        position: "50% 40%",
+      },
+      {
+        src: "/images/web/casamento/01072026-IMG_2814.jpg",
+        alt: "Fotografia de casamento por Gabriel Campos",
+        position: "50% 30%",
+      },
+      {
+        src: "/images/web/casamento/01072026-IMG_2595.jpg",
+        alt: "Fotografia de casamento por Gabriel Campos",
+        position: "50% 45%",
+      },
+      {
+        src: "/images/web/esportes/esporte-acao-1370.jpg",
+        alt: "Fotografia esportiva por Gabriel Campos",
+        position: "50% 45%",
+      },
+      {
+        src: "/images/web/esportes/12072026-IMG_6238.jpg",
+        alt: "Fotografia esportiva por Gabriel Campos",
+        position: "50% 40%",
+      },
+      {
+        src: "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124302.jpg",
+        alt: "Ensaio fotográfico por Gabriel Campos",
+        position: "50% 35%",
+      },
+      {
+        src: "/images/web/corporativo/IMG_5180.jpg",
+        alt: "Fotografia corporativa por Gabriel Campos",
+        position: "50% 40%",
+      },
+    ],
   },
 
   about: {
     eyebrow: "Por trás da câmera",
     headline: "Uma sensibilidade atenta aos detalhes que passam despercebidos.",
     paragraphs: [
-      "Gabriel Campos é fotógrafo profissional e atende eventos e clientes particulares com uma abordagem discreta e sensível. Acredita que as melhores fotografias nascem de momentos reais, e não de cenas montadas.",
-      "Cada trabalho é tratado com cuidado, do primeiro contato à entrega das imagens.",
+      "Gabriel Campos é fotógrafo de Nossa Senhora do Socorro, Sergipe. Sua trajetória começou na fotografia esportiva, utilizando uma Canon T6, câmera que marcou seus primeiros passos na profissão.",
+      "Hoje, continua atuando no esporte e também vem expandindo seu trabalho para a fotografia casual, infantil, corporativa e outros segmentos. Seu objetivo é se tornar um fotógrafo cada vez mais profissional, evoluindo a cada trabalho e levando sua fotografia para novos lugares.",
+      "Com dedicação, aprendizado constante e fé, Gabriel acredita que está apenas no começo de uma grande trajetória.",
     ],
-    image:
-      "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&q=80",
-    imageAlt: "Gabriel Campos com sua câmera durante uma sessão fotográfica",
+    image: "/images/web/about.jpg",
+    imageAlt: "Fotografia registrada por Gabriel Campos",
     cta: {
       label: "CONVERSAR COM GABRIEL",
       href: "#contato",
@@ -117,8 +152,8 @@ export const site = {
   },
 
   whatsapp: {
-    number: "5511999999999",
-    display: "+55 (11) 99999-9999",
+    number: "557998498036",
+    display: "+55 (79) 98498-0036",
     messages: {
       geral:
         "Olá, Gabriel! Vi seu site e gostaria de conversar sobre um trabalho de fotografia.",
@@ -129,15 +164,25 @@ export const site = {
     },
   },
 
-  instagram: {
-    handle: "@gabrielcamposfotografia",
-    url: "https://instagram.com/gabrielcamposfotografia",
-  },
+  instagram: [
+    {
+      id: "esportiva",
+      handle: "@ocamposfoto",
+      url: "https://instagram.com/ocamposfoto",
+      hint: "Fotografia esportiva",
+    },
+    {
+      id: "casual",
+      handle: "@camposlens",
+      url: "https://instagram.com/camposlens",
+      hint: "Fotos casuais e ensaios",
+    },
+  ],
 
   email: {
-    address: "contato@gabrielcamposfotografia.com.br",
+    address: "fotocampous@gmail.com",
     mailto:
-      "mailto:contato@gabrielcamposfotografia.com.br?subject=Or%E7amento%20de%20fotografia",
+      "mailto:fotocampous@gmail.com?subject=Or%E7amento%20de%20fotografia",
   },
 } as const;
 

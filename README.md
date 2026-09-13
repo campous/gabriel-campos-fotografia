@@ -40,14 +40,15 @@ componentes:
 1. **Seu número de WhatsApp** — em `src/config/site.ts`, altere `whatsapp.number`
    (somente número com DDI: `5511999999999`) e `whatsapp.display`.
 2. **Instagram e e-mail** — mesmos campos em `src/config/site.ts`.
-3. **Adicionar fotografias** — coloque os arquivos em
-   `public/images/portfolio/<categoria>/` e referencie no array da categoria em
-   `src/data/portfolio.ts`:
+3. **Adicionar fotografias** — coloque os arquivos originais em
+   `public/images/portfolio/<categoria>/` e peça para otimizá-los. As versões
+   web ficam em `public/images/web/<categoria>/` (os originais não são
+   commitados no git) e são referenciadas em `src/data/portfolio.ts`:
 
    ```ts
    {
      id: "ani-07",
-     src: "/images/portfolio/aniversarios/07.webp", // caminho local
+     src: "/images/web/aniversarios/07.jpg", // caminho otimizado
      alt: "Descrição da fotografia",
      title: "Legenda opcional exibida no lightbox",
      cols: 1,   // 1 ou 2 colunas no desktop

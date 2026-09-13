@@ -3,22 +3,12 @@ import { whatsappLink } from "@/lib/whatsapp";
 import { Cta } from "@/components/ui/Cta";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Container } from "@/components/ui/Container";
-import Image from "next/image";
+import { HeroBackground } from "@/components/HeroBackground";
 
 export function Hero() {
   return (
     <section id="inicio" className="relative min-h-[100svh] overflow-hidden bg-ink">
-      <Image
-        src={site.hero.image}
-        alt="Fotografia profissional de casamento — Gabriel Campos Fotografia"
-        fill
-        fetchPriority="high"
-        loading="eager"
-        decoding="async"
-        sizes="100vw"
-        className="object-cover"
-        style={{ objectPosition: "50% 40%" }}
-      />
+      <HeroBackground slides={site.hero.images} />
 
       <div
         aria-hidden="true"

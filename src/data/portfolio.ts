@@ -110,13 +110,6 @@ const aniversarioInfantil: Draft[] = [
     alt: "Fotografia de aniversário infantil – 05",
   },
   {
-    id: "inf-06",
-    src: "/images/web/aniversario-infantil/ArthurIsOne-117.jpg",
-    alt: "Fotografia de aniversário infantil – 06",
-    cols: 2,
-    rows: 1,
-  },
-  {
     id: "inf-07",
     src: "/images/web/aniversario-infantil/ArthurIsOne-31.jpg",
     alt: "Fotografia de aniversário infantil – 07",
@@ -145,11 +138,6 @@ const aniversarioInfantil: Draft[] = [
     id: "inf-12",
     src: "/images/web/aniversario-infantil/ArthurIsOne-55.jpg",
     alt: "Fotografia de aniversário infantil – 12",
-  },
-  {
-    id: "inf-13",
-    src: "/images/web/aniversario-infantil/ArthurIsOne-116.jpg",
-    alt: "Fotografia de aniversário infantil – 13",
   },
   {
     id: "inf-14",
@@ -189,11 +177,6 @@ const ensaios: Draft[] = [
     id: "ens-04",
     src: "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124303-2.jpg",
     alt: "Ensaio fotográfico – 04",
-  },
-  {
-    id: "ens-05",
-    src: "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124303-3.jpg",
-    alt: "Ensaio fotográfico – 05",
   },
   {
     id: "ens-06",
@@ -313,11 +296,6 @@ const corporativo: Draft[] = [
 
 const esportes: Draft[] = [
   {
-    id: "esp-02",
-    src: "/images/web/esportes/16082026-IMG_4532.jpg",
-    alt: "Fotografia esportiva – 02",
-  },
-  {
     id: "esp-03",
     src: "/images/web/esportes/16082026-IMG_4681.jpg",
     alt: "Fotografia esportiva – 03",
@@ -335,19 +313,9 @@ const esportes: Draft[] = [
     alt: "Fotografia esportiva – 05",
   },
   {
-    id: "esp-06",
-    src: "/images/web/esportes/MATHEUS1839.jpg",
-    alt: "Fotografia esportiva – 06",
-  },
-  {
     id: "esp-07",
     src: "/images/web/esportes/16082026-IMG_4529.jpg",
     alt: "Fotografia esportiva – 07",
-  },
-  {
-    id: "esp-08",
-    src: "/images/web/esportes/16082026-IMG_4614.jpg",
-    alt: "Fotografia esportiva – 08",
   },
   {
     id: "esp-09",
@@ -363,11 +331,6 @@ const esportes: Draft[] = [
     id: "esp-11",
     src: "/images/web/esportes/MATHEUS1633.jpg",
     alt: "Fotografia esportiva – 11",
-  },
-  {
-    id: "esp-12",
-    src: "/images/web/esportes/MATHEUS2152.jpg",
-    alt: "Fotografia esportiva – 12",
   },
   {
     id: "esp-13",

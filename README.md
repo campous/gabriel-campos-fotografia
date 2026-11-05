@@ -80,21 +80,32 @@ componentes:
 - `next/image` com `sizes` responsivos, lazy loading nativo e loader próprio
   (`src/lib/image-loader.ts`).
 - No `prebuild`, `scripts/optimize-images.mjs` gera variantes WebP responsivas
-  (640 / 1080 / 1600 / 2200 px) a partir de `public/images/web`, sem ampliar e
-  sem alterar enquadramento ou cor. O navegador baixa só a largura necessária.
+  (640 / 1080 / 1600 / 2200 px) a partir de `assets/web`, sem ampliar e sem
+  alterar enquadramento ou cor. O navegador baixa só a largura necessária.
 - As imagens do portfólio só renderizam por categoria selecionada (sob demanda).
 - O hero é o único carregamento prioritário (`fetchPriority="high"` + eager).
 - Cache de longo prazo para imagens e assets em `public/_headers`.
 
 ## Publicação (Cloudflare Pages)
 
-1. O build é o padrão do projeto: `npm run build` (gera `out/`).
-2. Envie para o GitHub (`git push origin master`).
-3. A publicação acontece pelo GitHub Actions
-   (`.github/workflows/deploy-cloudflare.yml`) ou por `npm run deploy`
-   (wrangler) usando as credenciais da Cloudflare.
+1. O projeto está conectado ao repositório do GitHub. **Todo `git push` no
+   branch `master` publica automaticamente.**
+2. Configuração usada no Cloudflare Pages:
+   - Build command: `npm run build`
+   - Output directory: `out`
+   - Variável de ambiente: `NODE_VERSION=22`
+3. Deploy manual (opcional, quando necessário):
+   `npm run build` e depois
+   `npx wrangler pages deploy out --project-name=gabriel-campos-fotografia --branch=master`
 4. Em `src/config/site.ts`, `site.url` deve apontar para o domínio final — o
    campo alimenta sitemap, robots, canonical e Open Graph.
+
+### Fluxo para adicionar fotos
+
+1. Coloque a versão web em `assets/web/<categoria>/`.
+2. Referencie em `src/data/portfolio.ts`.
+3. `git commit` + `git push` — o Cloudflare gera as variantes WebP e publica.
+
 
 ## Observações
 

@@ -7,7 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProtectedImage } from "@/components/ProtectedImage";
-import { CloseIcon, ChevronLeft, ChevronRight } from "@/components/icons";
+import { CloseIcon, ChevronLeft, ChevronRight, PlusIcon } from "@/components/icons";
 
 type CategoryFilter = "todos" | PortfolioCategoryId;
 
@@ -98,7 +98,7 @@ export function PortfolioSection() {
               headline={site.portfolio.headline}
               support={site.portfolio.support}
             />
-            <p className="shrink-0 text-[11px] uppercase tracking-[0.24em] text-ash">
+            <p className="shrink-0 text-[11px] uppercase tracking-[0.24em] text-white/55">
               {String(visibleImages.length).padStart(2, "0")} fotografias
             </p>
           </div>
@@ -115,10 +115,10 @@ export function PortfolioSection() {
               role="tab"
               aria-selected={category === "todos"}
               onClick={() => setCategory("todos")}
-              className={`shrink-0 rounded-full border px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300 ${
+              className={`shrink-0 rounded-full border px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] transition-all duration-300 ${
                 category === "todos"
-                  ? "border-ink bg-ink text-white"
-                  : "border-neutral-300 bg-transparent text-neutral-600 hover:border-ink hover:text-ink"
+                  ? "border-white bg-white text-neutral-950"
+                  : "border-white/15 bg-transparent text-white/55 hover:border-white/40 hover:text-white"
               }`}
             >
               Todos
@@ -130,10 +130,10 @@ export function PortfolioSection() {
                 role="tab"
                 aria-selected={category === item.id}
                 onClick={() => setCategory(item.id)}
-                className={`shrink-0 rounded-full border px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300 ${
+                className={`shrink-0 rounded-full border px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.14em] transition-all duration-300 ${
                   category === item.id
-                    ? "border-ink bg-ink text-white"
-                    : "border-neutral-300 bg-transparent text-neutral-600 hover:border-ink hover:text-ink"
+                    ? "border-white bg-white text-neutral-950"
+                    : "border-white/15 bg-transparent text-white/55 hover:border-white/40 hover:text-white"
                 }`}
               >
                 {item.label}
@@ -158,7 +158,7 @@ export function PortfolioSection() {
                 onClick={() => setLightboxIndex(visibleImages.indexOf(image))}
                 aria-label={`Abrir fotografia: ${image.alt}`}
                 style={{ animationDelay: `${Math.min(index, 12) * 40}ms` }}
-                className={`group grid-item-in relative overflow-hidden bg-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-700 ${COL_CLASS[cols]} ${ROW_CLASS[rows]} ${MOBILE_COL_CLASS[mobileCols]} ${MOBILE_ROW_CLASS[mobileRows]}`}
+                className={`group grid-item-in relative overflow-hidden bg-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${COL_CLASS[cols]} ${ROW_CLASS[rows]} ${MOBILE_COL_CLASS[mobileCols]} ${MOBILE_ROW_CLASS[mobileRows]}`}
               >
                 <ProtectedImage
                   src={image.src}
@@ -166,16 +166,32 @@ export function PortfolioSection() {
                   watermark={image.watermark}
                   fill
                   sizes={imageSizes(cols)}
-                  className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  className="transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10"
+                  className="pointer-events-none absolute inset-0 bg-transparent transition-colors duration-500 group-hover:bg-black/40"
                 />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-3 border border-white/0 transition-colors duration-500 group-hover:border-white/40"
+                  className="pointer-events-none absolute inset-2 border border-white/0 transition-colors duration-500 group-focus-visible:border-white/40 group-hover:border-white/30"
                 />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-3 top-3 flex h-9 w-9 scale-75 items-center justify-center rounded-full border border-white/30 bg-black/40 text-white opacity-0 transition-all duration-300 group-focus-visible:scale-100 group-focus-visible:opacity-100 group-hover:scale-100 group-hover:opacity-100"
+                >
+                  <PlusIcon className="h-4 w-4" />
+                </span>
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-black/70 to-transparent px-4 pt-10 pb-3 text-left opacity-0 transition-all duration-500 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 group-hover:translate-y-0 group-hover:opacity-100">
+                  <span className="block text-[9px] font-semibold uppercase tracking-[0.28em] text-white/70">
+                    {getCategoryLabel(image.category)}
+                  </span>
+                  {image.title ? (
+                    <span className="mt-0.5 block truncate font-display text-lg italic leading-tight text-white">
+                      {image.title}
+                    </span>
+                  ) : null}
+                </span>
               </button>
             );
           })}
@@ -187,9 +203,26 @@ export function PortfolioSection() {
           role="dialog"
           aria-modal="true"
           aria-label={`Visualizador de fotografias — ${visibleImages.length} fotografias`}
-          className="fixed inset-0 z-[70] flex flex-col bg-black/95"
+          className="fixed inset-0 z-[70] flex flex-col bg-black/95 fade-in"
           onClick={() => setLightboxIndex(null)}
         >
+          <button
+            type="button"
+            onClick={goPrevious}
+            aria-label="Fotografia anterior"
+            className="absolute left-5 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 text-white transition-all hover:border-white hover:bg-white/10 md:flex"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Próxima fotografia"
+            className="absolute right-5 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 text-white transition-all hover:border-white hover:bg-white/10 md:flex"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+
           <div
             className="mx-auto flex w-full max-w-[1400px] flex-1 items-center px-2 sm:px-6"
             onClick={(event) => event.stopPropagation()}
@@ -210,7 +243,7 @@ export function PortfolioSection() {
           </div>
 
           <div
-            className="mx-auto flex w-full max-w-[1400px] items-start justify-between gap-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] px-5 sm:px-6"
+            className="mx-auto flex w-full max-w-[1400px] items-start justify-between gap-4 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="min-w-0">
@@ -232,7 +265,7 @@ export function PortfolioSection() {
                 type="button"
                 onClick={goPrevious}
                 aria-label="Fotografia anterior"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-white hover:bg-white/10"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-white hover:bg-white/10 md:hidden"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -240,7 +273,7 @@ export function PortfolioSection() {
                 type="button"
                 onClick={goNext}
                 aria-label="Próxima fotografia"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-white hover:bg-white/10"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:border-white hover:bg-white/10 md:hidden"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>

@@ -6,16 +6,16 @@
 }
 
 @theme {
-  --color-paper: #faf9f6;
-  --color-cream: #f3f1ec;
-  --color-bone: #eae7e0;
-  --color-ink: #0e0e10;
-  --color-ink-soft: #1b1b1f;
-  --color-ash: #6b6b70;
+  --color-paper: #0a0a0b;
+  --color-cream: #111113;
+  --color-bone: #1a1a1d;
+  --color-ink: #f2f1ee;
+  --color-ink-soft: #c6c5c1;
+  --color-ash: #8b8a90;
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 html {
@@ -30,14 +30,34 @@ html {
 
 body {
   background-color: var(--color-paper);
-  color: #1a1a1c;
+  color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background-color: #0e0e10;
-  color: #faf9f6;
+  background-color: #ffffff;
+  color: #0a0a0b;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0b;
+}
+::-webkit-scrollbar-thumb {
+  background: #2c2c31;
+  border-radius: 8px;
+  border: 2px solid #0a0a0b;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d3d44;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 2px;
 }
 
 img {
@@ -57,21 +77,25 @@ section[id] {
 
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(26px);
+  filter: blur(6px);
   transition:
     opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+  filter: none;
 }
 
 noscript .reveal,
 html.js-fallback .reveal {
   opacity: 1;
   transform: none;
+  filter: none;
   transition: none;
 }
 
@@ -79,6 +103,7 @@ html.js-fallback .reveal {
   .reveal {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
   }
 }
@@ -138,10 +163,12 @@ html.js-fallback .reveal {
   from {
     opacity: 0;
     transform: translateY(18px);
+    filter: blur(8px);
   }
   to {
     opacity: 1;
     transform: none;
+    filter: none;
   }
 }
 
@@ -195,6 +222,60 @@ html.js-fallback .reveal {
   }
 
   .hero-zoom {
+    animation: none;
+  }
+}
+
+/* Marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Scroll cue (hero) */
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+.scroll-cue-line {
+  animation: scroll-cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-line {
     animation: none;
   }
 }

@@ -31,6 +31,7 @@ export function HeroBackground({ slides }: { slides: readonly HeroSlide[] }) {
               loading="eager"
               decoding="async"
               sizes="100vw"
+              quality={85}
               className="object-cover"
               style={{ objectPosition: slide.position ?? "50% 40%" }}
             />

@@ -42,27 +42,31 @@ export function Featured() {
                 delay={(index % 4) * 70}
                 className={`${COL_CLASS[featured.cols]} ${ROW_CLASS[featured.rows]}`}
               >
-                <div className="flex h-full flex-col">
-                  <div className="group relative min-h-0 flex-1 cursor-pointer overflow-hidden bg-bone">
+                <div className="group flex h-full flex-col">
+                  <div className="relative min-h-0 flex-1 cursor-pointer overflow-hidden bg-bone">
                     <ProtectedImage
                       src={image.src}
                       alt={image.alt}
                       watermark={image.watermark}
                       fill
                       sizes={imageSizes(featured.cols)}
-                      className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      className="transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
                     />
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10"
+                      className="pointer-events-none absolute inset-0 bg-transparent transition-colors duration-500 group-hover:bg-black/35"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-2 border border-white/0 transition-colors duration-500 group-hover:border-white/25"
                     />
                   </div>
                   <div className="mt-3 flex items-baseline gap-3">
-                    <span className="text-[10px] font-medium tracking-[0.2em] text-ash">
+                    <span className="text-[10px] font-medium tracking-[0.2em] text-white/45">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     {featured.caption ? (
-                      <span className="truncate font-display text-lg italic text-ink">
+                      <span className="truncate font-display text-lg italic text-white/85">
                         {featured.caption}
                       </span>
                     ) : null}

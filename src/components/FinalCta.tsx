@@ -7,7 +7,7 @@ import { Cta } from "@/components/ui/Cta";
 
 export function FinalCta() {
   return (
-    <section className="relative overflow-hidden bg-ink py-28 lg:py-40">
+    <section className="relative overflow-hidden bg-[#0a0a0b] py-28 lg:py-40">
       <Image
         src="/images/web/corporativo/IMG_5180.jpg"
         alt=""

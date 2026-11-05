@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { site } from "@/config/site";
 import { whatsappLink } from "@/lib/whatsapp";
 import { Cta } from "@/components/ui/Cta";
@@ -6,8 +9,31 @@ import { Container } from "@/components/ui/Container";
 import { HeroBackground } from "@/components/HeroBackground";
 
 export function Hero() {
+  const [offset, setOffset] = useState(0);
+  const [viewport, setViewport] = useState(0);
+
+  useEffect(() => {
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const y = Math.min(window.scrollY, window.innerHeight * 0.9);
+        setOffset(y * 0.22);
+      });
+    };
+    setViewport(window.innerHeight);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  const fade = viewport ? Math.max(0, 1 - offset / (viewport * 0.55)) : 1;
+
   return (
-    <section id="inicio" className="relative min-h-[100svh] overflow-hidden bg-ink">
+    <section id="inicio" className="relative min-h-[100svh] overflow-hidden bg-[#0a0a0b]">
       <HeroBackground slides={site.hero.images} />
 
       <div
@@ -15,12 +41,24 @@ export function Hero() {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(125deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.55) 48%, rgba(0,0,0,0.12) 100%)",
+            "linear-gradient(125deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.18) 100%), radial-gradient(120% 110% at 50% 40%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.45) 78%, rgba(0,0,0,0.85) 100%)",
         }}
       />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-b from-transparent to-paper"
+      />
 
-      <Container className="relative z-10 flex h-full min-h-[100svh] flex-col justify-center pb-28 pt-32">
-        <div className="max-w-2xl">
+      <Container
+        className="relative z-10 flex h-full min-h-[100svh] flex-col justify-center pb-32 pt-32"
+      >
+        <div
+          className="max-w-2xl transition-transform duration-200 ease-out will-change-transform"
+          style={{
+            transform: `translateY(${offset}px)`,
+            opacity: fade,
+          }}
+        >
           <div className="hero-in" style={{ animationDelay: "0ms" }}>
             <Eyebrow dark>Fotografia profissional</Eyebrow>
           </div>
@@ -71,6 +109,18 @@ export function Hero() {
           </div>
         </div>
       </Container>
+
+      <div
+        aria-hidden="true"
+        className="absolute bottom-8 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-3 sm:flex"
+      >
+        <span className="text-[9px] font-medium uppercase tracking-[0.4em] text-white/50">
+          Role para explorar
+        </span>
+        <span className="block h-14 w-px overflow-hidden bg-white/15">
+          <span className="scroll-cue-line block h-full w-full bg-white/80" />
+        </span>
+      </div>
     </section>
   );
 }

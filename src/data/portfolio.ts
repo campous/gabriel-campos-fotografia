@@ -214,83 +214,43 @@ const corporativo: Draft[] = [
   },
   {
     id: "cor-04",
-    src: "/images/web/corporativo/IMG_7677.jpg",
+    src: "/images/web/corporativo/IMG_5186.jpg",
     alt: "Fotografia corporativa – 04",
   },
   {
     id: "cor-05",
-    src: "/images/web/corporativo/IMG_5186.jpg",
+    src: "/images/web/corporativo/IMG_5181.jpg",
     alt: "Fotografia corporativa – 05",
   },
   {
     id: "cor-06",
-    src: "/images/web/corporativo/IMG_5181.jpg",
+    src: "/images/web/corporativo/IMG_5188.jpg",
     alt: "Fotografia corporativa – 06",
   },
   {
     id: "cor-07",
-    src: "/images/web/corporativo/IMG_5188.jpg",
+    src: "/images/web/corporativo/IMG_8108.jpg",
     alt: "Fotografia corporativa – 07",
   },
   {
     id: "cor-08",
-    src: "/images/web/corporativo/IMG_8108.jpg",
+    src: "/images/web/corporativo/IMG_5184.jpg",
     alt: "Fotografia corporativa – 08",
   },
   {
     id: "cor-09",
-    src: "/images/web/corporativo/IMG_5184.jpg",
+    src: "/images/web/corporativo/IMG_5192.jpg",
     alt: "Fotografia corporativa – 09",
   },
   {
     id: "cor-10",
-    src: "/images/web/corporativo/IMG_5192.jpg",
+    src: "/images/web/corporativo/IMG_8114.jpg",
     alt: "Fotografia corporativa – 10",
   },
   {
     id: "cor-11",
-    src: "/images/web/corporativo/IMG_8114.jpg",
-    alt: "Fotografia corporativa – 11",
-  },
-  {
-    id: "cor-12",
-    src: "/images/web/corporativo/IMG_7682.jpg",
-    alt: "Fotografia corporativa – 12",
-  },
-  {
-    id: "cor-13",
-    src: "/images/web/corporativo/IMG_7686.jpg",
-    alt: "Fotografia corporativa – 13",
-  },
-  {
-    id: "cor-14",
     src: "/images/web/corporativo/IMG_8044.jpg",
-    alt: "Fotografia corporativa – 14",
-  },
-  {
-    id: "cor-15",
-    src: "/images/web/corporativo/WhatsApp-Image-2026-08-27-at-110608.jpg",
-    alt: "Fotografia corporativa – 15",
-  },
-  {
-    id: "cor-16",
-    src: "/images/web/corporativo/WhatsApp-Image-2026-08-27-at-111345.jpg",
-    alt: "Fotografia corporativa – 16",
-  },
-  {
-    id: "cor-17",
-    src: "/images/web/corporativo/IMG_7649.jpg",
-    alt: "Fotografia corporativa – 17",
-  },
-  {
-    id: "cor-18",
-    src: "/images/web/corporativo/WhatsApp-Image-2026-08-27-at-120000.jpg",
-    alt: "Fotografia corporativa – 18",
-  },
-  {
-    id: "cor-19",
-    src: "/images/web/corporativo/WhatsApp-Image-2026-08-27-at-092231.jpg",
-    alt: "Fotografia corporativa – 19",
+    alt: "Fotografia corporativa – 11",
   },
 ];
 

@@ -11,10 +11,10 @@ export function About() {
       <Container>
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
           <Reveal className="lg:col-span-5">
-            <figure className="relative">
+            <figure className="group relative">
               <div
                 aria-hidden="true"
-                className="absolute -bottom-4 -left-4 hidden h-full w-full border border-neutral-300 sm:block"
+                className="absolute -bottom-4 -left-4 hidden h-full w-full border border-white/15 transition-transform duration-500 ease-out group-hover:translate-x-1 group-hover:translate-y-1 sm:block"
               />
               <div className="relative aspect-[3/4] overflow-hidden bg-bone">
                 <ProtectedImage
@@ -22,10 +22,11 @@ export function About() {
                   alt={site.about.imageAlt}
                   fill
                   sizes="(max-width: 1024px) 90vw, 42vw"
+                  className="transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
                 />
               </div>
               <figcaption className="mt-5 flex items-center gap-3 text-[11px] uppercase tracking-[0.24em] text-ash">
-                <span aria-hidden="true" className="inline-block h-px w-6 bg-neutral-400" />
+                <span aria-hidden="true" className="inline-block h-px w-6 bg-white/25" />
                 {site.brand.fullName}
               </figcaption>
             </figure>
@@ -45,7 +46,7 @@ export function About() {
                 {site.about.paragraphs.map((paragraph) => (
                   <p
                     key={paragraph}
-                    className="max-w-lg text-base leading-[1.85] text-neutral-600"
+                    className="max-w-lg text-base leading-[1.85] text-neutral-400"
                   >
                     {paragraph}
                   </p>
@@ -55,7 +56,7 @@ export function About() {
             <Reveal delay={240}>
               <a
                 href={site.about.cta.href}
-                className="group mt-9 inline-flex items-center gap-2 border-b border-ink pb-1 text-[13px] font-semibold uppercase tracking-[0.18em] text-ink transition-colors hover:text-neutral-500"
+                className="group mt-9 inline-flex items-center gap-2 border-b border-ink/60 pb-1 text-[13px] font-semibold uppercase tracking-[0.18em] text-ink transition-colors hover:border-white hover:text-white"
               >
                 {site.about.cta.label}
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

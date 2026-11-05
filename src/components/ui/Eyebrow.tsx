@@ -13,7 +13,7 @@ export function Eyebrow({
     >
       <span
         aria-hidden="true"
-        className={`inline-block h-px w-8 ${dark ? "bg-white/40" : "bg-neutral-400"}`}
+        className={`inline-block h-px w-8 ${dark ? "bg-white/50" : "bg-white/45"}`}
       />
       {children}
     </p>

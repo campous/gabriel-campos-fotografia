@@ -53,11 +53,15 @@ export function Contact() {
                   href={channel.href}
                   target={channel.href.startsWith("http") ? "_blank" : undefined}
                   rel={channel.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="group flex h-full flex-col border border-neutral-300 bg-paper p-7 transition-colors duration-300 hover:border-ink lg:p-9"
+                  className="group relative flex h-full flex-col overflow-hidden border border-white/10 bg-[#111113] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-white/35 lg:p-9"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-white transition-transform duration-500 group-hover:scale-x-100"
+                  />
                   <div className="flex items-center justify-between">
-                    <Icon className="h-7 w-7 text-neutral-500 transition-colors duration-300 group-hover:text-ink" />
-                    <ArrowUpRight className="h-5 w-5 text-neutral-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
+                    <Icon className="h-7 w-7 text-neutral-500 transition-colors duration-300 group-hover:text-white" />
+                    <ArrowUpRight className="h-5 w-5 text-white/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
                   </div>
                   <p className="mt-10 text-[11px] font-semibold uppercase tracking-[0.24em] text-ash">
                     {channel.label}
@@ -65,7 +69,7 @@ export function Contact() {
                   <p className="mt-2 text-lg font-medium break-words text-ink">
                     {channel.value}
                   </p>
-                  <p className="mt-2 text-[13px] leading-relaxed text-neutral-500">
+                  <p className="mt-2 text-[13px] leading-relaxed text-neutral-400">
                     {channel.hint}
                   </p>
                 </a>

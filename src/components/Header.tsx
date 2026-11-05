@@ -5,15 +5,42 @@ import { site } from "@/config/site";
 import { CameraIcon, CloseIcon, MenuIcon, WhatsAppIcon } from "@/components/icons";
 import { whatsappLink } from "@/lib/whatsapp";
 
+const sectionIds = site.nav.map((item) => item.href.slice(1));
+
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 32);
+      const total =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(total > 0 ? Math.min((y / total) * 100, 100) : 0);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -30,7 +57,7 @@ export function Header() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           floating
-            ? "border-b border-neutral-200/80 bg-paper/95 backdrop-blur-md"
+            ? "border-b border-white/10 bg-paper/85 backdrop-blur-xl"
             : "border-b border-transparent bg-transparent"
         }`}
       >
@@ -57,29 +84,30 @@ export function Header() {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-9 lg:flex" aria-label="Navegação principal">
-            {site.nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className={`text-[13px] font-medium tracking-wide transition-colors duration-300 ${
-                  floating
-                    ? "text-neutral-700 hover:text-ink"
-                    : "text-white/85 hover:text-white"
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
+          <nav
+            className="hidden items-center gap-9 lg:flex"
+            aria-label="Navegação principal"
+          >
+            {site.nav.map((item) => {
+              const isActive = active === item.href.slice(1);
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "true" : undefined}
+                  className={`relative pb-1 text-[13px] font-medium tracking-wide transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-white after:transition-transform after:duration-300 ${
+                    floating ? "text-white/75 hover:text-white" : "text-white/85 hover:text-white"
+                  } ${isActive ? "after:scale-x-100" : "after:scale-x-0"}`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
             <a
               href={whatsappLink(site.whatsapp.messages.geral)}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.16em] transition-colors duration-300 ${
-                floating
-                  ? "bg-ink text-white hover:bg-neutral-700"
-                  : "bg-white text-ink hover:bg-neutral-200"
-              }`}
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-neutral-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-neutral-200"
             >
               <WhatsAppIcon className="h-4 w-4" />
               Orçamento
@@ -96,10 +124,16 @@ export function Header() {
             <MenuIcon className="h-6 w-6" />
           </button>
         </div>
+
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-[-1px] h-[2px] origin-left bg-white transition-transform duration-150 ease-out"
+          style={{ transform: `scaleX(${progress / 100})` }}
+        />
       </header>
 
       <div
-        className={`fixed inset-0 z-[60] flex flex-col bg-ink text-white transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-0 z-[60] flex flex-col bg-[#0c0c0e] text-white transition-opacity duration-300 lg:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         role="dialog"
@@ -148,7 +182,7 @@ export function Header() {
             href={whatsappLink(site.whatsapp.messages.geral)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2.5 rounded-full bg-white px-6 py-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-ink"
+            className="flex items-center justify-center gap-2.5 rounded-full bg-white px-6 py-4 text-[13px] font-semibold uppercase tracking-[0.18em] text-neutral-950"
           >
             <WhatsAppIcon className="h-5 w-5" />
             Falar com Gabriel

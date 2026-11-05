@@ -1,7 +1,8 @@
 # Gabriel Campos Fotografia
 
 Website de portfólio premium para o fotógrafo Gabriel Campos. Construído com
-Next.js (App Router), TypeScript, Tailwind CSS e hospedagem otimizada para Vercel.
+Next.js (App Router), TypeScript, Tailwind CSS e exportação estática publicada
+na Cloudflare Pages.
 
 ## Rodar localmente
 
@@ -41,14 +42,14 @@ componentes:
    (somente número com DDI: `5511999999999`) e `whatsapp.display`.
 2. **Instagram e e-mail** — mesmos campos em `src/config/site.ts`.
 3. **Adicionar fotografias** — coloque os arquivos originais em
-   `public/images/portfolio/<categoria>/` e peça para otimizá-los. As versões
-   web ficam em `public/images/web/<categoria>/` (os originais não são
-   commitados no git) e são referenciadas em `src/data/portfolio.ts`:
+   `assets/masters/<categoria>/` (ficam fora do site e não são commitados) e
+   salve as versões web em `public/images/web/<categoria>/`. As versões web são
+   referenciadas em `src/data/portfolio.ts`:
 
    ```ts
    {
      id: "ani-07",
-     src: "/images/web/aniversarios/07.jpg", // caminho otimizado
+     src: "/images/web/aniversarios/07.jpg", // caminho da versão web
      alt: "Descrição da fotografia",
      title: "Legenda opcional exibida no lightbox",
      cols: 1,   // 1 ou 2 colunas no desktop
@@ -56,6 +57,10 @@ componentes:
      watermark: true, // aplica marca d'água discreta
    }
    ```
+
+   Depois rode `npm run images` (ou apenas `npm run dev`/`npm run build`): as
+   variantes responsivas em WebP são geradas automaticamente em
+   `public/images/opt/` a partir das versões web.
 
    O item é 100% editável: `cols`, `rows`, `mobileCols`, `mobileRows`, `title`,
    `watermark` são opcionais. Para **remover** as imagens de demonstração
@@ -70,17 +75,26 @@ componentes:
 
 ## Performance e imagem
 
-- `next/image` com formatos AVIF/WebP automáticos, lazy loading, `sizes`
-  responsivos e cache configurado em `next.config.ts`.
+- O site é **100% estático** (`output: "export"`): o build gera a pasta `out/`,
+  publicada na Cloudflare Pages — sem servidor, sem funções, sem custo.
+- `next/image` com `sizes` responsivos, lazy loading nativo e loader próprio
+  (`src/lib/image-loader.ts`).
+- No `prebuild`, `scripts/optimize-images.mjs` gera variantes WebP responsivas
+  (640 / 1080 / 1600 / 2200 px) a partir de `public/images/web`, sem ampliar e
+  sem alterar enquadramento ou cor. O navegador baixa só a largura necessária.
 - As imagens do portfólio só renderizam por categoria selecionada (sob demanda).
 - O hero é o único carregamento prioritário (`fetchPriority="high"` + eager).
+- Cache de longo prazo para imagens e assets em `public/_headers`.
 
-## Disponibilidade para Vercel
+## Publicação (Cloudflare Pages)
 
-1. `git init && git add . && git commit`
-2. Importe o repositório em https://vercel.com/new
-3. Em `src/config/site.ts`, atualize `site.url` para o domínio final (o campo
-   alimenta sitemap, robots, canonical e Open Graph).
+1. O build é o padrão do projeto: `npm run build` (gera `out/`).
+2. Envie para o GitHub (`git push origin master`).
+3. A publicação acontece pelo GitHub Actions
+   (`.github/workflows/deploy-cloudflare.yml`) ou por `npm run deploy`
+   (wrangler) usando as credenciais da Cloudflare.
+4. Em `src/config/site.ts`, `site.url` deve apontar para o domínio final — o
+   campo alimenta sitemap, robots, canonical e Open Graph.
 
 ## Observações
 

@@ -7,7 +7,7 @@ export const site = {
     footerTagline: "Fotografia que transforma momentos em memória.",
   },
 
-  url: "https://gabriel-campos-fotografia.vercel.app",
+  url: "https://gabrielcamposfotografia.com.br",
 
   seo: {
     title: "Gabriel Campos Fotografia | Fotografia Profissional",

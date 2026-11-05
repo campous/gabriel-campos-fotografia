@@ -1,26 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Exportação estática: o resultado em `out/` é publicado na Cloudflare Pages.
+  output: "export",
   images: {
-    formats: ["image/avif", "image/webp"],
-    qualities: [40, 60, 75, 85],
+    // Sem servidor de imagens: usamos variantes WebP geradas no build
+    // (scripts/optimize-images.mjs) através de um loader próprio.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: [640, 1080, 1600, 2200],
+    imageSizes: [256, 384],
+    qualities: [60, 75, 82, 85],
     minimumCacheTTL: 604800,
-  },
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          {
-            key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=()",
-          },
-        ],
-      },
-    ];
   },
 };
 

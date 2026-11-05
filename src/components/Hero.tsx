@@ -14,15 +14,16 @@ export function Hero() {
 
   useEffect(() => {
     let frame = 0;
+    const update = () => {
+      const y = Math.min(window.scrollY, window.innerHeight * 0.9);
+      setOffset(y * 0.22);
+      setViewport(window.innerHeight);
+    };
     const onScroll = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const y = Math.min(window.scrollY, window.innerHeight * 0.9);
-        setOffset(y * 0.22);
-      });
+      frame = requestAnimationFrame(update);
     };
-    setViewport(window.innerHeight);
-    onScroll();
+    frame = requestAnimationFrame(update);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(frame);

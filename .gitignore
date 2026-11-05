@@ -33,11 +33,16 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
-# vercel
+# vercel (legado — migrado para Cloudflare Pages)
 .vercel
 
-# original photo masters (optimized web versions live in /public/images/web)
+# original photo masters (não vão para o git nem para o build)
+/assets/masters
 /public/images/portfolio
+
+# gerados por scripts/optimize-images.mjs (recriados no prebuild)
+/public/images/opt
+/src/lib/image-manifest.ts
 
 # runtime
 server.log
@@ -46,4 +51,3 @@ server.log
 *.tsbuildinfo
 next-env.d.ts
 
-.vercel

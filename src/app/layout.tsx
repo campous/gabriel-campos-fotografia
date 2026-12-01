@@ -65,7 +65,7 @@ const jsonLd = {
         "Fotografia infantil",
         "Fotografia corporativa",
         "Ensaios fotográficos",
-        "Fotografia esportiva",
+        "Fotografia casual",
       ],
     },
     {

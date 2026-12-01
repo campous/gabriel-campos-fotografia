@@ -21,7 +21,7 @@ export const site = {
       "fotografia infantil",
       "fotografia corporativa",
       "ensaio fotografico",
-      "fotografia esportiva",
+      "fotografia casual",
       "gabriel campos",
     ],
   },
@@ -57,16 +57,6 @@ export const site = {
         position: "50% 45%",
       },
       {
-        src: "/images/web/hero/esportes-01.jpg",
-        alt: "Fotografia esportiva por Gabriel Campos",
-        position: "50% 45%",
-      },
-      {
-        src: "/images/web/hero/esportes-02.jpg",
-        alt: "Fotografia esportiva por Gabriel Campos",
-        position: "50% 40%",
-      },
-      {
         src: "/images/web/hero/aniversario-01.jpg",
         alt: "Fotografia de aniversário infantil por Gabriel Campos",
         position: "50% 35%",
@@ -83,8 +73,8 @@ export const site = {
     eyebrow: "Por trás da câmera",
     headline: "Uma sensibilidade atenta aos detalhes que passam despercebidos.",
     paragraphs: [
-      "Gabriel Campos é fotógrafo de Nossa Senhora do Socorro, Sergipe. Sua trajetória começou na fotografia esportiva, utilizando uma Canon T6, câmera que marcou seus primeiros passos na profissão.",
-      "Hoje, continua atuando no esporte e também vem expandindo seu trabalho para a fotografia casual, infantil, corporativa e outros segmentos. Seu objetivo é se tornar um fotógrafo cada vez mais profissional, evoluindo a cada trabalho e levando sua fotografia para novos lugares.",
+      "Gabriel Campos é fotógrafo de Nossa Senhora do Socorro, Sergipe. Sua trajetória na fotografia começou com uma Canon T6, câmera que marcou seus primeiros passos na profissão e segue como parte da sua história.",
+      "Hoje, seu trabalho é voltado para a fotografia casual: ensaios, aniversários, encontros de família e eventos, sempre com um olhar próximo, natural e atento aos detalhes que passam despercebidos. Seu objetivo é se tornar um fotógrafo cada vez mais profissional, evoluindo a cada trabalho e levando sua fotografia para novos lugares.",
       "Com dedicação, aprendizado constante e fé, Gabriel acredita que está apenas no começo de uma grande trajetória.",
     ],
     image: "/images/web/about.jpg",
@@ -166,10 +156,10 @@ export const site = {
 
   instagram: [
     {
-      id: "esportiva",
+      id: "principal",
       handle: "@ocamposfoto",
       url: "https://instagram.com/ocamposfoto",
-      hint: "Fotografia esportiva",
+      hint: "Fotografia profissional",
     },
     {
       id: "casual",

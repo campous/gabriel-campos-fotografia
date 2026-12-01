@@ -2,8 +2,7 @@ export type PortfolioCategoryId =
   | "casamento"
   | "aniversario-infantil"
   | "ensaios"
-  | "corporativo"
-  | "esportes";
+  | "corporativo";
 
 export type PortfolioCategory = {
   id: PortfolioCategoryId;
@@ -28,7 +27,6 @@ export const portfolioCategories: PortfolioCategory[] = [
   { id: "aniversario-infantil", label: "Aniversário Infantil" },
   { id: "ensaios", label: "Ensaios" },
   { id: "corporativo", label: "Corporativo" },
-  { id: "esportes", label: "Esportes" },
 ];
 
 type Draft = Pick<PortfolioImage, "id" | "src" | "alt"> &
@@ -254,97 +252,11 @@ const corporativo: Draft[] = [
   },
 ];
 
-const esportes: Draft[] = [
-  {
-    id: "esp-03",
-    src: "/images/web/esportes/16082026-IMG_4681.jpg",
-    alt: "Fotografia esportiva – 03",
-  },
-  {
-    id: "esp-04",
-    src: "/images/web/esportes/esporte-acao-1370.jpg",
-    alt: "Fotografia esportiva – 04",
-    cols: 1,
-    rows: 3,
-  },
-  {
-    id: "esp-05",
-    src: "/images/web/esportes/16082026-IMG_4736.jpg",
-    alt: "Fotografia esportiva – 05",
-  },
-  {
-    id: "esp-07",
-    src: "/images/web/esportes/16082026-IMG_4529.jpg",
-    alt: "Fotografia esportiva – 07",
-  },
-  {
-    id: "esp-09",
-    src: "/images/web/esportes/24072026-IMG_0053.jpg",
-    alt: "Fotografia esportiva – 09",
-  },
-  {
-    id: "esp-10",
-    src: "/images/web/esportes/12072026-IMG_7292.jpg",
-    alt: "Fotografia esportiva – 10",
-  },
-  {
-    id: "esp-11",
-    src: "/images/web/esportes/MATHEUS1633.jpg",
-    alt: "Fotografia esportiva – 11",
-  },
-  {
-    id: "esp-13",
-    src: "/images/web/esportes/11072026-IMG_5651-2.jpg",
-    alt: "Fotografia esportiva – 13",
-  },
-  {
-    id: "esp-14",
-    src: "/images/web/esportes/16082026-IMG_4526.jpg",
-    alt: "Fotografia esportiva – 14",
-  },
-  {
-    id: "esp-15",
-    src: "/images/web/esportes/12072026-IMG_6238.jpg",
-    alt: "Fotografia esportiva – 15",
-  },
-  {
-    id: "esp-16",
-    src: "/images/web/esportes/16082026-IMG_4853.jpg",
-    alt: "Fotografia esportiva – 16",
-  },
-  {
-    id: "esp-17",
-    src: "/images/web/esportes/v2_62dbb7d4-31ae-4bfe-bd07-3fced686369e.jpg",
-    alt: "Fotografia esportiva – 17",
-  },
-  {
-    id: "esp-18",
-    src: "/images/web/esportes/14072026-IMG_7822-2.jpg",
-    alt: "Fotografia esportiva – 18",
-  },
-  {
-    id: "esp-19",
-    src: "/images/web/esportes/v2_d2348280-703c-4628-8ace-ac00cdf30c49.jpg",
-    alt: "Fotografia esportiva – 19",
-  },
-  {
-    id: "esp-20",
-    src: "/images/web/esportes/24072026-IMG_0004.jpg",
-    alt: "Fotografia esportiva – 20",
-  },
-  {
-    id: "esp-21",
-    src: "/images/web/esportes/14072026-IMG_7971-2.jpg",
-    alt: "Fotografia esportiva – 21",
-  },
-];
-
 export const portfolioImages: PortfolioImage[] = [
   ...casamento.map(withCategory("casamento")),
   ...aniversarioInfantil.map(withCategory("aniversario-infantil")),
   ...ensaios.map(withCategory("ensaios")),
   ...corporativo.map(withCategory("corporativo")),
-  ...esportes.map(withCategory("esportes")),
 ];
 
 export function getCategoryLabel(id: PortfolioCategoryId): string {

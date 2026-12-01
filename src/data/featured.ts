@@ -15,7 +15,7 @@ export const featuredImages: FeaturedImage[] = [
     rows: 2,
   },
   {
-    photoId: "esp-03",
+    photoId: "inf-02",
     cols: 2,
     rows: 1,
   },

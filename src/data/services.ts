@@ -49,16 +49,6 @@ export const services: Service[] = [
       "Olá, Gabriel! Gostaria de saber mais sobre um ensaio fotográfico.",
   },
   {
-    id: "fotografia-esportiva",
-    title: "Fotografia Esportiva",
-    description:
-      "Imagens de competições e treinos que capturam a intensidade, o esforço e a emoção do esporte.",
-    image: "/images/web/esportes/16082026-IMG_4681.jpg",
-    imageAlt: "Atleta em ação registrado por Gabriel Campos",
-    message:
-      "Olá, Gabriel! Gostaria de saber mais sobre uma cobertura de fotografia esportiva.",
-  },
-  {
     id: "eventos-em-geral",
     title: "Eventos em Geral",
     description:

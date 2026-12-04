@@ -10,19 +10,10 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    id: "casamento-civil",
-    title: "Casamento civil",
-    description:
-      "Registro discreto e sensível do momento civil, com atenção aos gestos, às emoções e aos detalhes.",
-    image: "/images/web/casamento/01072026-IMG_2814.jpg",
-    imageAlt: "Fotografia de casamento civil por Gabriel Campos",
-    serviceOption: "Casamento civil",
-  },
-  {
     id: "casamento",
     title: "Casamento",
     description:
-      "Cobertura completa da celebração, dos preparativos à festa, preservando a atmosfera do dia.",
+      "Do registro civil à celebração, cobertura completa do casamento, dos preparativos à festa, preservando a atmosfera do dia.",
     image: "/images/web/casamento/01072026-IMG_2807.jpg",
     imageAlt: "Fotografia de casamento por Gabriel Campos",
     serviceOption: "Casamento",

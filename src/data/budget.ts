@@ -1,5 +1,4 @@
 export const serviceOptions = [
-  "Casamento civil",
   "Casamento",
   "Aniversários",
   "Ensaio individual",

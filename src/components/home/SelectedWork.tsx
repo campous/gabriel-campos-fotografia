@@ -22,16 +22,21 @@ export function SelectedWork() {
   const sectionRef = useRef<HTMLElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const totalSlides = Math.ceil(items.length / itemsPerView);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   if (items.length === 0) return null;
 
-  // Auto-play logic
+  // Auto-play logic - criar novo intervalo sempre que totalSlides muda
   useEffect(() => {
-    const interval = setInterval(() => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+
+    intervalRef.current = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % totalSlides);
     }, 3000); // 3 segundos
 
-    return () => clearInterval(interval);
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
   }, [totalSlides]);
 
   // GSAP animation for carousel movement
@@ -115,7 +120,7 @@ export function SelectedWork() {
                   return (
                     <div
                       key={`${slideIndex}-${itemIndex}`}
-                      className="relative flex-1 aspect-[3/4] overflow-hidden bg-surface group"
+                      className="relative flex-1 aspect-[2/3] overflow-hidden bg-surface group"
                     >
                       <Link
                         href={`/portfolio/${image.category}`}
@@ -157,7 +162,14 @@ export function SelectedWork() {
             {Array.from({ length: totalSlides }).map((_, index) => (
               <button
                 key={index}
-                onClick={() => setCurrentIndex(index)}
+                onClick={() => {
+                  setCurrentIndex(index);
+                  // Resetar intervalo ao clicar
+                  if (intervalRef.current) clearInterval(intervalRef.current);
+                  intervalRef.current = setInterval(() => {
+                    setCurrentIndex((prev) => (prev + 1) % totalSlides);
+                  }, 3000);
+                }}
                 aria-label={`Ir para slide ${index + 1}`}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
                   index === currentIndex ? "w-6 bg-ink" : "w-1.5 bg-white/20"

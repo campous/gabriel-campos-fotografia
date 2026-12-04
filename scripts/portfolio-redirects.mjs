@@ -2,10 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 
 const { categories } = JSON.parse(await readFile("content/portfolio.json", "utf8"));
 const slugs = new Set(categories.map(({ slug }) => slug));
-const rules = [
-  "/admin https://app.pagescms.org/ 302",
-  "/admin/ https://app.pagescms.org/ 302",
-];
+const rules = [];
 
 // O link antigo continua útil mesmo se o fotógrafo reorganizar as categorias.
 if (!slugs.has("eventos")) {

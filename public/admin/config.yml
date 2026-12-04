@@ -1,0 +1,394 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.4.0/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: campous/gabriel-campos-fotografia
+  branch: master
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.fotocampous.workers.dev
+  site_domain: gabrielcamposfotografia.com.br
+
+media_folder: assets/web
+public_folder: /images/web
+
+site_url: https://gabrielcamposfotografia.com.br
+logo_url: /images/web/hero/hero.jpg
+
+slug:
+  encoding: ascii
+  sanitize_replacement: '-'
+
+collections:
+  - name: portfolio
+    label: Portfólio
+    label_singular: Categoria
+    folder: content
+    create: false
+    delete: false
+    slug: portfolio
+    extension: json
+    format: json
+    fields:
+      - label: Categorias
+        name: categories
+        widget: list
+        required: true
+        min: 1
+        collapsed: true
+        summary: "{{fields.label}} ({{fields.slug}})"
+        fields:
+          - label: Nome da categoria
+            name: label
+            widget: string
+            required: true
+          - label: Endereço da categoria
+            name: slug
+            widget: string
+            required: true
+            hint: "Exemplo: ensaios aparece em /portfolio/ensaios. Use um endereço único. Para mudar só o nome exibido, mantenha este campo."
+            pattern:
+              - '^[a-z0-9]+(-[a-z0-9]+)*$'
+              - "Use letras minúsculas sem acentos, números e hífens entre palavras."
+          - label: Descrição da categoria
+            name: description
+            widget: text
+            required: true
+          - label: Fotos
+            name: photos
+            widget: list
+            collapsed: true
+            summary: "{{index}}. {{fields.alt}}"
+            fields:
+              - label: Imagem
+                name: src
+                widget: image
+                required: true
+                media_folder: ""
+                public_folder: ""
+              - label: Descrição da foto
+                name: alt
+                widget: string
+                required: true
+                hint: Descreva o que aparece na foto para quem usa leitor de tela.
+              - label: Coleção
+                name: collection
+                widget: string
+                hint: "Use o mesmo nome para agrupar fotos do mesmo trabalho. Exemplo: Corporativo."
+              - label: Mostrar marca d'água na galeria
+                name: watermark
+                widget: boolean
+              - label: Ordem de destaque na página inicial
+                name: featuredOrder
+                widget: number
+                hint: "Opcional. A página inicial mostra até quatro fotos, começando pelo menor número."
+                min: 1
+                required: false
+
+  - name: site
+    label: Dados do site
+    folder: src/config
+    create: false
+    delete: false
+    slug: site
+    extension: ts
+    format: yaml-frontmatter
+    fields:
+      - label: Marca
+        name: brand
+        widget: object
+        fields:
+          - label: Nome
+            name: name
+            widget: string
+            default: "Gabriel Campos"
+          - label: Sufixo
+            name: suffix
+            widget: string
+            default: "Fotografia"
+          - label: Nome completo
+            name: fullName
+            widget: string
+            default: "Gabriel Campos Fotografia"
+          - label: Slogan
+            name: tagline
+            widget: string
+            default: "Muito além de fotografias, histórias que merecem ser lembradas."
+          - label: Slogan do rodapé
+            name: footerTagline
+            widget: string
+            default: "Fotografia que transforma momentos em memória."
+      - label: URL do site
+        name: url
+        widget: string
+        default: "https://gabrielcamposfotografia.com.br"
+      - label: SEO
+        name: seo
+        widget: object
+        fields:
+          - label: Título
+            name: title
+            widget: string
+            default: "Gabriel Campos Fotografia | Fotografia Profissional"
+          - label: Descrição
+            name: description
+            widget: text
+            default: "Fotografia profissional para casamentos, aniversários, ensaios e eventos. Cobertura com sensibilidade artística e atenção aos detalhes. Fale com Gabriel Campos."
+          - label: Palavras-chave
+            name: keywords
+            widget: list
+            field:
+              label: Palavra-chave
+              name: keyword
+              widget: string
+      - label: Navegação
+        name: nav
+        widget: list
+        fields:
+          - label: Rótulo
+            name: label
+            widget: string
+          - label: Link
+            name: href
+            widget: string
+      - label: Hero
+        name: hero
+        widget: object
+        fields:
+          - label: Nome
+            name: name
+            widget: string
+            default: "Gabriel Campos"
+          - label: Manchete
+            name: headline
+            widget: string
+            default: "Muito além de fotografias, histórias que merecem ser lembradas."
+          - label: Texto de apoio
+            name: support
+            widget: text
+            default: "Fotógrafo dedicado a transformar momentos reais em memórias que permanecem."
+          - label: Botão principal
+            name: primaryCta
+            widget: string
+            default: "Conheça meu trabalho"
+          - label: Botão secundário
+            name: secondaryCta
+            widget: string
+            default: "Solicite um orçamento"
+          - label: Imagem
+            name: image
+            widget: image
+            required: true
+          - label: Alt da imagem
+            name: imageAlt
+            widget: string
+            default: "Gabriel Campos, fotógrafo"
+      - label: Sobre mim
+        name: about
+        widget: object
+        fields:
+          - label: Eyebrow
+            name: eyebrow
+            widget: string
+            default: "Sobre mim"
+          - label: Manchete
+            name: headline
+            widget: string
+            default: "Quem está por trás da câmera."
+          - label: Parágrafos
+            name: paragraphs
+            widget: list
+            field:
+              label: Parágrafo
+              name: paragraph
+              widget: text
+          - label: Imagem
+            name: image
+            widget: image
+            required: true
+          - label: Alt da imagem
+            name: imageAlt
+            widget: string
+            default: "Retrato de Gabriel Campos"
+          - label: Botão CTA
+            name: cta
+            widget: object
+            fields:
+              - label: Rótulo
+                name: label
+                widget: string
+                default: "Solicitar orçamento"
+              - label: Link
+                name: href
+                widget: string
+                default: "/contato"
+      - label: Portfólio
+        name: portfolio
+        widget: object
+        fields:
+          - label: Eyebrow
+            name: eyebrow
+            widget: string
+            default: "Portfólio"
+          - label: Manchete
+            name: headline
+            widget: string
+            default: "Histórias registradas com sensibilidade."
+          - label: Texto de apoio
+            name: support
+            widget: text
+            default: "Escolha uma categoria para explorar as galerias. Cada imagem abre em tamanho ampliado."
+      - label: Serviços
+        name: services
+        widget: object
+        fields:
+          - label: Eyebrow
+            name: eyebrow
+            widget: string
+            default: "Serviços"
+          - label: Manchete
+            name: headline
+            widget: string
+            default: "Como posso registrar o seu momento."
+          - label: Texto de apoio
+            name: support
+            widget: text
+            default: "Cada serviço é pensado com cuidado. Escolha o que faz sentido para você e peça um orçamento."
+      - label: Contato
+        name: contact
+        widget: object
+        fields:
+          - label: Eyebrow
+            name: eyebrow
+            widget: string
+            default: "Contato"
+          - label: Manchete
+            name: headline
+            widget: string
+            default: "Vamos conversar sobre o seu momento?"
+          - label: Texto de apoio
+            name: support
+            widget: text
+            default: "Preencha o formulário com os detalhes e eu respondo pelo WhatsApp com atenção ao que você precisa."
+      - label: WhatsApp
+        name: whatsapp
+        widget: object
+        fields:
+          - label: Número (com DDI, sem formatação)
+            name: number
+            widget: string
+            default: "557998498036"
+            pattern:
+              - '^\d{10,15}$'
+              - "Somente números com DDI, ex: 557998498036"
+          - label: Exibição
+            name: display
+            widget: string
+            default: "+55 (79) 98498-0036"
+          - label: Mensagens
+            name: messages
+            widget: object
+            fields:
+              - label: Geral
+                name: geral
+                widget: text
+                default: "Olá, Gabriel! Vi seu site e gostaria de conversar sobre um trabalho de fotografia."
+              - label: Portfólio
+                name: portfolio
+                widget: text
+                default: "Olá, Gabriel! Vi seu portfólio e gostaria de saber mais sobre uma cobertura."
+              - label: Orçamento
+                name: budget
+                widget: text
+                default: "Olá, Gabriel! Gostaria de solicitar um orçamento para um trabalho de fotografia."
+      - label: Instagram
+        name: instagram
+        widget: list
+        fields:
+          - label: ID
+            name: id
+            widget: string
+          - label: Handle
+            name: handle
+            widget: string
+          - label: URL
+            name: url
+            widget: string
+          - label: Dica
+            name: hint
+            widget: string
+      - label: E-mail
+        name: email
+        widget: object
+        fields:
+          - label: Endereço
+            name: address
+            widget: string
+            default: "fotocampous@gmail.com"
+          - label: Link mailto
+            name: mailto
+            widget: string
+            default: "mailto:fotocampous@gmail.com?subject=Or%C3%A7amento%20de%20fotografia"
+
+  - name: services
+    label: Serviços
+    folder: src/data
+    create: true
+    delete: true
+    slug: services
+    extension: ts
+    format: yaml-frontmatter
+    fields:
+      - label: ID
+        name: id
+        widget: string
+        required: true
+        pattern:
+          - '^[a-z0-9-]+$'
+          - "Use apenas letras minúsculas, números e hífens."
+      - label: Título
+        name: title
+        widget: string
+        required: true
+      - label: Descrição
+        name: description
+        widget: text
+        required: true
+      - label: Imagem
+        name: image
+        widget: image
+        required: true
+      - label: Alt da imagem
+        name: imageAlt
+        widget: string
+        required: true
+      - label: Opção no formulário
+        name: serviceOption
+        widget: string
+        required: true
+        hint: Valor usado para pré-selecionar o serviço no formulário de orçamento.
+
+  - name: testimonials
+    label: Depoimentos
+    folder: src/data
+    create: true
+    delete: true
+    slug: testimonials
+    extension: ts
+    format: yaml-frontmatter
+    fields:
+      - label: Depoimento
+        name: quote
+        widget: text
+        required: true
+      - label: Nome do cliente
+        name: name
+        widget: string
+        required: true
+      - label: Serviço
+        name: service
+        widget: string
+        required: true
+      - label: Placeholder
+        name: placeholder
+        widget: boolean
+        default: false

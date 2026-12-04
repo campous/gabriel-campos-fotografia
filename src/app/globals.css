@@ -39,6 +39,7 @@ body {
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   font-synthesis: none;
+  text-wrap: balance;
 }
 
 ::selection {
@@ -298,6 +299,14 @@ a, button, input, select, textarea {
   background-size: 100% 1px;
 }
 .field option { background: #111112; color: var(--color-ink); }
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-ink);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-bg) inset;
+  caret-color: var(--color-ink);
+  transition: background-color 9999s ease-in-out 0s;
+}
 select.field {
   background-image:
     linear-gradient(var(--color-ink), var(--color-ink)),

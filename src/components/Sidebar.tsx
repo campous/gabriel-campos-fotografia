@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/config/site";
 import { InstagramIcon, MenuIcon, CloseIcon, WhatsAppIcon } from "@/components/icons";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -76,11 +76,26 @@ function SocialLinks() {
 
 export function Sidebar() {
   const [open, setOpen] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
+    if (!open) {
       document.body.style.overflow = "";
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const timer = window.setTimeout(() => closeRef.current?.focus(), 0);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
     };
   }, [open]);
 
@@ -145,6 +160,7 @@ export function Sidebar() {
         aria-modal="true"
         aria-label="Menu de navegação"
         aria-hidden={!open}
+        inert={!open}
       >
         <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
           <span className="font-display text-[19px] text-white">Gabriel Campos</span>
@@ -153,6 +169,7 @@ export function Sidebar() {
             onClick={() => setOpen(false)}
             aria-label="Fechar menu"
             className="p-2 text-white"
+            ref={closeRef}
           >
             <CloseIcon className="h-6 w-6" />
           </button>

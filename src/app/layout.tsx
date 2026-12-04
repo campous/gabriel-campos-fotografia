@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 import { site } from "@/config/site";
+import { Sidebar } from "@/components/Sidebar";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { SiteProtection } from "@/components/SiteProtection";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -19,7 +22,10 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: site.seo.title,
+  title: {
+    default: site.seo.title,
+    template: `%s | ${site.brand.fullName}`,
+  },
   description: site.seo.description,
   keywords: [...site.seo.keywords],
   alternates: {
@@ -47,65 +53,61 @@ export const metadata: Metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0a0a0b",
+  themeColor: "#080808",
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Person",
-      name: site.brand.fullName,
-      jobTitle: "Fotógrafo Profissional",
-      url: site.url,
-      sameAs: site.instagram.map((ig) => ig.url),
-      knowsAbout: [
-        "Fotografia de eventos",
-        "Fotografia de aniversários",
-        "Fotografia infantil",
-        "Fotografia corporativa",
-        "Ensaios fotográficos",
-        "Fotografia casual",
-      ],
-    },
-    {
-      "@type": "ProfessionalService",
+      "@type": "LocalBusiness",
+      "@id": `${site.url}/#business`,
       name: site.brand.fullName,
       url: site.url,
       description: site.seo.description,
-      image: `${site.url}/opengraph-image`,
+      telephone: `+${site.whatsapp.number}`,
+      email: site.email.address,
+      image: `${site.url}/images/web/hero/hero.jpg`,
       priceRange: "$$",
-      areaServed: { "@type": "Country", name: "Brasil" },
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: `+${site.whatsapp.number}`,
-        contactType: "customer service",
-        availableLanguage: "Portuguese",
-      },
+      areaServed: "Sergipe, Brasil",
+      sameAs: site.instagram.map((ig) => ig.url),
+    },
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      name: site.brand.name,
+      jobTitle: "Fotógrafo",
+      url: site.url,
+      sameAs: site.instagram.map((ig) => ig.url),
     },
     {
       "@type": "WebSite",
-      name: site.brand.fullName,
+      "@id": `${site.url}/#website`,
       url: site.url,
+      name: site.brand.fullName,
+      description: site.seo.description,
       inLanguage: "pt-BR",
+      publisher: { "@id": `${site.url}/#business` },
     },
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${cormorant.variable} ${inter.variable}`}
-    >
-      <body className="flex min-h-screen flex-col bg-paper font-sans antialiased">
+    <html lang="pt-BR" className={`${inter.variable} ${cormorant.variable}`}>
+      <body className="site-shell antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {children}
+        <SiteProtection />
+        <Sidebar />
+        <div className="page-main">{children}</div>
+        <WhatsAppFloat />
       </body>
     </html>
   );

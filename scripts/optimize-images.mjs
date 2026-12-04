@@ -82,9 +82,10 @@ async function main() {
       continue;
     }
 
-    // Só gera larguras menores que a original + a própria largura original.
+    // Só gera larguras menores que a original, limitadas à maior largura útil.
+    const maxTarget = TARGET_WIDTHS[TARGET_WIDTHS.length - 1];
     const widths = [...new Set(
-      [...TARGET_WIDTHS.filter((w) => w < meta.width), meta.width]
+      [...TARGET_WIDTHS.filter((w) => w < meta.width), Math.min(meta.width, maxTarget)]
     )].sort((a, b) => a - b);
 
     const outDir = path.join(OUTPUT_DIR, parsed.dir);
@@ -109,10 +110,12 @@ async function main() {
     manifest[`/images/web/${rel}`] = {
       path: parsed.dir ? `${parsed.dir}/${parsed.name}` : parsed.name,
       widths,
+      width: meta.width,
+      height: meta.height,
     };
   }
 
-  const manifestSource = `// Arquivo gerado automaticamente por scripts/optimize-images.mjs\n// Não edite à mão. Rode \`npm run images\` para regenerar.\n\nexport type ImageManifestEntry = {\n  path: string;\n  widths: number[];\n};\n\nexport const imageManifest: Record<string, ImageManifestEntry> = ${JSON.stringify(
+  const manifestSource = `// Arquivo gerado automaticamente por scripts/optimize-images.mjs\n// Não edite à mão. Rode \`npm run images\` para regenerar.\n\nexport type ImageManifestEntry = {\n  path: string;\n  widths: number[];\n  width: number;\n  height: number;\n};\n\nexport const imageManifest: Record<string, ImageManifestEntry> = ${JSON.stringify(
     manifest,
     null,
     2

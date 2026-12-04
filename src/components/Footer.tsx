@@ -1,33 +1,46 @@
+import Link from "next/link";
 import { site } from "@/config/site";
 import { whatsappLink } from "@/lib/whatsapp";
 import { Container } from "@/components/ui/Container";
-import { CameraIcon, InstagramIcon, MailIcon, WhatsAppIcon } from "@/components/icons";
+import { InstagramIcon, MailIcon, WhatsAppIcon } from "@/components/icons";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#0d0d0f] text-white">
+    <footer className="relative overflow-hidden border-t border-line bg-[#0b0b0c] text-white">
       <Container className="relative pb-[max(6.5rem,calc(5.5rem+env(safe-area-inset-bottom)))] pt-16 md:pb-16 lg:pt-20">
-        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
-          <div className="max-w-sm">
-            <a href="#inicio" className="flex items-center gap-3" aria-label={`${site.brand.fullName} — voltar ao início`}>
-              <CameraIcon className="h-5 w-5" />
-              <span className="flex flex-col leading-tight">
-                <span className="font-display text-lg font-medium tracking-wide">
-                  {site.brand.fullName}
-                </span>
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Link href="/" className="inline-flex flex-col" aria-label={`${site.brand.fullName} — início`}>
+              <span className="font-display text-2xl leading-none font-medium tracking-[0.01em]">
+                {site.brand.name}
               </span>
-            </a>
-            <p className="mt-4 font-display text-xl italic text-white/60">
+              <span className="mt-2 text-[9px] font-semibold uppercase tracking-[0.42em] text-dim">
+                {site.brand.suffix}
+              </span>
+            </Link>
+            <p className="mt-6 max-w-sm font-display text-xl italic leading-snug text-white/55 sm:text-2xl">
               {site.brand.footerTagline}
             </p>
           </div>
 
-          <nav className="flex flex-col gap-3" aria-label="Redes e contato">
+          <nav className="flex flex-col gap-3 lg:col-span-3" aria-label="Navegação do rodapé">
+            {site.nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-[13px] tracking-[0.06em] text-white/60 transition-colors hover:text-white"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex flex-col gap-3 lg:col-span-4">
             <a
               href={whatsappLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-3 text-[14px] text-white/70 transition-colors hover:text-white"
+              className="group inline-flex items-center gap-3 text-[13px] text-white/70 transition-colors hover:text-white"
             >
               <WhatsAppIcon className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
               {site.whatsapp.display}
@@ -38,7 +51,7 @@ export function Footer() {
                 href={ig.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 text-[14px] text-white/70 transition-colors hover:text-white"
+                className="group inline-flex items-center gap-3 text-[13px] text-white/70 transition-colors hover:text-white"
               >
                 <InstagramIcon className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
                 {ig.handle}
@@ -46,26 +59,27 @@ export function Footer() {
             ))}
             <a
               href={site.email.mailto}
-              className="group inline-flex items-center gap-3 text-[14px] text-white/70 transition-colors hover:text-white"
+              className="group inline-flex items-center gap-3 text-[13px] text-white/70 transition-colors hover:text-white"
             >
               <MailIcon className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
               {site.email.address}
             </a>
-          </nav>
+          </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-7 text-[12px] text-white/45 md:flex-row md:items-center md:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-line pt-7 text-[11px] tracking-[0.06em] text-white/35 md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {site.brand.fullName}. Todos os direitos reservados.
           </p>
+          <p>Sergipe · Brasil</p>
         </div>
       </Container>
 
       <p
         aria-hidden="true"
-        className="pointer-events-none select-none whitespace-nowrap text-center font-display text-[18vw] leading-[0.82] font-medium tracking-[-0.02em] text-white/[0.04] md:text-[16vw]"
+        className="pointer-events-none -mb-2 select-none whitespace-nowrap text-center font-display text-[18vw] leading-[0.8] font-medium tracking-[-0.03em] text-white/[0.035] md:text-[15vw]"
       >
-        Gabriel Campos Fotografia
+        Gabriel Campos
       </p>
     </footer>
   );

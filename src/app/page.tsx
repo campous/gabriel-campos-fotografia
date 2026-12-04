@@ -1,35 +1,21 @@
-import { Header } from "@/components/Header";
-import { Hero } from "@/components/Hero";
-import { Marquee } from "@/components/Marquee";
-import { About } from "@/components/About";
-import { PortfolioSection } from "@/components/PortfolioSection";
-import { Featured } from "@/components/Featured";
-import { Services } from "@/components/Services";
-import { Process } from "@/components/Process";
-import { FinalCta } from "@/components/FinalCta";
-import { Contact } from "@/components/Contact";
+import { HomeHero } from "@/components/home/HomeHero";
+import { SelectedWork } from "@/components/home/SelectedWork";
+import { HomeAbout } from "@/components/home/HomeAbout";
+import { HomeServices } from "@/components/home/HomeServices";
+import { CtaBand } from "@/components/home/CtaBand";
 import { Footer } from "@/components/Footer";
-import { WhatsAppFloat } from "@/components/WhatsAppFloat";
-import { SiteProtection } from "@/components/SiteProtection";
 
 export default function Home() {
   return (
     <>
-      <SiteProtection />
-      <Header />
-      <main>
-        <Hero />
-        <Marquee />
-        <About />
-        <PortfolioSection />
-        <Featured />
-        <Services />
-        <Process />
-        <FinalCta />
-        <Contact />
+      <main className="page-enter">
+        <HomeHero />
+        <SelectedWork />
+        <HomeAbout />
+        <HomeServices />
+        <CtaBand />
       </main>
       <Footer />
-      <WhatsAppFloat />
     </>
   );
 }

@@ -3,7 +3,7 @@ export const site = {
     name: "Gabriel Campos",
     suffix: "Fotografia",
     fullName: "Gabriel Campos Fotografia",
-    tagline: "Momentos que merecem ser lembrados.",
+    tagline: "Muito além de fotografias, histórias que merecem ser lembradas.",
     footerTagline: "Fotografia que transforma momentos em memória.",
   },
 
@@ -12,76 +12,56 @@ export const site = {
   seo: {
     title: "Gabriel Campos Fotografia | Fotografia Profissional",
     description:
-      "Fotografia profissional para aniversários, eventos corporativos, ensaios e eventos especiais. Cobertura com sensibilidade artística e atenção aos detalhes. Fale com Gabriel Campos.",
+      "Fotografia profissional para casamentos, aniversários, ensaios e eventos. Cobertura com sensibilidade artística e atenção aos detalhes. Fale com Gabriel Campos.",
     keywords: [
       "fotografo",
       "fotografia profissional",
-      "fotografo de eventos",
+      "fotografia de casamento",
       "fotografia de aniversario",
-      "fotografia infantil",
-      "fotografia corporativa",
       "ensaio fotografico",
+      "fotografia de eventos",
       "fotografia casual",
       "gabriel campos",
     ],
   },
 
   nav: [
-    { label: "Sobre", href: "#sobre" },
-    { label: "Portfólio", href: "#portfolio" },
-    { label: "Serviços", href: "#servicos" },
-    { label: "Contato", href: "#contato" },
+    { label: "Início", href: "/" },
+    { label: "Sobre mim", href: "/sobre" },
+    { label: "Portfólio", href: "/portfolio" },
+    { label: "Serviços", href: "/servicos" },
+    { label: "Contato", href: "/contato" },
   ] as const,
 
   hero: {
-    eyebrow: "Fotografia profissional",
-    headline: "Momentos que merecem ser lembrados.",
-    support: "Fotografia profissional para momentos que contam histórias.",
-    primaryCta: "VER PORTFÓLIO",
-    secondaryCta: "FALAR COM GABRIEL",
+    name: "Gabriel Campos",
+    headline: "Muito além de fotografias, histórias que merecem ser lembradas.",
+    support:
+      "Fotógrafo dedicado a transformar momentos reais em memórias que permanecem.",
+    primaryCta: "Conheça meu trabalho",
+    secondaryCta: "Solicite um orçamento",
+    /** Espaço preparado para foto pessoal do Gabriel (hero). */
     image: "/images/web/hero/hero.jpg",
-    images: [
-      {
-        src: "/images/web/hero/hero.jpg",
-        alt: "Banner principal — Gabriel Campos Fotografia",
-        position: "50% 40%",
-      },
-      {
-        src: "/images/web/hero/casamento-01.jpg",
-        alt: "Fotografia de casamento por Gabriel Campos",
-        position: "50% 30%",
-      },
-      {
-        src: "/images/web/hero/casamento-02.jpg",
-        alt: "Fotografia de casamento por Gabriel Campos",
-        position: "50% 45%",
-      },
-      {
-        src: "/images/web/hero/aniversario-01.jpg",
-        alt: "Fotografia de aniversário infantil por Gabriel Campos",
-        position: "50% 35%",
-      },
-      {
-        src: "/images/web/hero/corporativo-01.jpg",
-        alt: "Fotografia corporativa por Gabriel Campos",
-        position: "50% 40%",
-      },
-    ],
+    imageAlt: "Gabriel Campos, fotógrafo",
   },
 
   about: {
-    eyebrow: "Por trás da câmera",
-    headline: "Uma sensibilidade atenta aos detalhes que passam despercebidos.",
+    eyebrow: "Sobre mim",
+    headline: "Quem está por trás da câmera.",
+    /**
+     * Texto editável. Ajuste com seus dados reais (cidade, início na
+     * fotografia, tipos de trabalho) sem precisar mexer no restante da página.
+     */
     paragraphs: [
-      "Gabriel Campos é fotógrafo de Nossa Senhora do Socorro, Sergipe. Sua trajetória na fotografia começou com uma Canon T6, câmera que marcou seus primeiros passos na profissão e segue como parte da sua história.",
-      "Hoje, seu trabalho é voltado para a fotografia casual: ensaios, aniversários, encontros de família e eventos, sempre com um olhar próximo, natural e atento aos detalhes que passam despercebidos. Seu objetivo é se tornar um fotógrafo cada vez mais profissional, evoluindo a cada trabalho e levando sua fotografia para novos lugares.",
-      "Com dedicação, aprendizado constante e fé, Gabriel acredita que está apenas no começo de uma grande trajetória.",
+      "Meu trabalho nasce da observação. Antes de fotografar, busco entender o que aquele momento significa para quem está vivendo ele — e como você gostaria de se lembrar disso depois.",
+      "Prefiro acompanhar de perto, com discrição, sem interromper o que acontece. É nesse espaço entre o planejado e o espontâneo que as imagens mais verdadeiras aparecem.",
+      "Depois do registro, seleciono e trato cada foto com calma, para que a entrega tenha a mesma atenção que o dia.",
     ],
     image: "/images/web/about.jpg",
-    imageAlt: "Fotografia registrada por Gabriel Campos",
+    imageAlt: "Retrato de Gabriel Campos",
     cta: {
-      label: "CONVERSAR COM GABRIEL",
-      href: "#contato",
+      label: "Solicitar orçamento",
+      href: "/contato",
     },
   },
 
@@ -89,56 +69,21 @@ export const site = {
     eyebrow: "Portfólio",
     headline: "Histórias registradas com sensibilidade.",
     support:
-      "Selecione uma categoria e explore os trabalhos. Todas as fotografias são autorais.",
-  },
-
-  featured: {
-    eyebrow: "Destaques",
-    headline: "Algumas histórias que tive o privilégio de registrar.",
+      "Escolha uma categoria para explorar as galerias. Cada imagem abre em tamanho ampliado.",
   },
 
   services: {
     eyebrow: "Serviços",
     headline: "Como posso registrar o seu momento.",
+    support:
+      "Cada serviço é pensado com cuidado. Escolha o que faz sentido para você e peça um orçamento.",
   },
 
-  process: {
-    eyebrow: "Processo",
-    headline: "Como funciona",
-    steps: [
-      {
-        number: "01",
-        title: "Conversa",
-        description: "Entendo o evento e o que você deseja registrar.",
-      },
-      {
-        number: "02",
-        title: "Planejamento",
-        description: "Alinhamos detalhes, horários e necessidades da cobertura.",
-      },
-      {
-        number: "03",
-        title: "Registro",
-        description:
-          "Realizo a cobertura com atenção aos momentos espontâneos e importantes.",
-      },
-      {
-        number: "04",
-        title: "Entrega",
-        description: "As fotografias são tratadas e entregues com qualidade.",
-      },
-    ],
-  },
-
-  testimonials: {
-    eyebrow: "Depoimentos",
-    headline: "O que os clientes dizem",
-  },
-
-  finalCta: {
-    headline: "Vamos registrar o seu próximo momento?",
-    support: "Conte um pouco sobre o seu evento e vamos conversar.",
-    button: "SOLICITAR ORÇAMENTO",
+  contact: {
+    eyebrow: "Contato",
+    headline: "Vamos conversar sobre o seu momento?",
+    support:
+      "Preencha o formulário com os detalhes e eu respondo pelo WhatsApp com atenção ao que você precisa.",
   },
 
   whatsapp: {
@@ -172,7 +117,7 @@ export const site = {
   email: {
     address: "fotocampous@gmail.com",
     mailto:
-      "mailto:fotocampous@gmail.com?subject=Or%E7amento%20de%20fotografia",
+      "mailto:fotocampous@gmail.com?subject=Or%C3%A7amento%20de%20fotografia",
   },
 } as const;
 

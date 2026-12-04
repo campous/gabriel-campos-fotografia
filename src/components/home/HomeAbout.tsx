@@ -2,6 +2,7 @@ import { site } from "@/config/site";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProtectedImage } from "@/components/ProtectedImage";
+import { Parallax } from "@/components/Parallax";
 import { Cta } from "@/components/ui/Cta";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
@@ -22,21 +23,23 @@ const principles = [
 
 export function HomeAbout() {
   return (
-    <section className="border-y border-line bg-[#0b0b0c] py-20 lg:py-28">
+    <section className="bg-[#0a0a0a] py-20 lg:py-28">
       <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
+          <Reveal className="lg:col-span-5" variant="media">
             <figure className="relative">
               <div className="relative aspect-[4/5] overflow-hidden bg-surface">
-                <ProtectedImage
-                  src={site.about.image}
-                  alt={site.about.imageAlt}
-                  fill
-                  sizes="(max-width: 1023px) 100vw, 40vw"
-                  className="object-cover"
-                />
+                <Parallax strength={9}>
+                  <ProtectedImage
+                    src={site.about.image}
+                    alt={site.about.imageAlt}
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 40vw"
+                    className="object-cover object-[50%_35%]"
+                  />
+                </Parallax>
               </div>
-              <figcaption className="mt-4 flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-dim">
+              <figcaption className="mt-4 flex items-center justify-between text-[9px] uppercase tracking-[0.24em] text-white/35">
                 <span>Gabriel Campos</span>
                 <span>Fotógrafo</span>
               </figcaption>
@@ -46,12 +49,12 @@ export function HomeAbout() {
           <div className="lg:col-span-6 lg:col-start-7">
             <Reveal>
               <Eyebrow>Sobre mim</Eyebrow>
-              <h2 className="mt-5 font-display text-4xl leading-[1.05] font-medium tracking-[-0.015em] text-ink sm:text-5xl">
+              <h2 className="mt-6 font-display text-[clamp(2.4rem,4.8vw,4rem)] leading-[0.98] font-medium tracking-[-0.045em] text-ink">
                 Mais do que registrar,
                 <br />
-                <span className="italic text-white/70">estar presente.</span>
+                <span className="text-white/35">estar presente.</span>
               </h2>
-              <div className="mt-7 space-y-4 text-[15px] leading-relaxed text-muted">
+              <div className="mt-8 space-y-5 text-[14px] leading-[1.9] text-muted">
                 <p>
                   Cada trabalho começa com uma conversa. Entender o que importa
                   para você é o que permite registrar o dia com naturalidade, sem
@@ -64,20 +67,27 @@ export function HomeAbout() {
               </div>
             </Reveal>
 
-            <div className="mt-10 grid gap-5 sm:grid-cols-3">
+            <div className="mt-11 space-y-0">
               {principles.map((item, index) => (
                 <Reveal key={item.title} delay={index * 80}>
-                  <div className="border-t border-white/10 pt-4">
-                    <p className="font-display text-lg text-ink">{item.title}</p>
-                    <p className="mt-2 text-[12px] leading-relaxed text-dim">
-                      {item.text}
-                    </p>
+                  <div className="flex gap-5 border-t border-white/[0.08] py-5">
+                    <span className="pt-1 text-[9px] font-medium tracking-[0.2em] text-white/25">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <p className="font-display text-[17px] font-medium tracking-[-0.01em] text-ink">
+                        {item.title}
+                      </p>
+                      <p className="mt-1.5 max-w-sm text-[12px] leading-relaxed text-white/45">
+                        {item.text}
+                      </p>
+                    </div>
                   </div>
                 </Reveal>
               ))}
             </div>
 
-            <div className="mt-10">
+            <div className="mt-9">
               <Cta href="/sobre" variant="outline" withArrow>
                 Conheça minha história
               </Cta>

@@ -6,41 +6,37 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function CtaBand() {
   return (
-    <section className="relative overflow-hidden border-t border-line bg-[#0b0b0c] py-20 lg:py-28">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-20 top-1/2 h-[420px] w-[420px] -translate-y-1/2 rounded-full border border-white/[0.06]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-6 top-1/2 h-[240px] w-[240px] -translate-y-1/2 rounded-full border border-white/[0.08]"
-      />
+    <section className="relative overflow-hidden border-t border-line bg-bg py-20 lg:py-28">
       <Container className="relative">
         <Reveal>
-          <div className="max-w-4xl">
-            <p className="text-[10px] font-medium uppercase tracking-[0.32em] text-dim">
-              Vamos conversar
-            </p>
-            <h2 className="mt-5 font-display text-4xl leading-[1.02] font-medium tracking-[-0.02em] text-ink sm:text-5xl lg:text-[4.2rem]">
-              O seu momento merece
-              <br />
-              <span className="italic text-white/65">ser lembrado.</span>
-            </h2>
-            <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-muted">
-              Conte o que você está planejando. Eu respondo com atenção aos
-              detalhes e ao que faz sentido para você.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Cta href="/contato" withArrow>
-                Solicitar orçamento
-              </Cta>
-              <Cta
-                href={whatsappLink(site.whatsapp.messages.geral)}
-                variant="outline"
-                target="_blank"
-              >
-                Falar no WhatsApp
-              </Cta>
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8">
+              <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-white/35">
+                Vamos conversar
+              </p>
+              <h2 className="mt-6 font-display text-[clamp(2.6rem,6.4vw,5.6rem)] leading-[0.9] font-medium tracking-[-0.055em] text-ink">
+                O seu momento merece
+                <br />
+                <span className="text-white/30">ser lembrado.</span>
+              </h2>
+            </div>
+            <div className="lg:col-span-4">
+              <p className="max-w-sm text-[13px] leading-[1.85] text-muted">
+                Conte o que você está planejando. Eu respondo com atenção aos
+                detalhes e ao que faz sentido para você.
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <Cta href="/contato" withArrow>
+                  Solicitar orçamento
+                </Cta>
+                <Cta
+                  href={whatsappLink(site.whatsapp.messages.geral)}
+                  variant="outline"
+                  target="_blank"
+                >
+                  WhatsApp
+                </Cta>
+              </div>
             </div>
           </div>
         </Reveal>

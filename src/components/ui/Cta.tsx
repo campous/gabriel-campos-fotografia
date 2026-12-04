@@ -5,16 +5,11 @@ import { ArrowRight } from "@/components/icons";
 type Variant = "primary" | "light" | "outline" | "outlineLight" | "ghost";
 
 const styles: Record<Variant, string> = {
-  primary:
-    "bg-white text-neutral-950 hover:bg-neutral-200 focus-visible:outline-white",
-  light:
-    "bg-white text-neutral-950 hover:bg-neutral-200 focus-visible:outline-white",
-  outline:
-    "border border-white/25 text-white hover:border-white hover:bg-white/[0.04] focus-visible:outline-white",
-  outlineLight:
-    "border border-white/25 text-white hover:border-white hover:bg-white/[0.04] focus-visible:outline-white",
-  ghost:
-    "text-white/70 hover:text-white focus-visible:outline-white",
+  primary: "btn-primary",
+  light: "btn-primary",
+  outline: "btn-outline",
+  outlineLight: "btn-outline",
+  ghost: "btn-ghost link-line",
 };
 
 type CtaProps = {
@@ -27,9 +22,6 @@ type CtaProps = {
   rel?: string;
 };
 
-const base =
-  "group inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.18em] transition-all duration-300 outline-none hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2";
-
 export function Cta({
   href,
   children,
@@ -39,7 +31,7 @@ export function Cta({
   target,
   rel,
 }: CtaProps) {
-  const classes = `${base} ${styles[variant]} ${className}`;
+  const classes = `btn group ${styles[variant]} ${className}`;
   const external =
     href.startsWith("http") ||
     href.startsWith("mailto:") ||
@@ -50,7 +42,7 @@ export function Cta({
     <>
       {children}
       {withArrow ? (
-        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
       ) : null}
     </>
   );

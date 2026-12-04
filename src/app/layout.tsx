@@ -1,22 +1,28 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import localFont from "next/font/local";
+import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { site } from "@/config/site";
 import { Sidebar } from "@/components/Sidebar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { SiteProtection } from "@/components/SiteProtection";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
+const clash = localFont({
+  src: [
+    { path: "./fonts/clash-grotesk-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/clash-grotesk-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/clash-grotesk-600.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-clash",
   display: "swap",
+  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
+  preload: true,
 });
 
-const inter = Inter({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -53,7 +59,7 @@ export const metadata: Metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#080808",
+  themeColor: "#070707",
 };
 
 const jsonLd = {
@@ -98,7 +104,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${cormorant.variable}`}>
+    <html lang="pt-BR" className={`${montserrat.variable} ${clash.variable}`}>
       <body className="site-shell antialiased">
         <script
           type="application/ld+json"

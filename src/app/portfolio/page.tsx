@@ -23,65 +23,67 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <>
-      <main className="page-enter">
+      <main>
         <PageHero
           eyebrow="Portfólio"
           title="Histórias registradas com sensibilidade."
           description={site.portfolio.support}
         />
 
-        <section className="bg-bg py-14 lg:py-20">
+        <section className="bg-bg py-16 lg:py-24">
           <Container>
-            <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
+            <div className="grid gap-x-5 gap-y-14 md:grid-cols-12 md:gap-y-16">
               {portfolioCategories.map((category, index) => {
                 const count = imagesByCategory(category.id).length;
                 const wide = index === 0;
                 return (
                   <Reveal
                     key={category.id}
-                    delay={index * 70}
-                    className={wide ? "lg:col-span-2" : ""}
+                    delay={(index % 2) * 80}
+                    variant="media"
+                    className={wide ? "md:col-span-12" : "md:col-span-6"}
                   >
                     <Link
                       href={`/portfolio/${category.slug}`}
-                      className="group relative block overflow-hidden bg-surface"
+                      className="group block"
                     >
                       <div
-                        className={`relative w-full ${
-                          wide ? "aspect-[4/3] lg:aspect-[21/9]" : "aspect-[4/5] lg:aspect-[16/11]"
+                        className={`relative w-full overflow-hidden bg-surface ${
+                          wide
+                            ? "aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]"
+                            : "aspect-[4/5]"
                         }`}
                       >
                         <Image
                           src={category.cover}
                           alt={category.coverAlt}
                           fill
-                          sizes={wide ? "100vw" : "(max-width: 1023px) 100vw, 50vw"}
-                          className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
+                          sizes={wide ? "100vw" : "(max-width: 767px) 100vw, 50vw"}
+                          className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
                         />
                         <div
                           aria-hidden="true"
-                          className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/5 transition-opacity duration-500 group-hover:from-black/80"
+                          className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-90"
                         />
-                        <div className="absolute inset-x-0 top-0 flex items-start justify-between p-5 sm:p-6">
-                          <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-white/60">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          <span className="rounded-full border border-white/20 bg-black/20 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white/70 backdrop-blur-sm">
+                        <span className="absolute left-4 top-4 text-[9px] font-medium uppercase tracking-[0.24em] text-white/60">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+
+                      <div className="flex items-end justify-between gap-5 border-t border-white/[0.09] pt-4">
+                        <div>
+                          <h2 className="font-display text-[clamp(1.6rem,3.2vw,2.5rem)] leading-none font-medium tracking-[-0.04em] text-ink">
+                            {category.label}
+                          </h2>
+                          <p className="mt-2 max-w-md text-[12px] leading-relaxed text-white/45">
+                            {category.description}
+                          </p>
+                        </div>
+                        <div className="flex shrink-0 items-center gap-4 pb-1">
+                          <span className="hidden text-[9px] uppercase tracking-[0.18em] text-white/30 sm:block">
                             {count} {count === 1 ? "foto" : "fotos"}
                           </span>
-                        </div>
-                        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-5 sm:p-7">
-                          <div>
-                            <h2 className="font-display text-3xl font-medium text-white sm:text-4xl">
-                              {category.label}
-                            </h2>
-                            <p className="mt-2 max-w-md text-[12px] leading-relaxed text-white/60 sm:text-[13px]">
-                              {category.description}
-                            </p>
-                          </div>
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 text-white transition-colors group-hover:border-white group-hover:bg-white group-hover:text-black">
-                            <ArrowUpRight className="h-4 w-4" />
-                          </span>
+                          <ArrowUpRight className="h-5 w-5 text-white/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
                         </div>
                       </div>
                     </Link>

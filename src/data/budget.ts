@@ -1,8 +1,7 @@
 export const serviceOptions = [
   "Casamento civil",
   "Casamento",
-  "Aniversário infantil",
-  "Aniversário adulto",
+  "Aniversários",
   "Ensaio individual",
   "Ensaio de casal",
   "Ensaio familiar",
@@ -10,12 +9,4 @@ export const serviceOptions = [
   "Outros",
 ] as const;
 
-export const referralOptions = [
-  "Instagram",
-  "Indicação",
-  "Google",
-  "Outros",
-] as const;
-
 export type ServiceOption = (typeof serviceOptions)[number];
-export type ReferralOption = (typeof referralOptions)[number];

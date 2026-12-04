@@ -2,10 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import type { PortfolioImage } from "@/data/portfolio";
 import { imageManifest } from "@/lib/image-manifest";
 import { watermarkStyle } from "@/lib/watermark";
 import { ChevronLeft, ChevronRight, CloseIcon, PlusIcon } from "@/components/icons";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 function dimensions(src: string) {
   const entry = imageManifest[src];
@@ -18,6 +23,7 @@ function dimensions(src: string) {
 export function Gallery({ images }: { images: PortfolioImage[] }) {
   const [index, setIndex] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const root = useRef<HTMLDivElement>(null);
 
   const close = useCallback(() => setIndex(null), []);
   const next = useCallback(
@@ -31,6 +37,29 @@ export function Gallery({ images }: { images: PortfolioImage[] }) {
       ),
     [images.length]
   );
+
+  useGSAP(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const items = gsap.utils.toArray<HTMLElement>("[data-gallery-item]");
+    if (items.length === 0) return;
+
+    gsap.set(items, { autoAlpha: 0, y: 34 });
+    ScrollTrigger.batch(items, {
+      start: "top 94%",
+      once: true,
+      onEnter: (batch) =>
+        gsap.to(batch, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          stagger: 0.07,
+          overwrite: true,
+        }),
+    });
+    ScrollTrigger.refresh();
+  }, { scope: root, dependencies: [images] });
 
   useEffect(() => {
     if (index === null) return;
@@ -64,16 +93,16 @@ export function Gallery({ images }: { images: PortfolioImage[] }) {
   const currentSize = current ? dimensions(current.src) : null;
 
   return (
-    <>
-      <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [column-fill:balance]">
+    <div ref={root}>
+      <div className="columns-1 gap-3 sm:columns-2 sm:gap-4 lg:columns-3 [column-fill:balance]">
         {images.map((image, itemIndex) => {
           const { width, height } = dimensions(image.src);
           return (
-            <div key={image.id} className="mb-4 break-inside-avoid">
+            <div key={image.id} className="mb-3 break-inside-avoid sm:mb-4" data-gallery-item>
               <button
                 type="button"
                 onClick={() => setIndex(itemIndex)}
-                className="group relative block w-full overflow-hidden bg-surface text-left focus-visible:outline-2 focus-visible:outline-offset-4"
+                className="gallery-item group relative block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4"
                 aria-label={`Ampliar ${image.alt}`}
               >
                 <Image
@@ -83,7 +112,7 @@ export function Gallery({ images }: { images: PortfolioImage[] }) {
                   height={height}
                   sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                   quality={82}
-                  className="h-auto w-full object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
+                  className="h-auto w-full object-cover"
                 />
                 {image.watermark ? (
                   <span
@@ -92,12 +121,13 @@ export function Gallery({ images }: { images: PortfolioImage[] }) {
                     style={watermarkStyle}
                   />
                 ) : null}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                />
-                <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-black/20 text-white opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
-                  <PlusIcon className="h-3.5 w-3.5" />
+                <span aria-hidden="true" className="gallery-overlay">
+                  <span className="gallery-plus flex items-center gap-2 text-[9px] uppercase tracking-[0.2em] text-white/80">
+                    <span className="flex h-7 w-7 items-center justify-center border border-white/30">
+                      <PlusIcon className="h-3 w-3" />
+                    </span>
+                    Ampliar
+                  </span>
                 </span>
               </button>
             </div>
@@ -107,7 +137,7 @@ export function Gallery({ images }: { images: PortfolioImage[] }) {
 
       {current && currentSize ? (
         <div
-          className="lightbox page-enter"
+          className="lightbox page-transition"
           role="dialog"
           aria-modal="true"
           aria-label="Imagem ampliada"
@@ -122,7 +152,7 @@ export function Gallery({ images }: { images: PortfolioImage[] }) {
                 ref={closeRef}
                 type="button"
                 onClick={close}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-white hover:bg-white/10"
+                className="flex h-10 w-10 items-center justify-center border border-white/20 text-white transition-colors hover:border-white hover:bg-white/10"
                 aria-label="Fechar imagem"
               >
                 <CloseIcon className="h-4 w-4" />
@@ -133,7 +163,7 @@ export function Gallery({ images }: { images: PortfolioImage[] }) {
               <button
                 type="button"
                 onClick={prev}
-                className="absolute left-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/30 text-white transition-colors hover:border-white/50 hover:bg-white/10 sm:left-5"
+                className="absolute left-2 z-10 flex h-11 w-11 items-center justify-center border border-white/15 bg-black/30 text-white transition-colors hover:border-white/50 hover:bg-white/10 sm:left-5"
                 aria-label="Imagem anterior"
               >
                 <ChevronLeft className="h-5 w-5" />
@@ -154,7 +184,7 @@ export function Gallery({ images }: { images: PortfolioImage[] }) {
               <button
                 type="button"
                 onClick={next}
-                className="absolute right-2 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/30 text-white transition-colors hover:border-white/50 hover:bg-white/10 sm:right-5"
+                className="absolute right-2 z-10 flex h-11 w-11 items-center justify-center border border-white/15 bg-black/30 text-white transition-colors hover:border-white/50 hover:bg-white/10 sm:right-5"
                 aria-label="Próxima imagem"
               >
                 <ChevronRight className="h-5 w-5" />
@@ -163,6 +193,6 @@ export function Gallery({ images }: { images: PortfolioImage[] }) {
           </div>
         </div>
       ) : null}
-    </>
+    </div>
   );
 }

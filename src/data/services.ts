@@ -28,22 +28,13 @@ export const services: Service[] = [
     serviceOption: "Casamento",
   },
   {
-    id: "aniversario-infantil",
-    title: "Aniversário infantil",
+    id: "aniversarios",
+    title: "Aniversários",
     description:
-      "A leveza das crianças e a alegria da festa registradas com paciência e proximidade.",
-    image: "/images/web/aniversario-infantil/29062026-IMG_2220.jpg",
-    imageAlt: "Festa de aniversário infantil por Gabriel Campos",
-    serviceOption: "Aniversário infantil",
-  },
-  {
-    id: "aniversario-adulto",
-    title: "Aniversário adulto",
-    description:
-      "Encontros, celebrações e conversas guardados em imagens naturais e espontâneas.",
+      "Festas infantis e comemorações adultas registradas com espontaneidade, carinho e atenção às pessoas que fazem parte do momento.",
     image: "/images/web/aniversario-infantil/ArthurIsOne-220.jpg",
-    imageAlt: "Celebração registrada por Gabriel Campos",
-    serviceOption: "Aniversário adulto",
+    imageAlt: "Celebração de aniversário por Gabriel Campos",
+    serviceOption: "Aniversários",
   },
   {
     id: "ensaio-individual",

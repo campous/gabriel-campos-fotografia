@@ -2,27 +2,21 @@
 
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { whatsappLink } from "@/lib/whatsapp";
-import { referralOptions, serviceOptions } from "@/data/budget";
+import { serviceOptions } from "@/data/budget";
 import { ArrowUpRight, WhatsAppIcon } from "@/components/icons";
 
 type FormState = {
   name: string;
-  phone: string;
   service: string;
   date: string;
   location: string;
-  referral: string;
-  notes: string;
 };
 
 const emptyForm: FormState = {
   name: "",
-  phone: "",
   service: "",
   date: "",
   location: "",
-  referral: "",
-  notes: "",
 };
 
 function formatDate(value: string) {
@@ -61,11 +55,6 @@ export function BudgetForm() {
   const validate = () => {
     const next: Partial<Record<keyof FormState, string>> = {};
     if (!form.name.trim()) next.name = "Informe seu nome.";
-    if (!form.phone.trim()) {
-      next.phone = "Informe seu WhatsApp.";
-    } else if (form.phone.replace(/\D/g, "").length < 10) {
-      next.phone = "Informe um número válido com DDD.";
-    }
     if (!form.service) next.service = "Selecione o serviço desejado.";
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -78,14 +67,11 @@ export function BudgetForm() {
     const lines = [
       "Olá, Gabriel! Gostaria de solicitar um orçamento.",
       "",
-      `Nome: ${form.name.trim()}`,
-      `WhatsApp: ${form.phone.trim()}`,
-      `Serviço: ${form.service}`,
-      form.date ? `Data prevista: ${formatDate(form.date)}` : "",
-      form.location.trim() ? `Local do evento: ${form.location.trim()}` : "",
-      form.referral ? `Como conheceu meu trabalho: ${form.referral}` : "",
-      form.notes.trim() ? `Informações adicionais: ${form.notes.trim()}` : "",
-    ].filter(Boolean);
+      `*Nome:* ${form.name.trim()}`,
+      `*Serviço:* ${form.service}`,
+      `*Data prevista:* ${form.date ? formatDate(form.date) : "A definir"}`,
+      `*Local do evento:* ${form.location.trim() || "A combinar"}`,
+    ];
 
     const url = whatsappLink(lines.join("\n"));
     setWaUrl(url);
@@ -95,23 +81,25 @@ export function BudgetForm() {
 
   if (sent) {
     return (
-      <div className="border border-white/12 bg-surface/60 p-7 sm:p-10" aria-live="polite">
-        <p className="text-[10px] font-medium uppercase tracking-[0.28em] text-dim">
+      <div className="form-success py-3" aria-live="polite">
+        <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-dim">
           Pedido preparado
         </p>
-        <h2 className="mt-4 font-display text-3xl font-medium text-ink">
-          Agora é só enviar no WhatsApp.
+        <h2 className="mt-5 font-display text-[clamp(2rem,4vw,2.8rem)] leading-[1.02] font-medium tracking-[-0.025em] text-ink">
+          Agora é só enviar
+          <br />
+          no WhatsApp.
         </h2>
-        <p className="mt-4 max-w-md text-[14px] leading-relaxed text-muted">
+        <p className="mt-5 max-w-md text-[14px] leading-relaxed text-muted">
           Abrimos o WhatsApp em outra aba com a sua mensagem pronta. Se a janela
           não abrir, use o botão abaixo.
         </p>
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-white transition-transform hover:-translate-y-0.5"
+            className="btn btn-primary"
           >
             <WhatsAppIcon className="h-4 w-4" />
             Abrir WhatsApp
@@ -124,7 +112,7 @@ export function BudgetForm() {
               setSent(false);
               setWaUrl("");
             }}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-white/75 transition-colors hover:border-white hover:text-white"
+            className="btn btn-outline"
           >
             Enviar outro pedido
           </button>
@@ -134,9 +122,15 @@ export function BudgetForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-5">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Nome completo" htmlFor="name" required error={errors.name} className="sm:col-span-2">
+    <form onSubmit={handleSubmit} noValidate className="space-y-9">
+      <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+        <Field
+          label="Nome completo"
+          htmlFor="name"
+          required
+          error={errors.name}
+          className="sm:col-span-2"
+        >
           <input
             id="name"
             name="name"
@@ -150,22 +144,12 @@ export function BudgetForm() {
           />
         </Field>
 
-        <Field label="WhatsApp" htmlFor="phone" required error={errors.phone}>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            value={form.phone}
-            onChange={(event) => update("phone", event.target.value)}
-            className="field"
-            placeholder="(79) 9 9999-9999"
-            aria-invalid={Boolean(errors.phone)}
-          />
-        </Field>
-
-        <Field label="Serviço desejado" htmlFor="service" required error={errors.service}>
+        <Field
+          label="Serviço desejado"
+          htmlFor="service"
+          required
+          error={errors.service}
+        >
           <select
             id="service"
             name="service"
@@ -183,7 +167,7 @@ export function BudgetForm() {
           </select>
         </Field>
 
-        <Field label="Data prevista para o evento" htmlFor="date">
+        <Field label="Data prevista" htmlFor="date">
           <input
             id="date"
             name="date"
@@ -194,7 +178,7 @@ export function BudgetForm() {
           />
         </Field>
 
-        <Field label="Local do evento" htmlFor="location">
+        <Field label="Local do evento" htmlFor="location" className="sm:col-span-2">
           <input
             id="location"
             name="location"
@@ -205,45 +189,13 @@ export function BudgetForm() {
             placeholder="Cidade, bairro ou espaço"
           />
         </Field>
-
-        <Field label="Como conheceu meu trabalho?" htmlFor="referral" className="sm:col-span-2">
-          <select
-            id="referral"
-            name="referral"
-            value={form.referral}
-            onChange={(event) => update("referral", event.target.value)}
-            className="field"
-          >
-            <option value="">Selecione</option>
-            {referralOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </Field>
-
-        <Field label="Informações adicionais" htmlFor="notes" className="sm:col-span-2">
-          <textarea
-            id="notes"
-            name="notes"
-            rows={5}
-            value={form.notes}
-            onChange={(event) => update("notes", event.target.value)}
-            className="field resize-y"
-            placeholder="Horário, número de convidados, referências, o que você imagina para o registro..."
-          />
-        </Field>
       </div>
 
-      <div className="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-5 border-t border-line pt-7 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-xs text-[11px] leading-relaxed text-dim">
           Ao enviar, o WhatsApp abre com a mensagem pronta. Você decide se envia.
         </p>
-        <button
-          type="submit"
-          className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.18em] text-neutral-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-neutral-200"
-        >
+        <button type="submit" className="btn btn-primary group">
           Solicitar orçamento
           <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </button>
@@ -268,17 +220,17 @@ function Field({
   children: ReactNode;
 }) {
   return (
-    <div className={className}>
+    <div className={`field-group ${className}`}>
       <label
         htmlFor={htmlFor}
-        className="mb-2 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.2em] text-white/55"
+        className="field-label mb-1 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.22em] text-white/50"
       >
         {label}
-        {required ? <span className="text-white/30">*</span> : null}
+        {required ? <span className="text-white/25">*</span> : null}
       </label>
       {children}
       {error ? (
-        <p className="mt-1.5 text-[11px] text-white/60" role="alert">
+        <p className="mt-2 text-[11px] text-white/60" role="alert">
           {error}
         </p>
       ) : null}

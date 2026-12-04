@@ -24,7 +24,7 @@ export function SectionHeading({
       <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
       <h2
         id={headlineId}
-        className={`mt-5 max-w-3xl font-display text-4xl leading-[1.05] font-medium tracking-[-0.015em] sm:text-5xl lg:text-[3.4rem] ${
+        className={`mt-5 max-w-3xl font-display text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[0.98] font-medium tracking-[-0.045em] ${
           dark ? "text-white" : "text-ink"
         } ${centered ? "mx-auto" : ""}`}
       >
@@ -32,8 +32,8 @@ export function SectionHeading({
       </h2>
       {support ? (
         <p
-          className={`mt-5 max-w-xl text-base leading-relaxed ${
-            dark ? "text-white/65" : "text-muted"
+          className={`mt-5 max-w-xl text-[13px] leading-[1.85] ${
+            dark ? "text-white/60" : "text-muted"
           } ${centered ? "mx-auto" : ""}`}
         >
           {support}

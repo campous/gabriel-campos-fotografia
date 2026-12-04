@@ -94,20 +94,20 @@ const casamentos: Draft[] = [
 ];
 
 const aniversarios: Draft[] = [
-  { id: "inf-01", src: "/images/web/aniversario-infantil/ArthurIsOne-220.jpg", alt: "Fotografia de aniversário infantil – 01", watermark: true, collection: "Aniversário infantil" },
-  { id: "inf-02", src: "/images/web/aniversario-infantil/29062026-IMG_2220.jpg", alt: "Fotografia de aniversário infantil – 02", collection: "Aniversário infantil" },
-  { id: "inf-03", src: "/images/web/aniversario-infantil/29062026-IMG_2573.jpg", alt: "Fotografia de aniversário infantil – 03", collection: "Aniversário infantil" },
-  { id: "inf-04", src: "/images/web/aniversario-infantil/29062026-IMG_2249.jpg", alt: "Fotografia de aniversário infantil – 04", collection: "Aniversário infantil" },
-  { id: "inf-05", src: "/images/web/aniversario-infantil/29062026-IMG_2221.jpg", alt: "Fotografia de aniversário infantil – 05", collection: "Aniversário infantil" },
-  { id: "inf-07", src: "/images/web/aniversario-infantil/ArthurIsOne-31.jpg", alt: "Fotografia de aniversário infantil – 07", collection: "Aniversário infantil" },
-  { id: "inf-08", src: "/images/web/aniversario-infantil/ArthurIsOne-32.jpg", alt: "Fotografia de aniversário infantil – 08", collection: "Aniversário infantil" },
-  { id: "inf-09", src: "/images/web/aniversario-infantil/ArthurIsOne-3.jpg", alt: "Fotografia de aniversário infantil – 09", collection: "Aniversário infantil" },
-  { id: "inf-10", src: "/images/web/aniversario-infantil/ArthurIsOne-11.jpg", alt: "Fotografia de aniversário infantil – 10", collection: "Aniversário infantil" },
-  { id: "inf-11", src: "/images/web/aniversario-infantil/ArthurIsOne-7.jpg", alt: "Fotografia de aniversário infantil – 11", collection: "Aniversário infantil" },
-  { id: "inf-12", src: "/images/web/aniversario-infantil/ArthurIsOne-55.jpg", alt: "Fotografia de aniversário infantil – 12", collection: "Aniversário infantil" },
-  { id: "inf-14", src: "/images/web/aniversario-infantil/ArthurIsOne-102.jpg", alt: "Fotografia de aniversário infantil – 14", collection: "Aniversário infantil" },
-  { id: "inf-15", src: "/images/web/aniversario-infantil/ArthurIsOne-90.jpg", alt: "Fotografia de aniversário infantil – 15", collection: "Aniversário infantil" },
-  { id: "inf-16", src: "/images/web/aniversario-infantil/ArthurIsOne-71.jpg", alt: "Fotografia de aniversário infantil – 16", collection: "Aniversário infantil" },
+  { id: "inf-01", src: "/images/web/aniversario-infantil/ArthurIsOne-220.jpg", alt: "Fotografia de aniversário – 01", watermark: true, collection: "Aniversários" },
+  { id: "inf-02", src: "/images/web/aniversario-infantil/29062026-IMG_2220.jpg", alt: "Fotografia de aniversário – 02", collection: "Aniversários" },
+  { id: "inf-03", src: "/images/web/aniversario-infantil/29062026-IMG_2573.jpg", alt: "Fotografia de aniversário – 03", collection: "Aniversários" },
+  { id: "inf-04", src: "/images/web/aniversario-infantil/29062026-IMG_2249.jpg", alt: "Fotografia de aniversário – 04", collection: "Aniversários" },
+  { id: "inf-05", src: "/images/web/aniversario-infantil/29062026-IMG_2221.jpg", alt: "Fotografia de aniversário – 05", collection: "Aniversários" },
+  { id: "inf-07", src: "/images/web/aniversario-infantil/ArthurIsOne-31.jpg", alt: "Fotografia de aniversário – 07", collection: "Aniversários" },
+  { id: "inf-08", src: "/images/web/aniversario-infantil/ArthurIsOne-32.jpg", alt: "Fotografia de aniversário – 08", collection: "Aniversários" },
+  { id: "inf-09", src: "/images/web/aniversario-infantil/ArthurIsOne-3.jpg", alt: "Fotografia de aniversário – 09", collection: "Aniversários" },
+  { id: "inf-10", src: "/images/web/aniversario-infantil/ArthurIsOne-11.jpg", alt: "Fotografia de aniversário – 10", collection: "Aniversários" },
+  { id: "inf-11", src: "/images/web/aniversario-infantil/ArthurIsOne-7.jpg", alt: "Fotografia de aniversário – 11", collection: "Aniversários" },
+  { id: "inf-12", src: "/images/web/aniversario-infantil/ArthurIsOne-55.jpg", alt: "Fotografia de aniversário – 12", collection: "Aniversários" },
+  { id: "inf-14", src: "/images/web/aniversario-infantil/ArthurIsOne-102.jpg", alt: "Fotografia de aniversário – 14", collection: "Aniversários" },
+  { id: "inf-15", src: "/images/web/aniversario-infantil/ArthurIsOne-90.jpg", alt: "Fotografia de aniversário – 15", collection: "Aniversários" },
+  { id: "inf-16", src: "/images/web/aniversario-infantil/ArthurIsOne-71.jpg", alt: "Fotografia de aniversário – 16", collection: "Aniversários" },
 ];
 
 const ensaios: Draft[] = [

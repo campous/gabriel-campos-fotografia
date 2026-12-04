@@ -4,12 +4,13 @@ import { HomeAbout } from "@/components/home/HomeAbout";
 import { HomeServices } from "@/components/home/HomeServices";
 import { CtaBand } from "@/components/home/CtaBand";
 import { Footer } from "@/components/Footer";
+import { portfolioCategories } from "@/data/portfolio";
 
 export default function Home() {
   return (
     <>
       <main>
-        <HomeHero />
+        <HomeHero categories={portfolioCategories.map(({ slug, label }) => ({ slug, label }))} />
         <SelectedWork />
         <HomeAbout />
         <HomeServices />

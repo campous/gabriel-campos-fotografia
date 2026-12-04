@@ -5,12 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { site } from "@/config/site";
-import { portfolioCategories } from "@/data/portfolio";
 import { Cta } from "@/components/ui/Cta";
 import { Parallax } from "@/components/Parallax";
 import { ArrowUpRight } from "@/components/icons";
 
-export function HomeHero() {
+export function HomeHero({ categories }: { categories: { slug: string; label: string }[] }) {
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -92,15 +91,15 @@ export function HomeHero() {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2" data-hero-fade>
-            {portfolioCategories.map((category, index) => (
-              <span key={category.id} className="flex items-center gap-4">
+            {categories.map((category, index) => (
+              <span key={category.slug} className="flex items-center gap-4">
                 <Link
                   href={`/portfolio/${category.slug}`}
                   className="text-[9px] font-medium uppercase tracking-[0.2em] text-white/35 transition-colors duration-300 hover:text-white"
                 >
                   {category.label}
                 </Link>
-                {index < portfolioCategories.length - 1 ? (
+                {index < categories.length - 1 ? (
                   <span aria-hidden="true" className="h-3 w-px bg-white/15" />
                 ) : null}
               </span>

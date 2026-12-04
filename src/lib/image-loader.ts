@@ -18,7 +18,9 @@ export default function imageLoader({ src, width }: LoaderArgs) {
   if (!src.startsWith("/images/web/")) return src;
 
   const entry = imageManifest[src];
-  if (!entry || entry.widths.length === 0) return src;
+  if (!entry || entry.widths.length === 0) {
+    throw new Error(`Imagem não encontrada na biblioteca: ${src}. Verifique o arquivo em assets/web.`);
+  }
 
   // Menor variante capaz de cobrir a largura pedida; se nenhuma cobrir,
   // usa a maior disponível (nunca faz upscale).
@@ -26,5 +28,5 @@ export default function imageLoader({ src, width }: LoaderArgs) {
     entry.widths.find((candidate) => candidate >= width) ??
     entry.widths[entry.widths.length - 1];
 
-  return `/images/opt/${entry.path}-${target}.webp`;
+  return `/images/opt/${entry.path}-${target}${entry.suffix}?v=${entry.version}`;
 }

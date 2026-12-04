@@ -16,7 +16,7 @@ import { ArrowUpRight } from "@/components/icons";
 export const metadata: Metadata = {
   title: "Portfólio",
   description:
-    "Casamentos, aniversários, ensaios, eventos e outros trabalhos registrados por Gabriel Campos.",
+    "Explore as galerias de Gabriel Campos e conheça as histórias por trás de cada trabalho fotográfico.",
   alternates: { canonical: "/portfolio" },
 };
 
@@ -34,11 +34,11 @@ export default function PortfolioPage() {
           <Container>
             <div className="grid gap-x-5 gap-y-14 md:grid-cols-12 md:gap-y-16">
               {portfolioCategories.map((category, index) => {
-                const count = imagesByCategory(category.id).length;
+                const count = imagesByCategory(category.slug).length;
                 const wide = index === 0;
                 return (
                   <Reveal
-                    key={category.id}
+                    key={category.slug}
                     delay={(index % 2) * 80}
                     variant="media"
                     className={wide ? "md:col-span-12" : "md:col-span-6"}
@@ -54,13 +54,17 @@ export default function PortfolioPage() {
                             : "aspect-[4/5]"
                         }`}
                       >
-                        <Image
-                          src={category.cover}
-                          alt={category.coverAlt}
-                          fill
-                          sizes={wide ? "100vw" : "(max-width: 767px) 100vw, 50vw"}
-                          className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
-                        />
+                        {category.cover ? (
+                          <Image
+                            src={category.cover.src}
+                            alt={category.cover.alt}
+                            fill
+                            sizes={wide ? "100vw" : "(max-width: 767px) 100vw, 50vw"}
+                            className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.045]"
+                          />
+                        ) : (
+                          <span className="absolute inset-0 grid place-items-center text-sm text-muted">Em breve.</span>
+                        )}
                         <div
                           aria-hidden="true"
                           className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-90"

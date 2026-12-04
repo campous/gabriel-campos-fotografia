@@ -1,0 +1,73 @@
+media:
+  - name: fotos
+    label: Biblioteca de fotos
+    input: assets/web
+    output: /images/web
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+content:
+  - name: portfolio
+    label: Portfólio
+    type: file
+    path: content/portfolio.json
+    operations:
+      delete: false
+    fields:
+      - name: categories
+        label: Categorias
+        type: object
+        required: true
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{label}"
+        fields:
+          - name: label
+            label: Nome da categoria
+            type: string
+            required: true
+          - name: slug
+            label: Endereço da categoria
+            type: string
+            description: "Exemplo: ensaios aparece em /portfolio/ensaios. Use um endereço único. Para mudar só o nome exibido, mantenha este campo."
+            required: true
+            pattern:
+              regex: "^[a-z0-9]+(-[a-z0-9]+)*$"
+              message: Use letras minúsculas sem acentos, números e hífens entre palavras.
+          - name: description
+            label: Descrição da categoria
+            type: text
+            required: true
+          - name: photos
+            label: Fotos
+            type: object
+            description: "A primeira foto é a capa. Arraste as fotos para mudar a ordem."
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{index}. {alt}"
+            fields:
+              - name: src
+                label: Imagem
+                type: image
+                required: true
+              - name: alt
+                label: Descrição da foto
+                type: string
+                description: Descreva o que aparece na foto para quem usa leitor de tela.
+                required: true
+              - name: collection
+                label: Coleção
+                type: string
+                description: "Use o mesmo nome para agrupar fotos do mesmo trabalho. Exemplo: Corporativo."
+              - name: watermark
+                label: Mostrar marca d’água na galeria
+                type: boolean
+              - name: featuredOrder
+                label: Ordem de destaque na página inicial
+                type: number
+                description: "Opcional. A página inicial mostra até quatro fotos, começando pelo menor número."
+                options:
+                  min: 1

@@ -60,7 +60,7 @@ export const services: Service[] = [
     description:
       "Cobertura profissional de reuniões, lançamentos e confraternizações com discrição e clareza.",
     image: "/images/web/corporativo/IMG_5186.jpg",
-    imageAlt: "Evento corporativo por Gabriel Campos",
+    imageAlt: "Ensaio corporativo por Gabriel Campos",
     serviceOption: "Evento corporativo",
   },
   {

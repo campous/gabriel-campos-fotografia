@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { featuredImages, featuredById } from "@/data/featured";
-import { getCategoryById, getCategoryLabel } from "@/data/portfolio";
+import { featuredImages } from "@/data/featured";
+import { getCategoryBySlug } from "@/data/portfolio";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -22,10 +22,8 @@ const ratios = [
 ];
 
 export function SelectedWork() {
-  const items = featuredImages
-    .map((item) => featuredById(item.photoId))
-    .filter((item): item is NonNullable<typeof item> => Boolean(item))
-    .slice(0, layout.length);
+  const items = featuredImages.slice(0, layout.length);
+  if (items.length === 0) return null;
 
   return (
     <section className="bg-bg py-20 lg:py-28">
@@ -55,7 +53,7 @@ export function SelectedWork() {
               className={layout[index] ?? layout[0]}
             >
               <Link
-                href={`/portfolio/${getCategoryById(image.category)?.slug ?? image.category}`}
+                href={`/portfolio/${image.category}`}
                 className="group relative block h-full w-full overflow-hidden bg-surface"
               >
                 <div className={`relative w-full ${ratios[index] ?? ratios[0]}`}>
@@ -72,7 +70,7 @@ export function SelectedWork() {
                   />
                   <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 sm:p-5">
                     <span className="text-[9px] font-medium uppercase tracking-[0.22em] text-white/80">
-                      {getCategoryLabel(image.category)}
+                      {getCategoryBySlug(image.category)?.label}
                     </span>
                     <span className="flex items-center gap-2 text-white/70 transition-colors duration-300 group-hover:text-white">
                       <span className="text-[9px] uppercase tracking-[0.18em]">Ver</span>

@@ -17,7 +17,14 @@ import { Footer } from "@/components/Footer";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return portfolioCategories.map((category) => ({ slug: category.slug }));
+  const slugs = new Set<string>();
+  for (const { slug } of portfolioCategories) {
+    if (slugs.has(slug)) {
+      throw new Error(`Portfólio: duas categorias usam o endereço "${slug}". Escolha endereços diferentes no painel.`);
+    }
+    slugs.add(slug);
+  }
+  return Array.from(slugs, (slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -47,7 +54,7 @@ function CategoryNav({ activeSlug }: { activeSlug: string }) {
             const active = category.slug === activeSlug;
             return (
               <Link
-                key={category.id}
+                key={category.slug}
                 href={`/portfolio/${category.slug}`}
                 aria-current={active ? "page" : undefined}
                 className={`relative shrink-0 py-1 text-[9px] font-medium uppercase tracking-[0.22em] transition-colors duration-300 ${
@@ -79,9 +86,10 @@ export default async function PortfolioCategoryPage({
   const category = getCategoryBySlug(slug);
   if (!category) notFound();
 
-  const images = imagesByCategory(category.id);
-  const groups = collectionsByCategory(category.id);
-  const showCollection = category.id === "outros" || groups.length > 1;
+  const images = imagesByCategory(category.slug);
+  const groups = collectionsByCategory(category.slug);
+  const firstCollection = images[0]?.collection?.trim();
+  const showCollection = groups.length > 1 || (firstCollection && firstCollection !== category.label);
 
   return (
     <>

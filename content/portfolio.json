@@ -1,0 +1,75 @@
+{
+  "categories": [
+    {
+      "label": "Casamentos",
+      "slug": "casamentos",
+      "description": "Celebrações registradas com sensibilidade, do detalhe ao grande momento.",
+      "photos": [
+        { "src": "/images/web/casamento/01072026-IMG_2814.jpg", "alt": "Fotografia de casamento por Gabriel Campos", "collection": "Casamentos", "watermark": true, "featuredOrder": 1 },
+        { "src": "/images/web/casamento/01072026-IMG_2807.jpg", "alt": "Fotografia de casamento – 02", "collection": "Casamentos", "watermark": true, "featuredOrder": 6 },
+        { "src": "/images/web/casamento/01072026-IMG_2736.jpg", "alt": "Fotografia de casamento – 03", "collection": "Casamentos" },
+        { "src": "/images/web/casamento/01072026-IMG_2600.jpg", "alt": "Fotografia de casamento – 04", "collection": "Casamentos" },
+        { "src": "/images/web/casamento/01072026-IMG_2722.jpg", "alt": "Fotografia de casamento – 05", "collection": "Casamentos" },
+        { "src": "/images/web/casamento/01072026-IMG_2595.jpg", "alt": "Fotografia de casamento – 06", "collection": "Casamentos" },
+        { "src": "/images/web/casamento/01072026-IMG_2713.jpg", "alt": "Fotografia de casamento – 07", "collection": "Casamentos" }
+      ]
+    },
+    {
+      "label": "Aniversários",
+      "slug": "aniversarios",
+      "description": "Festas, sorrisos e encontros de família em imagens que permanecem.",
+      "photos": [
+        { "src": "/images/web/aniversario-infantil/ArthurIsOne-220.jpg", "alt": "Fotografia de aniversário por Gabriel Campos", "collection": "Aniversários", "watermark": true, "featuredOrder": 2 },
+        { "src": "/images/web/aniversario-infantil/29062026-IMG_2220.jpg", "alt": "Fotografia de aniversário – 02", "collection": "Aniversários" },
+        { "src": "/images/web/aniversario-infantil/29062026-IMG_2573.jpg", "alt": "Fotografia de aniversário – 03", "collection": "Aniversários" },
+        { "src": "/images/web/aniversario-infantil/29062026-IMG_2249.jpg", "alt": "Fotografia de aniversário – 04", "collection": "Aniversários" },
+        { "src": "/images/web/aniversario-infantil/29062026-IMG_2221.jpg", "alt": "Fotografia de aniversário – 05", "collection": "Aniversários" },
+        { "src": "/images/web/aniversario-infantil/ArthurIsOne-31.jpg", "alt": "Fotografia de aniversário – 07", "collection": "Aniversários" },
+        { "src": "/images/web/aniversario-infantil/ArthurIsOne-32.jpg", "alt": "Fotografia de aniversário – 08", "collection": "Aniversários" },
+        { "src": "/images/web/aniversario-infantil/ArthurIsOne-3.jpg", "alt": "Fotografia de aniversário – 09", "collection": "Aniversários" },
+        { "src": "/images/web/aniversario-infantil/ArthurIsOne-11.jpg", "alt": "Fotografia de aniversário – 10", "collection": "Aniversários" },
+        { "src": "/images/web/aniversario-infantil/ArthurIsOne-7.jpg", "alt": "Fotografia de aniversário – 11", "collection": "Aniversários" },
+        { "src": "/images/web/aniversario-infantil/ArthurIsOne-55.jpg", "alt": "Fotografia de aniversário – 12", "collection": "Aniversários" },
+        { "src": "/images/web/aniversario-infantil/ArthurIsOne-102.jpg", "alt": "Fotografia de aniversário – 14", "collection": "Aniversários" },
+        { "src": "/images/web/aniversario-infantil/ArthurIsOne-90.jpg", "alt": "Fotografia de aniversário – 15", "collection": "Aniversários" },
+        { "src": "/images/web/aniversario-infantil/ArthurIsOne-71.jpg", "alt": "Fotografia de aniversário – 16", "collection": "Aniversários" }
+      ]
+    },
+    {
+      "label": "Ensaios fotográficos",
+      "slug": "ensaios",
+      "description": "Retratos pessoais e corporativos, com calma e direção leve.",
+      "photos": [
+        { "src": "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124302.jpg", "alt": "Ensaio fotográfico por Gabriel Campos", "collection": "Ensaio", "watermark": true, "featuredOrder": 3 },
+        { "src": "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124304.jpg", "alt": "Ensaio fotográfico – 02", "collection": "Ensaio" },
+        { "src": "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124303-1.jpg", "alt": "Ensaio fotográfico – 03", "collection": "Ensaio" },
+        { "src": "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124303-2.jpg", "alt": "Ensaio fotográfico – 04", "collection": "Ensaio" },
+        { "src": "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124301.jpg", "alt": "Ensaio fotográfico – 06", "collection": "Ensaio" },
+        { "src": "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124303.jpg", "alt": "Ensaio fotográfico – 07", "collection": "Ensaio" },
+        { "src": "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124302-1.jpg", "alt": "Ensaio fotográfico – 08", "collection": "Ensaio" },
+        { "src": "/images/web/corporativo/IMG_5180.jpg", "alt": "Ensaio corporativo – 01", "collection": "Corporativo", "watermark": true, "featuredOrder": 5 },
+        { "src": "/images/web/corporativo/IMG_7993.jpg", "alt": "Ensaio corporativo – 02", "collection": "Corporativo" },
+        { "src": "/images/web/corporativo/IMG_8103.jpg", "alt": "Ensaio corporativo – 03", "collection": "Corporativo" },
+        { "src": "/images/web/corporativo/IMG_5186.jpg", "alt": "Ensaio corporativo – 04", "collection": "Corporativo" },
+        { "src": "/images/web/corporativo/IMG_5181.jpg", "alt": "Ensaio corporativo – 05", "collection": "Corporativo" },
+        { "src": "/images/web/corporativo/IMG_5188.jpg", "alt": "Ensaio corporativo – 06", "collection": "Corporativo" },
+        { "src": "/images/web/corporativo/IMG_8108.jpg", "alt": "Ensaio corporativo – 07", "collection": "Corporativo" },
+        { "src": "/images/web/corporativo/IMG_5184.jpg", "alt": "Ensaio corporativo – 08", "collection": "Corporativo" },
+        { "src": "/images/web/corporativo/IMG_5192.jpg", "alt": "Ensaio corporativo – 09", "collection": "Corporativo" },
+        { "src": "/images/web/corporativo/IMG_8114.jpg", "alt": "Ensaio corporativo – 10", "collection": "Corporativo" },
+        { "src": "/images/web/corporativo/IMG_8044.jpg", "alt": "Ensaio corporativo – 11", "collection": "Corporativo" }
+      ]
+    },
+    {
+      "label": "Outros trabalhos",
+      "slug": "outros",
+      "description": "Projetos autorais e registros que não cabem em uma única etiqueta.",
+      "photos": [
+        { "src": "/images/web/barbearia/ICON-175.jpg", "alt": "Fotografia autoral de barbearia por Gabriel Campos", "collection": "Barbearia", "watermark": true, "featuredOrder": 4 },
+        { "src": "/images/web/barbearia/ICON-098.jpg", "alt": "Fotografia de barbearia – 02", "collection": "Barbearia" },
+        { "src": "/images/web/barbearia/ICON-076.jpg", "alt": "Fotografia de barbearia – 03", "collection": "Barbearia" },
+        { "src": "/images/web/barbearia/ICON-045.jpg", "alt": "Fotografia de barbearia – 04", "collection": "Barbearia" }
+      ]
+    }
+  ]
+}

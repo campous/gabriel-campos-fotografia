@@ -12,6 +12,7 @@
  * Eles não são publicados: só as variantes WebP chegam ao site.
  */
 import { promises as fs } from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import sharp from "sharp";
 
@@ -29,7 +30,7 @@ const WEBP_OPTIONS = {
   smartSubsample: true,
 };
 
-const IMAGE_RE = /\.(jpe?g|png)$/i;
+const IMAGE_RE = /\.(jpe?g|png|webp)$/i;
 
 async function walk(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -75,9 +76,12 @@ async function main() {
     const sourceStat = await fs.stat(file);
     sourceBytes += sourceStat.size;
 
-    const image = sharp(file, { failOn: "none" });
+    const source = await fs.readFile(file);
+    const version = createHash("sha256").update(source).digest("hex").slice(0, 12);
+    const image = sharp(source, { failOn: "none" });
     const meta = await image.metadata();
-    if (!meta.width || !meta.height) {
+    const { width: sourceWidth, height: sourceHeight } = meta.autoOrient;
+    if (!sourceWidth || !sourceHeight) {
       console.warn(`[imagens] ignorando (sem dimensões): ${rel}`);
       continue;
     }
@@ -85,18 +89,20 @@ async function main() {
     // Só gera larguras menores que a original, limitadas à maior largura útil.
     const maxTarget = TARGET_WIDTHS[TARGET_WIDTHS.length - 1];
     const widths = [...new Set(
-      [...TARGET_WIDTHS.filter((w) => w < meta.width), Math.min(meta.width, maxTarget)]
+      [...TARGET_WIDTHS.filter((w) => w < sourceWidth), Math.min(sourceWidth, maxTarget)]
     )].sort((a, b) => a - b);
 
     const outDir = path.join(OUTPUT_DIR, parsed.dir);
     await fs.mkdir(outDir, { recursive: true });
 
+    // Mantém os endereços dos JPGs já publicados. foto.png e foto.jpg não colidem.
+    const suffix = parsed.ext === ".jpg" ? ".webp" : `${parsed.ext}.webp`;
     for (const width of widths) {
-      const outFile = path.join(outDir, `${parsed.name}-${width}.webp`);
+      const outFile = path.join(outDir, `${parsed.name}-${width}${suffix}`);
       if (await isUpToDate(outFile, sourceStat.mtimeMs)) {
         skipped += 1;
       } else {
-        await sharp(file, { failOn: "none" })
+        await image.clone()
           .rotate()
           .resize({ width, withoutEnlargement: true })
           .webp(WEBP_OPTIONS)
@@ -108,14 +114,16 @@ async function main() {
     }
 
     manifest[`/images/web/${rel}`] = {
-      path: parsed.dir ? `${parsed.dir}/${parsed.name}` : parsed.name,
+      path: rel.slice(0, -parsed.ext.length).split("/").map(encodeURIComponent).join("/"),
+      suffix,
+      version,
       widths,
-      width: meta.width,
-      height: meta.height,
+      width: sourceWidth,
+      height: sourceHeight,
     };
   }
 
-  const manifestSource = `// Arquivo gerado automaticamente por scripts/optimize-images.mjs\n// Não edite à mão. Rode \`npm run images\` para regenerar.\n\nexport type ImageManifestEntry = {\n  path: string;\n  widths: number[];\n  width: number;\n  height: number;\n};\n\nexport const imageManifest: Record<string, ImageManifestEntry> = ${JSON.stringify(
+  const manifestSource = `// Arquivo gerado automaticamente por scripts/optimize-images.mjs\n// Não edite à mão. Rode \`npm run images\` para regenerar.\n\nexport type ImageManifestEntry = {\n  path: string;\n  suffix: string;\n  version: string;\n  widths: number[];\n  width: number;\n  height: number;\n};\n\nexport const imageManifest: Record<string, ImageManifestEntry> = ${JSON.stringify(
     manifest,
     null,
     2

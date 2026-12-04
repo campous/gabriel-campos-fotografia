@@ -29,8 +29,7 @@ componentes:
 | O que editar | Arquivo |
 | --- | --- |
 | WhatsApp, Instagram, e-mail, textos do hero/sobre, CTAs, redes | `src/config/site.ts` |
-| Fotografias, categorias, legendas e watermarks do portfólio | `src/data/portfolio.ts` |
-| Imagens em destaque (Histórias) | `src/data/featured.ts` |
+| Categorias, coleções, fotos, marcas d’água e destaques da página inicial | Pages CMS → **Portfólio** (`content/portfolio.json`) |
 | Serviços e mensagens de orçamento | `src/data/services.ts` |
 | Depoimentos | `src/data/testimonials.ts` |
 | Processo (Como funciona) | `src/config/site.ts` |
@@ -41,37 +40,23 @@ componentes:
 1. **Seu número de WhatsApp** — em `src/config/site.ts`, altere `whatsapp.number`
    (somente número com DDI: `5511999999999`) e `whatsapp.display`.
 2. **Instagram e e-mail** — mesmos campos em `src/config/site.ts`.
-3. **Adicionar fotografias** — coloque os arquivos originais em
-   `assets/masters/<categoria>/` (ficam fora do site e não são commitados) e
-   salve as versões web em `public/images/web/<categoria>/`. As versões web são
-   referenciadas em `src/data/portfolio.ts`:
 
-   ```ts
-   {
-     id: "ani-07",
-     src: "/images/web/aniversarios/07.jpg", // caminho da versão web
-     alt: "Descrição da fotografia",
-     title: "Legenda opcional exibida no lightbox",
-     cols: 1,   // 1 ou 2 colunas no desktop
-     rows: 2,   // 1 a 3 linhas no desktop
-     watermark: true, // aplica marca d'água discreta
-   }
-   ```
+### Editar o portfólio pelo navegador
 
-   Depois rode `npm run images` (ou apenas `npm run dev`/`npm run build`): as
-   variantes responsivas em WebP são geradas automaticamente em
-   `public/images/opt/` a partir das versões web.
+1. Acesse [o painel do site](https://gabrielcamposfotografia.com.br/admin) e entre
+   com a conta GitHub que administra o projeto. No primeiro acesso, se solicitado,
+   instale o aplicativo **Pages CMS** apenas no repositório `campous/gabriel-campos-fotografia`.
+2. Abra esse repositório, selecione a branch `master` e clique em **Portfólio**.
+3. Em **Categorias**, abra uma categoria ou adicione uma nova. O **Nome** aparece
+   no menu; o **Endereço** define o link (por exemplo, `ensaios` → `/portfolio/ensaios`).
+4. Em **Fotos**, selecione uma imagem da biblioteca ou envie um JPG, PNG ou WebP
+   e escreva a descrição. Use o mesmo nome em **Coleção** nas fotos de um mesmo
+   trabalho, como `Corporativo`. Arraste para reordenar: a primeira é a capa.
+5. Clique em **Save** para publicar. A Cloudflare atualiza o site depois do build.
 
-   O item é 100% editável: `cols`, `rows`, `mobileCols`, `mobileRows`, `title`,
-   `watermark` são opcionais. Para **remover** as imagens de demonstração
-   (Unsplash), basta apagar os itens existentes dos arrays.
-
-4. **Nova categoria de portfólio** — adicione o nome em `portfolioCategories` em
-   `src/data/portfolio.ts` e crie um array com as imagens. Nada mais muda.
-
-5. **Fotos de produção** — recomenda-se exportar WebP/JPEG comprimido (máx.
-   ~2000 px no lado maior, qualidade 75–80). O site nunca exibe arquivos
-   originais da câmera.
+Para tirar uma foto da galeria, remova o item da lista **Fotos**. Apagar ou
+renomear o arquivo na **Biblioteca de fotos** também afeta outros lugares que o usam.
+Envie versões para web: os arquivos da biblioteca ficam no repositório público.
 
 ## Performance e imagem
 
@@ -100,15 +85,5 @@ componentes:
 4. Em `src/config/site.ts`, `site.url` deve apontar para o domínio final — o
    campo alimenta sitemap, robots, canonical e Open Graph.
 
-### Fluxo para adicionar fotos
-
-1. Coloque a versão web em `assets/web/<categoria>/`.
-2. Referencie em `src/data/portfolio.ts`.
-3. `git commit` + `git push` — o Cloudflare gera as variantes WebP e publica.
-
-
-## Observações
-
-- As fotografias atuais são placeholders de demonstração (Unsplash) e devem ser
-  substituídas pelas fotos reais do fotógrafo.
-- Direitos autorais das imagens placeholder pertencem aos autores no Unsplash.
+Para a edição local, as imagens da biblioteca ficam em `assets/web/` e o portfólio
+em `content/portfolio.json`. O Pages CMS edita esses mesmos arquivos pelo navegador.

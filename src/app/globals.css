@@ -266,7 +266,7 @@ a, button, input, select, textarea {
   position: relative;
 }
 .field-label {
-  transition: color 0.3s ease, letter-spacing 0.4s var(--ease-out-expo);
+  transition: color 0.3s ease, letter-spacing 0.35s var(--ease-out-expo);
 }
 .field-group:focus-within .field-label {
   color: var(--color-ink);
@@ -289,8 +289,8 @@ a, button, input, select, textarea {
   font-size: 1rem;
   line-height: 1.5;
   transition:
-    border-color 0.35s ease,
-    background-size 0.55s var(--ease-out-expo);
+    border-color 0.3s ease,
+    background-size 0.5s var(--ease-out-expo);
 }
 .field::placeholder { color: #65635f; }
 .field:hover { border-color: #454547; }
@@ -321,7 +321,7 @@ select.field:focus {
   background-size: 100% 1px, 14px 14px;
 }
 .form-success {
-  animation: rise-in 0.8s var(--ease-out-expo) both;
+  animation: rise-in 0.75s var(--ease-out-expo) both;
 }
 
 /* Mobile menu */

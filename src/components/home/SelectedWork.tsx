@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { portfolioImages } from "@/data/portfolio";
 import { getCategoryBySlug } from "@/data/portfolio";
 import { Container } from "@/components/ui/Container";
@@ -11,11 +12,14 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowUpRight } from "@/components/icons";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const itemsPerView = 3;
 
 export function SelectedWork() {
   const items = portfolioImages;
   const containerRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const totalSlides = Math.ceil(items.length / itemsPerView);
 
@@ -25,7 +29,7 @@ export function SelectedWork() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % totalSlides);
-    }, 1000); // 1 segundo parado
+    }, 3000); // 3 segundos
 
     return () => clearInterval(interval);
   }, [totalSlides]);
@@ -42,11 +46,37 @@ export function SelectedWork() {
     });
   }, [currentIndex]);
 
+  // Initial entrance animations
+  useEffect(() => {
+    if (!sectionRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from("[data-carousel-heading]", {
+        opacity: 0,
+        y: 20,
+        duration: 0.8,
+        ease: "power3.out",
+      });
+
+      gsap.from("[data-carousel-items] > div", {
+        opacity: 0,
+        scale: 0.95,
+        duration: 0.8,
+        ease: "power2.out",
+        stagger: 0.1,
+        delay: 0.2,
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="bg-bg py-20 lg:py-28">
+    <section ref={sectionRef} className="bg-bg py-20 lg:py-28">
       <Container>
         <Reveal>
-          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div data-carousel-heading className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <SectionHeading
               eyebrow="Trabalhos selecionados"
               headline="Histórias registradas com sensibilidade."
@@ -73,6 +103,7 @@ export function SelectedWork() {
               <div
                 key={slideIndex}
                 className="flex gap-4 w-full flex-shrink-0"
+                data-carousel-items
                 style={{ width: `${100 / totalSlides}%` }}
               >
                 {Array.from({ length: itemsPerView }).map((_, itemIndex) => {
@@ -84,7 +115,7 @@ export function SelectedWork() {
                   return (
                     <div
                       key={`${slideIndex}-${itemIndex}`}
-                      className="relative flex-1 aspect-[4/5] overflow-hidden bg-surface group"
+                      className="relative flex-1 aspect-[3/4] overflow-hidden bg-surface group"
                     >
                       <Link
                         href={`/portfolio/${image.category}`}

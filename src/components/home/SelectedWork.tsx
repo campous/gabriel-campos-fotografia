@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
-import { featuredImages } from "@/data/featured";
+import { portfolioImages } from "@/data/portfolio";
 import { getCategoryBySlug } from "@/data/portfolio";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -14,7 +14,7 @@ import { ArrowUpRight } from "@/components/icons";
 const itemsPerView = 3;
 
 export function SelectedWork() {
-  const items = featuredImages;
+  const items = portfolioImages;
   const containerRef = useRef<HTMLDivElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const totalSlides = Math.ceil(items.length / itemsPerView);

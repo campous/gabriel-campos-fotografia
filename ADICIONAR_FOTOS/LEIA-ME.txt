@@ -1,0 +1,11 @@
+﻿Coloque aqui as fotos novas (JPG/PNG/WebP).
+
+Depois me diga no chat o que fazer, por exemplo:
+- Adicione essas fotos na categoria Casamentos, álbum Recepção
+- Crie a categoria Batizados
+- Troque a foto de capa de Ensaios
+- Remova a foto X do álbum Y
+- Publique as alterações
+
+Eu vou otimizar, organizar, atualizar o site e (quando você pedir) publicar na Cloudflare.
+

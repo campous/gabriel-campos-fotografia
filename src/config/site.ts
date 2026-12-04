@@ -102,15 +102,9 @@ export const site = {
   instagram: [
     {
       id: "principal",
-      handle: "@ocamposfoto",
-      url: "https://instagram.com/ocamposfoto",
-      hint: "Fotografia profissional",
-    },
-    {
-      id: "casual",
       handle: "@camposlens",
       url: "https://instagram.com/camposlens",
-      hint: "Fotos casuais e ensaios",
+      hint: "Fotografia profissional",
     },
   ],
 

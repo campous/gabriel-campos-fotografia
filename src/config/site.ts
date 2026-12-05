@@ -35,7 +35,7 @@ export const site = {
 
   hero: {
     name: "Gabriel Campos",
-    headline: "Muito além de fotografias, histórias que merecem ser lembradas.",
+    headline: "Fotografia com propósito.",
     support:
       "Fotógrafo dedicado a transformar momentos reais em memórias que permanecem.",
     primaryCta: "Conheça meu trabalho",

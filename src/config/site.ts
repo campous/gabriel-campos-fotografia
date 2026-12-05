@@ -47,15 +47,16 @@ export const site = {
 
   about: {
     eyebrow: "Sobre mim",
-    headline: "Quem está por trás da câmera.",
+    headline: "Prazer, sou Gabriel Campos.",
     /**
      * Texto editável. Ajuste com seus dados reais (cidade, início na
      * fotografia, tipos de trabalho) sem precisar mexer no restante da página.
      */
     paragraphs: [
-      "Meu trabalho nasce da observação. Antes de fotografar, busco entender o que aquele momento significa para quem está vivendo ele — e como você gostaria de se lembrar disso depois.",
-      "Prefiro acompanhar de perto, com discrição, sem interromper o que acontece. É nesse espaço entre o planejado e o espontâneo que as imagens mais verdadeiras aparecem.",
-      "Depois do registro, seleciono e trato cada foto com calma, para que a entrega tenha a mesma atenção que o dia.",
+      "Tenho 20 anos, sou sergipano, nascido em Nossa Senhora do Socorro, e apaixonado pela arte. Minha trajetória profissional começou no design gráfico, área na qual também atuo atualmente.",
+      "Em março de 2026, comecei a explorar um novo caminho: a fotografia. O que inicialmente surgiu como uma oportunidade de crescimento profissional acabou se tornando uma área pela qual desenvolvi uma grande paixão e na qual desejo construir minha carreira.",
+      "Acredito que fotografar vai muito além de registrar um momento. É sobre eternizar sentimentos, contar histórias e preservar memórias.",
+      "Estou construindo minha trajetória como fotógrafo através de novas experiências, aprendizados e da vontade constante de evoluir, sempre buscando entregar um trabalho que tenha significado para cada pessoa que passa pelas minhas lentes.",
     ],
     image: "/images/web/about.jpg",
     imageAlt: "Retrato de Gabriel Campos",

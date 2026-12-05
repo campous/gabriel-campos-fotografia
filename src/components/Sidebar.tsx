@@ -89,17 +89,30 @@ function SocialLinks() {
 export function Sidebar() {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const scrollYRef = useRef(0);
   const pathname = usePathname();
 
   useEffect(() => {
     if (!open) {
+      // Restaurar scroll (iOS fix)
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.left = "";
+      document.body.style.right = "";
       document.body.style.overflow = "";
+      window.scrollTo(0, scrollYRef.current);
       return;
     }
 
-    const previousOverflow = document.body.style.overflow;
+    // Travar scroll com suporte iOS Safari
+    scrollYRef.current = window.scrollY;
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollYRef.current}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
     document.body.style.overflow = "hidden";
-    const timer = window.setTimeout(() => closeRef.current?.focus(), 0);
+
+    const timer = window.setTimeout(() => closeRef.current?.focus(), 50);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
@@ -108,7 +121,6 @@ export function Sidebar() {
     return () => {
       window.clearTimeout(timer);
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previousOverflow;
     };
   }, [open]);
 

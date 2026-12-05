@@ -124,7 +124,7 @@ export function HomeAbout() {
   return (
     <section ref={sectionRef} className="bg-[#0a0a0a] py-20 lg:py-28">
       <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12 xl:gap-20">
           {/* Image with enhanced animations */}
           <div data-about-image className="lg:col-span-5">
             <Reveal variant="media">

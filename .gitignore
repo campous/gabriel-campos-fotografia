@@ -51,3 +51,10 @@ server.log
 *.tsbuildinfo
 next-env.d.ts
 
+test-results/
+tests/screenshots/
+tests/report/
+node_modules/
+out/
+.next/
+playwright-report/

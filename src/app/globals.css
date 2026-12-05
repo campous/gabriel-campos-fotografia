@@ -352,15 +352,17 @@ select.field:focus {
   animation: rise-in 0.75s var(--ease-out-expo) both;
 }
 
-/* Mobile menu with refined animations */
+/* Mobile menu — animação por transform (compositor thread, sem repaint) */
 .menu-overlay {
-  clip-path: circle(0% at calc(100% - 2.6rem) 2rem);
-  transition: clip-path 0.7s var(--ease-out-expo);
-  background: rgba(7, 7, 7, 0.98);
-  backdrop-filter: blur(12px);
+  transform: translateX(100%);
+  transition: transform 0.5s var(--ease-out-expo);
+  visibility: hidden;
+  background: #070707;
+  will-change: transform;
 }
 .menu-overlay[data-open="true"] {
-  clip-path: circle(150% at calc(100% - 2.6rem) 2rem);
+  transform: translateX(0);
+  visibility: visible;
 }
 .menu-link {
   opacity: 0;
@@ -373,7 +375,7 @@ select.field:focus {
 .menu-overlay[data-open="true"] .menu-link {
   opacity: 1;
   transform: none;
-  transition-delay: calc(var(--i, 0) * 60ms + 220ms);
+  transition-delay: calc(var(--i, 0) * 60ms + 180ms);
 }
 .menu-link:hover {
   color: rgba(244, 242, 237, 0.8);
@@ -431,6 +433,7 @@ select.field:focus {
   .menu-overlay,
   .menu-overlay[data-open="true"] {
     transition: none;
+    will-change: auto;
   }
   .menu-link,
   .menu-meta,

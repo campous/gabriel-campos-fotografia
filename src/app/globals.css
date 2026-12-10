@@ -183,7 +183,12 @@ a, button, input, select, textarea {
 }
 .reveal-media > * {
   clip-path: inset(100% 0 0 0);
-  transition: clip-path 1.25s cubic-bezier(0.77, 0, 0.18, 1);
+  /* Com a máscara fechada o navegador às vezes ainda pinta 1px da foto (uma
+     linha). Fica invisível até a máscara começar a abrir. */
+  opacity: 0;
+  transition:
+    clip-path 1.25s cubic-bezier(0.77, 0, 0.18, 1),
+    opacity 0.15s linear;
   transition-delay: inherit;
 }
 .reveal-media img {
@@ -192,6 +197,7 @@ a, button, input, select, textarea {
 }
 .reveal-media.is-visible > * {
   clip-path: inset(0 0 0 0);
+  opacity: 1;
 }
 .reveal-media.is-visible img {
   transform: none;

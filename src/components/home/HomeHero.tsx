@@ -57,6 +57,9 @@ export function HomeHero({ categories }: { categories: { slug: string; label: st
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+      // Com a máscara fechada o navegador às vezes pinta 1px da foto (uma linha):
+      // as fotos ficam invisíveis até a máscara começar a abrir.
+      gsap.set("[data-hero-mask]", { autoAlpha: 0 });
       // Cada foto abre por uma máscara, em ritmos diferentes, como cópias saindo do papel.
       tl.fromTo(
         "[data-hero-mask='main']",
@@ -78,6 +81,9 @@ export function HomeHero({ categories }: { categories: { slug: string; label: st
           { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "expo.inOut" },
           0.9
         )
+        .set("[data-hero-mask='main']", { autoAlpha: 1 }, 0.08)
+        .set("[data-hero-mask='second']", { autoAlpha: 1 }, 0.63)
+        .set("[data-hero-mask='detail']", { autoAlpha: 1 }, 0.98)
         .from("[data-hero-line='1'] [data-hero-char]", { yPercent: 115, duration: 1.2, stagger: 0.05 }, 0.45)
         .from("[data-hero-line='2'] [data-hero-char]", { yPercent: 115, duration: 1.2, stagger: 0.05 }, 0.7)
         .from("[data-hero-script]", { opacity: 0, x: -24, duration: 1.4 }, 1.3)
@@ -151,7 +157,7 @@ export function HomeHero({ categories }: { categories: { slug: string; label: st
           </figure>
 
           <figure
-            className="absolute -bottom-12 right-0 w-[46%] sm:w-[38%] lg:-bottom-24 lg:right-[-4%] lg:w-[42%]"
+            className="absolute -bottom-28 right-0 w-[34%] sm:-bottom-12 sm:w-[38%] lg:-bottom-24 lg:right-[-4%] lg:w-[42%]"
             data-hero-depth="second"
           >
             <div className="relative aspect-[3/4] overflow-hidden bg-surface" data-hero-mask="second">
@@ -171,7 +177,7 @@ export function HomeHero({ categories }: { categories: { slug: string; label: st
         </div>
 
         {/* Texto curto, links e detalhe */}
-        <div className="relative col-span-12 mt-28 grid grid-cols-12 gap-x-4 lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:mt-12 lg:gap-x-6">
+        <div className="relative col-span-12 mt-36 sm:mt-28 grid grid-cols-12 gap-x-4 lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:mt-12 lg:gap-x-6">
           <div className="col-span-12 sm:col-span-7 lg:pl-14" data-hero-fade>
             <p className="max-w-[26rem] text-[16px] leading-[1.7] text-white/80">
               {site.hero.support}{" "}

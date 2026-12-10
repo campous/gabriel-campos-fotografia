@@ -33,7 +33,7 @@ test.describe("Home — carrossel", () => {
     await page.waitForLoadState("networkidle");
 
     // Rolar até a seção do carrossel
-    const section = page.locator("text=Histórias registradas com sensibilidade").first();
+    const section = page.locator("text=Trabalhos recentes").first();
     await section.scrollIntoViewIfNeeded();
     await page.waitForTimeout(800);
 
@@ -65,7 +65,7 @@ test.describe("Home — carrossel", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
 
-    const section = page.locator("text=Histórias registradas com sensibilidade").first();
+    const section = page.locator("text=Trabalhos recentes").first();
     await section.scrollIntoViewIfNeeded();
 
     // Acompanhar 3 ciclos (cada ciclo = 18 slides * 3s = 54s é longo;

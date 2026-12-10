@@ -3,8 +3,8 @@ export const site = {
     name: "Gabriel Campos",
     suffix: "Fotografia",
     fullName: "Gabriel Campos Fotografia",
-    tagline: "Muito além de fotografias, histórias que merecem ser lembradas.",
-    footerTagline: "Fotografia que transforma momentos em memória.",
+    tagline: "Fotógrafo em Sergipe.",
+    footerTagline: "Fotógrafo em Nossa Senhora do Socorro, Sergipe. Atendo casamentos, aniversários e ensaios.",
   },
 
   url: "https://gabrielcamposfotografia.com.br",
@@ -12,7 +12,7 @@ export const site = {
   seo: {
     title: "Gabriel Campos Fotografia | Fotografia Profissional",
     description:
-      "Fotografia profissional para casamentos, aniversários, ensaios e eventos. Cobertura com sensibilidade artística e atenção aos detalhes. Fale com Gabriel Campos.",
+      "Gabriel Campos, fotógrafo em Nossa Senhora do Socorro, Sergipe. Casamentos, aniversários, ensaios e eventos. Veja o portfólio e peça um orçamento pelo WhatsApp.",
     keywords: [
       "fotografo",
       "fotografia profissional",
@@ -35,30 +35,30 @@ export const site = {
 
   hero: {
     name: "Gabriel Campos",
-    headline: "Fotografia com propósito.",
+    headline: "Fotógrafo em Sergipe.",
     support:
-      "Fotógrafo dedicado a transformar momentos reais em memórias que permanecem.",
-    primaryCta: "Conheça meu trabalho",
-    secondaryCta: "Solicite um orçamento",
+      "Fotógrafo em Nossa Senhora do Socorro, Sergipe. Registro",
+    primaryCta: "Ver trabalhos",
+    secondaryCta: "Pedir orçamento",
     /** Espaço preparado para foto pessoal do Gabriel (hero). */
-    image: "/images/web/hero/hero.jpg",
+    image: "/images/web/gabriel-campos-cor.jpg",
     imageAlt: "Gabriel Campos, fotógrafo",
   },
 
   about: {
     eyebrow: "Sobre mim",
-    headline: "Prazer, sou Gabriel Campos.",
+    headline: "Prazer, Gabriel.",
     /**
      * Texto editável. Ajuste com seus dados reais (cidade, início na
      * fotografia, tipos de trabalho) sem precisar mexer no restante da página.
      */
     paragraphs: [
-      "Tenho 20 anos, sou sergipano, nascido em Nossa Senhora do Socorro, e apaixonado pela arte. Minha trajetória profissional começou no design gráfico, área na qual também atuo atualmente.",
-      "Em março de 2026, comecei a explorar um novo caminho: a fotografia. O que inicialmente surgiu como uma oportunidade de crescimento profissional acabou se tornando uma área pela qual desenvolvi uma grande paixão e na qual desejo construir minha carreira.",
-      "Acredito que fotografar vai muito além de registrar um momento. É sobre eternizar sentimentos, contar histórias e preservar memórias.",
-      "Estou construindo minha trajetória como fotógrafo através de novas experiências, aprendizados e da vontade constante de evoluir, sempre buscando entregar um trabalho que tenha significado para cada pessoa que passa pelas minhas lentes.",
+      "Tenho 20 anos, sou sergipano, nascido em Nossa Senhora do Socorro, e apaixonado pela arte. Minha trajetória profissional começou no design gráfico, área em que também atuo hoje.",
+      "Em março de 2026 comecei a explorar um novo caminho: a fotografia. Meu início foi na fotografia esportiva, e o que surgiu como uma oportunidade de crescer virou paixão e a carreira que quero construir.",
+      "O que mais me prende numa foto são as pessoas: o abraço que ninguém combinou, a risada no meio da foto posada, o detalhe que passa rápido.",
+      "Ainda estou no começo, e isso aparece no cuidado com cada trabalho. Cada ensaio e cada festa me ensinam alguma coisa que levo para o próximo.",
     ],
-    image: "/images/web/about.jpg",
+    image: "/images/web/gabriel-campos-cor.jpg",
     imageAlt: "Retrato de Gabriel Campos",
     cta: {
       label: "Solicitar orçamento",
@@ -68,23 +68,23 @@ export const site = {
 
   portfolio: {
     eyebrow: "Portfólio",
-    headline: "Histórias registradas com sensibilidade.",
+    headline: "Portfólio",
     support:
-      "Escolha uma categoria para explorar as galerias. Cada imagem abre em tamanho ampliado.",
+      "Escolha uma categoria. Clique em qualquer foto para ver em tela cheia.",
   },
 
   services: {
     eyebrow: "Serviços",
-    headline: "Como posso registrar o seu momento.",
+    headline: "O que eu fotografo",
     support:
-      "Cada serviço é pensado com cuidado. Escolha o que faz sentido para você e peça um orçamento.",
+      "Cada trabalho tem um orçamento próprio. Me conte o que você precisa e eu respondo com valores e disponibilidade.",
   },
 
   contact: {
     eyebrow: "Contato",
-    headline: "Vamos conversar sobre o seu momento?",
+    headline: "Vamos conversar.",
     support:
-      "Preencha o formulário com os detalhes e eu respondo pelo WhatsApp com atenção ao que você precisa.",
+      "Preencha o formulário com a data, o local e o tipo de trabalho. A mensagem abre pronta no WhatsApp.",
   },
 
   whatsapp: {

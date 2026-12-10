@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight } from "@/components/icons";
+import { ArrowRight, ArrowUpRight } from "@/components/icons";
 
-type Variant = "primary" | "light" | "outline" | "outlineLight" | "ghost";
+type Variant = "primary" | "light" | "outline" | "outlineLight" | "ghost" | "dark" | "outlineDark";
 
 const styles: Record<Variant, string> = {
   primary: "btn-primary",
@@ -10,12 +10,26 @@ const styles: Record<Variant, string> = {
   outline: "btn-outline",
   outlineLight: "btn-outline",
   ghost: "btn-ghost link-line",
+  dark: "btn-dark",
+  outlineDark: "btn-outline-dark",
 };
+
+/** Círculo com a seta que troca de lugar no hover (ver .btn-icon no CSS). */
+export function BtnIcon({ external = false }: { external?: boolean }) {
+  const Icon = external ? ArrowUpRight : ArrowRight;
+  return (
+    <span className="btn-icon" aria-hidden="true">
+      <Icon className="btn-arrow" />
+      <Icon className="btn-arrow btn-arrow-in" />
+    </span>
+  );
+}
 
 type CtaProps = {
   href: string;
   children: ReactNode;
   variant?: Variant;
+  /** Mantido por compatibilidade: todo botão (menos ghost) já leva o círculo com seta. */
   withArrow?: boolean;
   className?: string;
   target?: string;
@@ -26,12 +40,12 @@ export function Cta({
   href,
   children,
   variant = "primary",
-  withArrow = false,
   className = "",
   target,
   rel,
 }: CtaProps) {
-  const classes = `btn group ${styles[variant]} ${className}`;
+  const ghost = variant === "ghost";
+  const classes = `btn ${ghost ? "" : "btn-has-icon"} ${styles[variant]} ${className}`;
   const external =
     href.startsWith("http") ||
     href.startsWith("mailto:") ||
@@ -40,10 +54,8 @@ export function Cta({
 
   const content = (
     <>
-      {children}
-      {withArrow ? (
-        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-      ) : null}
+      <span>{children}</span>
+      {ghost ? null : <BtnIcon external={target === "_blank"} />}
     </>
   );
 

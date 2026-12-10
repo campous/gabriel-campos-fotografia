@@ -1,10 +1,8 @@
 export const serviceOptions = [
   "Casamento",
   "Aniversários",
-  "Ensaio individual",
+  "Ensaio fotográfico",
   "Ensaio de casal",
-  "Ensaio familiar",
-  "Evento corporativo",
   "Outros",
 ] as const;
 

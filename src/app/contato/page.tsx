@@ -26,7 +26,8 @@ export default function ContactPage() {
       <main>
         <PageHero
           eyebrow="Contato"
-          title="Vamos conversar sobre o seu momento?"
+          title="Vamos conversar."
+          italicFrom={1}
           description={site.contact.support}
         />
 
@@ -36,14 +37,14 @@ export default function ContactPage() {
               <Reveal className="lg:col-span-7">
                 <div className="mb-10 flex items-end justify-between gap-6 border-b border-line pb-6">
                   <div>
-                    <p className="text-[9px] font-medium uppercase tracking-[0.28em] text-white/35">
+                    <p className="text-[13px] font-medium text-white/35">
                       Formulário de orçamento
                     </p>
-                    <h2 className="mt-3 font-display text-[clamp(1.6rem,3vw,2.2rem)] font-medium tracking-[-0.035em] text-ink">
+                    <h2 className="mt-3 font-display text-[clamp(1.6rem,3vw,2.2rem)] tracking-[-0.01em] text-ink">
                       Conte os detalhes do seu evento.
                     </h2>
                   </div>
-                  <span className="hidden text-[9px] uppercase tracking-[0.18em] text-white/25 sm:block">
+                  <span className="hidden text-[13px] text-white/45 sm:block">
                     * obrigatório
                   </span>
                 </div>
@@ -54,7 +55,7 @@ export default function ContactPage() {
                 <Reveal>
                   <div className="space-y-10">
                     <div>
-                      <p className="text-[9px] font-medium uppercase tracking-[0.28em] text-white/35">
+                      <p className="text-[13px] font-medium text-white/35">
                         Prefere falar direto?
                       </p>
                       <a
@@ -67,19 +68,19 @@ export default function ContactPage() {
                           <WhatsAppIcon className="h-5 w-5" />
                         </span>
                         <span className="flex-1">
-                          <span className="block text-[9px] uppercase tracking-[0.18em] text-white/30">
+                          <span className="block text-[13px] text-white/50">
                             WhatsApp
                           </span>
                           <span className="mt-1 block text-[13px] text-white/80">
                             {site.whatsapp.display}
                           </span>
                         </span>
-                        <ArrowUpRight className="h-4 w-4 text-white/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+                        <ArrowUpRight className="h-4 w-4 text-white/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
                       </a>
                     </div>
 
                     <div className="border-t border-white/[0.09] pt-6">
-                      <p className="text-[9px] font-medium uppercase tracking-[0.28em] text-white/35">
+                      <p className="text-[13px] font-medium text-white/35">
                         Instagram
                       </p>
                       <div className="mt-4 space-y-4">
@@ -91,9 +92,9 @@ export default function ContactPage() {
                             rel="noopener noreferrer"
                             className="group flex items-center gap-3 text-[12px] text-white/60 transition-colors hover:text-white"
                           >
-                            <InstagramIcon className="h-4 w-4 text-white/30 transition-colors group-hover:text-white" />
+                            <InstagramIcon className="h-4 w-4 text-white/50 transition-colors group-hover:text-white" />
                             <span>{ig.handle}</span>
-                            <span className="ml-auto text-[9px] uppercase tracking-[0.14em] text-white/25">
+                            <span className="ml-auto text-[13px] text-white/45">
                               {ig.hint}
                             </span>
                           </a>
@@ -102,20 +103,20 @@ export default function ContactPage() {
                     </div>
 
                     <div className="border-t border-white/[0.09] pt-6">
-                      <p className="text-[9px] font-medium uppercase tracking-[0.28em] text-white/35">
+                      <p className="text-[13px] font-medium text-white/35">
                         E-mail
                       </p>
                       <a
                         href={site.email.mailto}
                         className="link-line group mt-4 inline-flex w-fit items-center gap-3 text-[12px] text-white/60 transition-colors hover:text-white"
                       >
-                        <MailIcon className="h-4 w-4 text-white/30 transition-colors group-hover:text-white" />
+                        <MailIcon className="h-4 w-4 text-white/50 transition-colors group-hover:text-white" />
                         {site.email.address}
                       </a>
                     </div>
 
                     <div className="border-t border-white/[0.09] pt-6">
-                      <p className="text-[9px] font-medium uppercase tracking-[0.28em] text-white/35">
+                      <p className="text-[13px] font-medium text-white/35">
                         Atendimento
                       </p>
                       <p className="mt-4 text-[12px] leading-[1.85] text-white/45">

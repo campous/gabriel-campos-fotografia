@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { Parallax } from "@/components/Parallax";
+import { EdArrow } from "@/components/ui/EdArrow";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -36,7 +39,7 @@ export async function generateMetadata({
   const category = getCategoryBySlug(slug);
   if (!category) return {};
   return {
-    title: `Portfólio · ${category.label}`,
+    title: `Portfólio de ${category.label.toLowerCase()}`,
     description: category.description,
     alternates: { canonical: `/portfolio/${category.slug}` },
   };
@@ -46,7 +49,7 @@ function CategoryNav({ activeSlug }: { activeSlug: string }) {
   return (
     <nav
       aria-label="Categorias do portfólio"
-      className="sticky top-16 z-30 border-b border-line bg-[#070707]/92 backdrop-blur-md lg:top-0"
+      className="sticky top-16 z-30 border-b border-line bg-[#0a2230]/92 backdrop-blur-md lg:top-20"
     >
       <Container>
         <div className="flex gap-7 overflow-x-auto py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -57,7 +60,7 @@ function CategoryNav({ activeSlug }: { activeSlug: string }) {
                 key={category.slug}
                 href={`/portfolio/${category.slug}`}
                 aria-current={active ? "page" : undefined}
-                className={`relative shrink-0 py-1 text-[9px] font-medium uppercase tracking-[0.22em] transition-colors duration-300 ${
+                className={`relative shrink-0 py-1 text-[13px] font-medium transition-colors duration-300 ${
                   active ? "text-white" : "text-white/35 hover:text-white/75"
                 }`}
               >
@@ -95,22 +98,35 @@ export default async function PortfolioCategoryPage({
     <>
       <main>
         <PageHero
-          eyebrow={`Portfólio · ${category.label}`}
+          eyebrow="Portfólio"
           title={category.label}
+          italicFrom={1}
           description={category.description}
           backHref="/portfolio"
           backLabel="Voltar ao portfólio"
           aside={
-            <p className="mb-5 flex items-baseline gap-2 text-dim">
-              <span className="font-display text-4xl leading-none text-ink">
-                {String(images.length).padStart(2, "0")}
-              </span>
-              <span className="text-[9px] uppercase tracking-[0.22em]">
-                {images.length === 1 ? "foto" : "fotos"}
-              </span>
+            <p className="ed-label mb-5 text-white/55">
+              {images.length} {images.length === 1 ? "foto" : "fotos"}
             </p>
           }
         />
+
+        {images[0] ? (
+          <Reveal variant="media">
+            <div className="relative h-[72svh] min-h-[420px] overflow-hidden bg-surface lg:h-[88svh]">
+              <Parallax strength={12}>
+                <Image
+                  src={images[0].src}
+                  alt={images[0].alt}
+                  fill
+                  priority
+                  sizes="100vw"
+                  className="object-cover"
+                />
+              </Parallax>
+            </div>
+          </Reveal>
+        ) : null}
 
         <CategoryNav activeSlug={category.slug} />
 
@@ -124,27 +140,24 @@ export default async function PortfolioCategoryPage({
                   trabalhos ou fale comigo sobre o seu projeto.
                 </p>
                 <div className="mt-8 flex justify-center">
-                  <Cta href="/contato" variant="outline" withArrow>
-                    Solicitar orçamento
+                  <Cta href="/contato" variant="outline">
+                    Pedir orçamento
                   </Cta>
                 </div>
               </div>
             ) : (
               <div className="space-y-16 lg:space-y-20">
-                {groups.map((group, groupIndex) => (
+                {groups.map((group) => (
                   <div key={group.name}>
                     {showCollection ? (
                       <Reveal>
                         <div className="mb-7 flex items-end justify-between gap-6 border-b border-line pb-5">
                           <div>
-                            <p className="text-[9px] font-medium uppercase tracking-[0.26em] text-white/30">
-                              {String(groupIndex + 1).padStart(2, "0")}
-                            </p>
-                            <h2 className="mt-2 font-display text-[clamp(1.9rem,3.5vw,2.8rem)] font-medium tracking-[-0.04em] text-ink">
+                            <h2 className="ed-title ed-italic text-[clamp(2.2rem,4vw,3.4rem)] text-ink">
                               {group.name}
                             </h2>
                           </div>
-                          <p className="text-[9px] uppercase tracking-[0.2em] text-white/30">
+                          <p className="text-[13px] text-white/50">
                             {group.images.length}{" "}
                             {group.images.length === 1 ? "foto" : "fotos"}
                           </p>
@@ -158,13 +171,14 @@ export default async function PortfolioCategoryPage({
               </div>
             )}
 
-            <div className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-line pt-8 sm:flex-row sm:items-center">
-              <p className="max-w-md font-display text-[clamp(1.4rem,2.4vw,1.9rem)] leading-[1.2] tracking-[-0.03em] text-white/65">
-                Gostou do que viu? Vamos conversar sobre o seu momento.
+            <div className="mt-24 flex flex-col items-start justify-between gap-8 border-t border-line pt-10 sm:flex-row sm:items-end">
+              <p className="ed-title ed-caps text-[clamp(2.6rem,5.5vw,4.8rem)] text-ink">
+                Tem uma data <span className="ed-italic text-rock">marcada?</span>
               </p>
-              <Cta href="/contato" withArrow>
-                Solicitar orçamento
-              </Cta>
+              <Link href="/contato" className="ed-link text-white">
+                Pedir orçamento
+                <EdArrow />
+              </Link>
             </div>
           </Container>
         </section>

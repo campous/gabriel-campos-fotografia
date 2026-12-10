@@ -5,56 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { site } from "@/config/site";
 import { InstagramIcon, MenuIcon, CloseIcon, WhatsAppIcon } from "@/components/icons";
+import { BrandMark } from "@/components/BrandLogo";
 import { whatsappLink } from "@/lib/whatsapp";
-
-function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
-  const pathname = usePathname();
-
-  return (
-    <nav aria-label="Navegação principal" className="flex flex-col">
-      {site.nav.map((item, index) => {
-        const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            onClick={onNavigate}
-            aria-current={active ? "page" : undefined}
-            className="group flex items-baseline gap-3 py-[11px]"
-          >
-            <span
-              aria-hidden="true"
-              className={`w-5 text-[9px] font-medium tracking-[0.18em] transition-colors duration-300 ${
-                active ? "text-white/60" : "text-white/25 group-hover:text-white/45"
-              }`}
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <span
-              className={`relative font-display text-[18px] leading-none tracking-[-0.01em] transition-colors duration-300 ${
-                active ? "text-white" : "text-white/45 group-hover:text-white"
-              }`}
-            >
-              {item.label}
-              <span
-                aria-hidden="true"
-                className={`absolute -bottom-1.5 left-0 h-px bg-white transition-[width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                  active ? "w-full" : "w-0 group-hover:w-full"
-                }`}
-              />
-            </span>
-            {active ? (
-              <span
-                aria-hidden="true"
-                className="ml-auto h-1 w-1 rounded-full bg-white/70"
-              />
-            ) : null}
-          </Link>
-        );
-      })}
-    </nav>
-  );
-}
 
 function SocialLinks() {
   return (
@@ -66,7 +18,7 @@ function SocialLinks() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Instagram ${ig.handle}`}
-          className="group flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-white/45 transition-colors hover:text-white"
+          className="group flex items-center gap-2 text-[13px] text-white/45 transition-colors hover:text-white"
         >
           <InstagramIcon className="h-4 w-4" />
           <span className="link-line">Instagram</span>
@@ -77,7 +29,7 @@ function SocialLinks() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`WhatsApp ${site.whatsapp.display}`}
-        className="group flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-white/45 transition-colors hover:text-white"
+        className="group flex items-center gap-2 text-[13px] text-white/45 transition-colors hover:text-white"
       >
         <WhatsAppIcon className="h-4 w-4" />
         <span className="link-line">WhatsApp</span>
@@ -91,6 +43,14 @@ export function Sidebar() {
   const closeRef = useRef<HTMLButtonElement>(null);
   const scrollYRef = useRef(0);
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) {
@@ -126,77 +86,68 @@ export function Sidebar() {
 
   return (
     <>
-      <aside
-        className="fixed inset-y-0 left-0 z-40 hidden w-[280px] flex-col justify-between bg-[#090909] px-9 py-10 lg:flex"
-        style={{ viewTransitionName: "site-sidebar" }}
+      {/* Menu no topo: semitransparente sobre o hero, mais denso depois de rolar */}
+      <header
+        className={`site-header fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color] duration-500 ${
+          scrolled
+            ? "border-white/[0.08] bg-abyss/95"
+            : "border-white/[0.06] bg-abyss/25"
+        }`}
+        style={{ viewTransitionName: "site-header" }}
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-px bg-gradient-to-b from-transparent via-white/10 to-transparent"
-        />
-
-        <div>
-          <Link
-            href="/"
-            className="group inline-flex flex-col"
-            aria-label="Gabriel Campos Fotografia — início"
-          >
-            <span className="font-display text-[25px] leading-[0.95] font-medium tracking-[-0.035em] text-white">
-              Gabriel
-              <br />
-              Campos
-            </span>
-            <span className="mt-4 flex items-center gap-2 text-[9px] font-medium uppercase tracking-[0.34em] text-white/35 transition-colors group-hover:text-white/65">
-              <span aria-hidden="true" className="h-px w-4 bg-white/30" />
-              Fotografia
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8 lg:h-20 lg:px-12">
+          <Link href="/" className="group flex items-center gap-3" aria-label="Gabriel Campos Fotografia — início">
+            <BrandMark className="h-9 w-auto text-cream transition-colors duration-500 group-hover:text-rock lg:h-11" />
+            <span className="flex flex-col">
+              <span className="text-[13px] leading-none font-medium uppercase tracking-[0.22em] text-white lg:text-[14px]">
+                Gabriel Campos
+              </span>
+              <span className="mt-1.5 text-[8px] uppercase tracking-[0.42em] text-rock">
+                Fotógrafo
+              </span>
             </span>
           </Link>
 
-          <div className="mt-[72px]">
-            <p className="mb-5 text-[9px] font-medium uppercase tracking-[0.3em] text-white/25">
-              Navegação
-            </p>
-            <NavLinks />
+          <nav aria-label="Navegação principal" className="hidden items-center gap-9 lg:flex">
+            {site.nav.map((item) => {
+              const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`link-line text-[13px] tracking-[0.02em] transition-colors duration-300 ${
+                    active ? "text-white" : "text-white/60 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Link
+              href="/contato"
+              className="btn btn-outline !px-4 !py-2.5 text-[13px] max-lg:!hidden"
+            >
+              Pedir orçamento
+            </Link>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label="Abrir menu"
+              aria-expanded={open}
+              className="p-2 text-white lg:hidden"
+            >
+              <MenuIcon className="h-6 w-6" />
+            </button>
           </div>
         </div>
-
-        <div className="space-y-6">
-          <SocialLinks />
-          <div className="flex items-center justify-between border-t border-white/[0.08] pt-5 text-[9px] uppercase tracking-[0.2em] text-white/30">
-            <span className="flex items-center gap-2">
-              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#7f9b6b]" />
-              Sergipe · Brasil
-            </span>
-            <span>© {new Date().getFullYear()}</span>
-          </div>
-        </div>
-      </aside>
-
-      <header
-        className="fixed inset-x-0 top-0 z-40 flex h-16 items-center justify-between border-b border-white/[0.08] bg-[#070707]/85 px-5 backdrop-blur-md lg:hidden"
-        style={{ viewTransitionName: "site-mobile-header" }}
-      >
-        <Link href="/" className="flex flex-col" aria-label="Voltar ao início">
-          <span className="font-display text-[19px] leading-none font-medium tracking-[-0.03em] text-white">
-            Gabriel Campos
-          </span>
-          <span className="mt-1.5 text-[8px] uppercase tracking-[0.32em] text-white/40">
-            Fotografia
-          </span>
-        </Link>
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label="Abrir menu"
-          aria-expanded={open}
-          className="p-2 text-white"
-        >
-          <MenuIcon className="h-6 w-6" />
-        </button>
       </header>
 
       <div
-        className={`menu-overlay fixed inset-0 z-[90] bg-[#070707] lg:hidden ${
+        className={`menu-overlay fixed inset-0 z-[90] bg-[#0a2230] lg:hidden ${
           open ? "" : "pointer-events-none"
         }`}
         data-open={open}
@@ -207,9 +158,7 @@ export function Sidebar() {
         inert={!open}
       >
         <div className="flex h-16 items-center justify-between border-b border-white/[0.08] px-5">
-          <span className="font-display text-[19px] font-medium tracking-[-0.03em] text-white">
-            Gabriel Campos
-          </span>
+          <BrandMark className="h-9 w-auto text-cream" />
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -221,7 +170,10 @@ export function Sidebar() {
           </button>
         </div>
 
-        <div className="flex h-[calc(100%-4rem)] flex-col justify-between overflow-y-auto px-6 pb-8 pt-10">
+        <div
+          data-lenis-prevent
+          className="flex h-[calc(100%-4rem)] flex-col justify-between overflow-y-auto px-6 pb-8 pt-10"
+        >
           <nav aria-label="Navegação principal" className="flex flex-col">
             {site.nav.map((item, index) => {
               const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -234,21 +186,12 @@ export function Sidebar() {
                   className="menu-link group flex items-baseline gap-4 border-b border-white/[0.07] py-5"
                   style={{ "--i": index } as CSSProperties}
                 >
-                  <span className="w-6 text-[10px] font-medium tracking-[0.18em] text-white/25">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   <span
-                    className={`font-display text-[clamp(2rem,9vw,2.8rem)] leading-none font-medium tracking-[-0.035em] transition-colors ${
+                    className={`font-display text-[clamp(2rem,9vw,2.8rem)] leading-none tracking-[-0.01em] transition-colors ${
                       active ? "text-white" : "text-white/55"
                     }`}
                   >
                     {item.label}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="ml-auto text-[11px] text-white/30 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  >
-                    ↗
                   </span>
                 </Link>
               );
@@ -257,8 +200,8 @@ export function Sidebar() {
 
           <div className="menu-meta mt-12 space-y-6">
             <SocialLinks />
-            <p className="text-[9px] uppercase tracking-[0.22em] text-white/30">
-              Sergipe · Brasil — © {new Date().getFullYear()}
+            <p className="text-[13px] text-white/50">
+              Sergipe, Brasil — © {new Date().getFullYear()}
             </p>
           </div>
         </div>

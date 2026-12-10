@@ -1,28 +1,34 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import { Montserrat } from "next/font/google";
+import { Instrument_Serif, Manrope, Mrs_Saint_Delafield } from "next/font/google";
 import "./globals.css";
 import { site } from "@/config/site";
 import { Sidebar } from "@/components/Sidebar";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { SiteProtection } from "@/components/SiteProtection";
 
-const clash = localFont({
-  src: [
-    { path: "./fonts/clash-grotesk-400.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/clash-grotesk-500.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/clash-grotesk-600.woff2", weight: "600", style: "normal" },
-  ],
-  variable: "--font-clash",
+// Instrument Serif (OFL) nos títulos, com caixa alta e itálico;
+// Mrs Saint Delafield (OFL) na assinatura e em detalhes manuscritos;
+// Manrope (OFL) no texto corrido.
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
   display: "swap",
-  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
-  preload: true,
 });
 
-const montserrat = Montserrat({
+const signature = Mrs_Saint_Delafield({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-montserrat",
+  weight: "400",
+  variable: "--font-signature",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -59,7 +65,7 @@ export const metadata: Metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#070707",
+  themeColor: "#0a2230",
 };
 
 const jsonLd = {
@@ -104,8 +110,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${montserrat.variable} ${clash.variable}`}>
-      <body className="site-shell antialiased">
+    <html lang="pt-BR" className={`${instrument.variable} ${signature.variable} ${manrope.variable}`}>
+      <body className="site-shell grain antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -114,6 +120,7 @@ export default function RootLayout({
         <Sidebar />
         <div className="page-main">{children}</div>
         <WhatsAppFloat />
+        <SmoothScroll />
       </body>
     </html>
   );

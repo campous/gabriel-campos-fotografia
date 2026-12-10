@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { whatsappLink } from "@/lib/whatsapp";
 import { serviceOptions } from "@/data/budget";
-import { ArrowUpRight, WhatsAppIcon } from "@/components/icons";
+import { BtnIcon } from "@/components/ui/Cta";
 
 type FormState = {
   name: string;
@@ -82,10 +82,10 @@ export function BudgetForm() {
   if (sent) {
     return (
       <div className="form-success py-3" aria-live="polite">
-        <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-dim">
+        <p className="text-[13px] font-medium text-dim">
           Pedido preparado
         </p>
-        <h2 className="mt-5 font-display text-[clamp(2rem,4vw,2.8rem)] leading-[1.02] font-medium tracking-[-0.025em] text-ink">
+        <h2 className="mt-5 font-display text-[clamp(2rem,4vw,2.8rem)] leading-[1.02] tracking-[-0.01em] text-ink">
           Agora é só enviar
           <br />
           no WhatsApp.
@@ -94,15 +94,15 @@ export function BudgetForm() {
           Abrimos o WhatsApp em outra aba com a sua mensagem pronta. Se a janela
           não abrir, use o botão abaixo.
         </p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <a
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary"
+            className="btn btn-has-icon btn-primary"
           >
-            <WhatsAppIcon className="h-4 w-4" />
-            Abrir WhatsApp
+            <span>Abrir WhatsApp</span>
+            <BtnIcon external />
           </a>
           <button
             type="button"
@@ -195,9 +195,9 @@ export function BudgetForm() {
         <p className="max-w-xs text-[11px] leading-relaxed text-dim">
           Ao enviar, o WhatsApp abre com a mensagem pronta. Você decide se envia.
         </p>
-        <button type="submit" className="btn btn-primary group">
-          Solicitar orçamento
-          <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <button type="submit" className="btn btn-has-icon btn-primary">
+          <span>Solicitar orçamento</span>
+          <BtnIcon external />
         </button>
       </div>
     </form>
@@ -223,10 +223,10 @@ function Field({
     <div className={`field-group ${className}`}>
       <label
         htmlFor={htmlFor}
-        className="field-label mb-1 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.22em] text-white/50"
+        className="field-label mb-1 flex items-center gap-2 text-[13px] font-medium text-white/50"
       >
         {label}
-        {required ? <span className="text-white/25">*</span> : null}
+        {required ? <span className="text-white/45">*</span> : null}
       </label>
       {children}
       {error ? (

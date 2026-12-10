@@ -10,8 +10,8 @@ export default function Home() {
     <>
       <main>
         <HomeHero categories={portfolioCategories.map(({ slug, label }) => ({ slug, label }))} />
-        <SelectedWork />
         <HomeAbout />
+        <SelectedWork />
         <CtaBand />
       </main>
       <Footer />

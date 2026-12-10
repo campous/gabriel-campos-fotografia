@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { site } from "@/config/site";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -7,6 +8,23 @@ import { WhatsAppIcon } from "@/components/icons";
 
 export function WhatsAppFloat() {
   const waUrl = whatsappLink(site.whatsapp.messages.geral);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
+
+  // No celular a barra some ao rolar para baixo (mais espaço para as fotos)
+  // e volta assim que a pessoa rola para cima.
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastY.current;
+      if (Math.abs(delta) > 6) {
+        setHidden(delta > 0 && y > 240);
+        lastY.current = y;
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <>
@@ -14,31 +32,34 @@ export function WhatsAppFloat() {
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Falar com Gabriel no WhatsApp — ${site.whatsapp.display}`}
-        className="group fixed bottom-7 right-6 z-[60] hidden h-12 w-12 items-center justify-center border border-white/15 bg-[#25D366] text-white shadow-[0_12px_36px_rgba(0,0,0,0.5)] transition-transform duration-300 hover:-translate-y-1 md:flex"
+        aria-label={`Falar com Gabriel no WhatsApp: ${site.whatsapp.display}`}
+        className="wa-float group fixed bottom-7 right-7 z-[60] hidden h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-[#ffffff] md:flex"
       >
-        <WhatsAppIcon className="h-6 w-6" />
-        <span className="pointer-events-none absolute bottom-[calc(100%+12px)] right-0 whitespace-nowrap border border-white/10 bg-[#111112] px-3 py-2 text-[9px] font-medium uppercase tracking-[0.18em] text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          Falar com Gabriel
+        <WhatsAppIcon className="relative h-6 w-6" />
+        <span className="pointer-events-none absolute right-[calc(100%+12px)] top-1/2 -translate-y-1/2 translate-x-2 whitespace-nowrap bg-cream px-4 py-2 text-[13px] font-medium text-abyss opacity-0 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0 group-hover:opacity-100">
+          Fale comigo
         </span>
       </a>
 
-      <div className="fixed inset-x-0 bottom-0 z-[60] border-t border-white/10 bg-[#090909]/95 backdrop-blur-md md:hidden">
-        <div className="flex items-stretch pb-[env(safe-area-inset-bottom)]">
+      <div
+        className={`fixed inset-x-0 bottom-0 z-[60] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
+          hidden ? "pointer-events-none translate-y-[140%] opacity-0" : ""
+        }`}
+      >
+        <div className="flex items-stretch gap-px border-t border-white/10 bg-white/10 pb-[env(safe-area-inset-bottom)]">
           <Link
             href="/contato"
-            className="flex flex-1 items-center justify-center py-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80"
+            className="flex h-14 flex-1 items-center justify-center bg-abyss text-[14px] font-medium text-white transition-colors active:bg-venice"
           >
-            Orçamento
+            Pedir orçamento
           </Link>
-          <span aria-hidden="true" className="my-3 w-px bg-white/10" />
           <a
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-1 items-center justify-center gap-2 bg-[#25D366] py-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-white"
+            className="flex h-14 items-center justify-center gap-2 bg-abyss px-6 text-[14px] font-medium text-white transition-colors active:bg-venice"
           >
-            <WhatsAppIcon className="h-4 w-4" />
+            <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
             WhatsApp
           </a>
         </div>

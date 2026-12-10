@@ -1,39 +1,44 @@
 import type { ReactNode } from "react";
-import { Eyebrow } from "./Eyebrow";
+import { SplitTitle } from "./SplitTitle";
 
+/**
+ * Título de seção editorial: caixa alta serifada, com as últimas palavras em
+ * itálico quando `italicFrom` é informado. A prop `eyebrow` continua aceita,
+ * mas não é exibida.
+ */
 export function SectionHeading({
-  eyebrow,
   headline,
   support,
   dark = false,
   align = "left",
   children,
   headlineId,
+  italicFrom,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   headline: string;
   support?: string;
   dark?: boolean;
   align?: "left" | "center";
   children?: ReactNode;
   headlineId?: string;
+  italicFrom?: number;
 }) {
   const centered = align === "center";
   return (
     <div className={centered ? "flex flex-col items-center text-center" : ""}>
-      <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
-      <h2
+      <SplitTitle
         id={headlineId}
-        className={`mt-5 max-w-3xl font-display text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[0.98] font-medium tracking-[-0.045em] ${
-          dark ? "text-white" : "text-ink"
+        text={headline}
+        italicFrom={italicFrom}
+        className={`ed-title ed-caps max-w-4xl text-[clamp(3rem,7vw,6.5rem)] ${
+          dark ? "text-abyss" : "text-ink"
         } ${centered ? "mx-auto" : ""}`}
-      >
-        {headline}
-      </h2>
+      />
       {support ? (
         <p
-          className={`mt-5 max-w-xl text-[13px] leading-[1.85] ${
-            dark ? "text-white/60" : "text-muted"
+          className={`mt-6 max-w-xl text-[16px] leading-[1.7] ${
+            dark ? "text-abyss/75" : "text-white/70"
           } ${centered ? "mx-auto" : ""}`}
         >
           {support}

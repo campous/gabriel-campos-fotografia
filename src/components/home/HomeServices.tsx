@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowUpRight } from "@/components/icons";
 
-const featuredIds = ["casamento", "aniversarios", "ensaio-individual"];
+const featuredIds = ["casamento", "aniversarios", "ensaio-fotografico"];
 const featured = featuredIds
   .map((id) => services.find((service) => service.id === id))
   .filter((service): service is NonNullable<typeof service> => Boolean(service));
@@ -53,7 +53,7 @@ export function HomeServices() {
                 </div>
                 <div className="mt-5 flex items-start justify-between gap-4 border-t border-white/[0.08] pt-4">
                   <div>
-                    <h3 className="font-display text-[22px] font-medium tracking-[-0.02em] text-ink">
+                    <h3 className="font-display text-[22px] tracking-[-0.01em] text-ink">
                       {service.title}
                     </h3>
                     <p className="mt-2 max-w-xs text-[12px] leading-relaxed text-white/45">

@@ -4,10 +4,48 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { site } from "@/config/site";
-import { Cta } from "@/components/ui/Cta";
-import { Parallax } from "@/components/Parallax";
-import { ArrowUpRight } from "@/components/icons";
+import { EdArrow } from "@/components/ui/EdArrow";
+
+gsap.registerPlugin(ScrollTrigger);
+
+/** Fotos do próprio portfólio que abrem o site (todas em assets/web). */
+const heroPhotos = {
+  main: {
+    src: "/images/web/casamento/01072026-IMG_2600.jpg",
+    alt: "Noivos rindo abraçados no dia do casamento",
+    caption: "Casamento",
+  },
+  second: {
+    src: "/images/web/ensaios/WhatsApp-Image-2026-09-12-at-124303.jpg",
+    alt: "Retrato entre folhagens em ensaio fotográfico",
+    caption: "Ensaio",
+  },
+  detail: {
+    src: "/images/web/casamento/11.png",
+    alt: "Mãos dos noivos com as alianças, em preto e branco",
+  },
+};
+
+const categoryNames: Record<string, string> = {
+  casamentos: "casamentos",
+  aniversarios: "aniversários",
+  ensaios: "ensaios",
+};
+
+/** Quebra uma palavra em letras para a entrada do nome. */
+function Letters({ word }: { word: string }) {
+  return (
+    <span aria-hidden="true" className="inline-block whitespace-nowrap">
+      {word.split("").map((char, index) => (
+        <span key={index} className="inline-block" data-hero-char>
+          {char}
+        </span>
+      ))}
+    </span>
+  );
+}
 
 export function HomeHero({ categories }: { categories: { slug: string; label: string }[] }) {
   const root = useRef<HTMLElement>(null);
@@ -18,130 +56,160 @@ export function HomeHero({ categories }: { categories: { slug: string; label: st
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
-      gsap.from("[data-hero-line]", {
-        yPercent: 115,
-        duration: 1.2,
-        ease: "power4.out",
-        stagger: 0.11,
-      });
-      gsap.from("[data-hero-fade]", {
-        opacity: 0,
-        y: 20,
-        duration: 0.9,
-        delay: 0.4,
-        stagger: 0.08,
-        ease: "power3.out",
-      });
-      gsap.from("[data-hero-image]", {
-        opacity: 0,
-        scale: 1.04,
-        duration: 1.6,
-        ease: "power2.out",
-      });
+      const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+      // Cada foto abre por uma máscara, em ritmos diferentes, como cópias saindo do papel.
+      tl.fromTo(
+        "[data-hero-mask='main']",
+        { clipPath: "inset(100% 0% 0% 0%)" },
+        { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "expo.inOut" },
+        0
+      )
+        .from("[data-hero-mask='main'] img", { scale: 1.25, duration: 2.4 }, 0)
+        .fromTo(
+          "[data-hero-mask='second']",
+          { clipPath: "inset(0% 0% 0% 100%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut" },
+          0.55
+        )
+        .from("[data-hero-mask='second'] img", { scale: 1.3, duration: 2 }, 0.55)
+        .fromTo(
+          "[data-hero-mask='detail']",
+          { clipPath: "inset(0% 0% 100% 0%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "expo.inOut" },
+          0.9
+        )
+        .from("[data-hero-line='1'] [data-hero-char]", { yPercent: 115, duration: 1.2, stagger: 0.05 }, 0.45)
+        .from("[data-hero-line='2'] [data-hero-char]", { yPercent: 115, duration: 1.2, stagger: 0.05 }, 0.7)
+        .from("[data-hero-script]", { opacity: 0, x: -24, duration: 1.4 }, 1.3)
+        .from("[data-hero-fade]", { opacity: 0, y: 16, duration: 1, stagger: 0.08 }, 1.1);
+
+      // Na rolagem, cada camada anda numa velocidade: profundidade de revista folheada.
+      const layers: [string, number][] = [
+        ["[data-hero-depth='second']", -90],
+        ["[data-hero-depth='detail']", -170],
+        ["[data-hero-depth='title']", -50],
+      ];
+      for (const [selector, distance] of layers) {
+        gsap.to(selector, {
+          y: distance,
+          ease: "none",
+          scrollTrigger: { trigger: element, start: "top top", end: "bottom top", scrub: 0.8 },
+        });
+      }
     }, element);
 
     return () => ctx.revert();
   }, []);
 
+  const linked = categories.filter((category) => categoryNames[category.slug]);
+
   return (
-    <section ref={root} className="relative bg-bg">
-      <div className="grid min-h-[100svh] lg:grid-cols-[1.04fr_0.96fr]">
-        <div className="flex flex-col justify-between px-5 pb-12 pt-28 sm:px-8 lg:px-16 lg:pb-12 lg:pt-24 xl:px-20">
-          <div className="flex items-start justify-between gap-6" data-hero-fade>
-            <p className="flex items-center gap-3 text-[9px] font-medium uppercase tracking-[0.34em] text-white/40">
-              <span aria-hidden="true" className="inline-block h-px w-8 bg-white/25" />
-              Fotografia autoral
-            </p>
-            <p className="hidden text-right text-[9px] uppercase leading-relaxed tracking-[0.24em] text-white/30 sm:block">
-              Sergipe · Brasil
-            </p>
-          </div>
-
-          <div className="my-16 lg:my-10">
-            <h1 className="font-display text-[clamp(3.8rem,8.4vw,6.4rem)] leading-[0.86] font-medium tracking-[-0.055em] text-ink">
-              <span className="block overflow-hidden pb-1">
-                <span className="block" data-hero-line>
-                  Gabriel
-                </span>
-              </span>
-              <span className="block overflow-hidden pb-1">
-                <span className="block text-white/35" data-hero-line>
-                  Campos
-                </span>
-              </span>
-            </h1>
-
-            <div className="mt-10 max-w-[31rem] space-y-5" data-hero-fade>
-              <p className="font-display text-[clamp(1.35rem,2.1vw,1.75rem)] leading-[1.2] tracking-[-0.02em] text-white/85">
-                {site.hero.headline}
-              </p>
-              <p className="max-w-[26rem] text-[13px] leading-[1.8] text-muted">
-                {site.hero.support}
-              </p>
-            </div>
-
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center" data-hero-fade>
-              <Cta href="/portfolio" withArrow>
-                {site.hero.primaryCta}
-              </Cta>
-              <Cta href="/contato" variant="outline">
-                {site.hero.secondaryCta}
-              </Cta>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2" data-hero-fade>
-            {categories.map((category, index) => (
-              <span key={category.slug} className="flex items-center gap-4">
-                <Link
-                  href={`/portfolio/${category.slug}`}
-                  className="text-[9px] font-medium uppercase tracking-[0.2em] text-white/35 transition-colors duration-300 hover:text-white"
-                >
-                  {category.label}
-                </Link>
-                {index < categories.length - 1 ? (
-                  <span aria-hidden="true" className="h-3 w-px bg-white/15" />
-                ) : null}
-              </span>
-            ))}
-          </div>
+    <section ref={root} className="relative overflow-hidden bg-bg pb-24 pt-24 lg:pb-32 lg:pt-28">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-12 gap-x-4 px-5 sm:px-8 lg:gap-x-6 lg:px-12">
+        {/* Nome: no celular vem primeiro; no desktop ocupa a coluna da direita */}
+        <div className="col-span-12 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:pt-6" data-hero-depth="title">
+          <h1 aria-label={site.hero.name} className="ed-title text-center text-ink lg:text-left">
+            <span
+              className="ed-caps block overflow-hidden pb-[0.04em] text-[clamp(4.4rem,18vw,11.5rem)]"
+              data-hero-line="1"
+            >
+              <Letters word="Gabriel" />
+            </span>
+            <span
+              className="ed-italic block overflow-hidden pb-[0.12em] text-[clamp(4.4rem,18vw,11.5rem)] text-rock lg:pl-[20%]"
+              data-hero-line="2"
+            >
+              <Letters word="Campos" />
+            </span>
+          </h1>
+          <p
+            aria-hidden="true"
+            className="ed-script -mt-4 -rotate-[6deg] text-center lg:ml-[6%] lg:text-left text-[clamp(2.8rem,9vw,4.6rem)] text-white/90 lg:-mt-8"
+            data-hero-script
+          >
+            fotógrafo
+          </p>
         </div>
 
-        <div className="relative min-h-[62svh] overflow-hidden bg-surface lg:min-h-full">
-          <div className="absolute inset-0" data-hero-image>
-            <Parallax strength={8}>
+        {/* Composição de fotos sobrepostas */}
+        <div className="relative col-span-12 mt-8 lg:col-span-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0">
+          <figure className="relative mx-auto w-[74%] sm:mx-0 sm:w-[68%] lg:w-[82%]">
+            <div className="relative aspect-[4/5] overflow-hidden bg-surface" data-hero-mask="main">
               <Image
-                src={site.hero.image}
-                alt={site.hero.imageAlt}
+                src={heroPhotos.main.src}
+                alt={heroPhotos.main.alt}
                 fill
                 priority
-                sizes="(max-width: 1023px) 100vw, 48vw"
+                sizes="(max-width: 639px) 74vw, (max-width: 1023px) 68vw, 42vw"
                 quality={85}
                 className="object-cover object-[50%_30%]"
               />
-            </Parallax>
-          </div>
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#070707]/80 via-transparent to-[#070707]/10"
-          />
-          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-6 sm:p-8 lg:p-10">
-            <div>
-              <p className="text-[9px] uppercase tracking-[0.28em] text-white/50">
-                Retrato do fotógrafo
-              </p>
-              <p className="mt-2 font-display text-lg font-medium tracking-[-0.02em] text-white/85">
-                Gabriel Campos
-              </p>
             </div>
-            <Link
-              href="/sobre"
-              aria-label="Sobre Gabriel Campos"
-              className="group flex h-11 w-11 shrink-0 items-center justify-center border border-white/20 text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-black"
-            >
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </Link>
+            <figcaption className="ed-label mt-3 text-white/55" data-hero-fade>
+              {heroPhotos.main.caption}
+            </figcaption>
+          </figure>
+
+          <figure
+            className="absolute -bottom-12 right-0 w-[46%] sm:w-[38%] lg:-bottom-24 lg:right-[-4%] lg:w-[42%]"
+            data-hero-depth="second"
+          >
+            <div className="relative aspect-[3/4] overflow-hidden bg-surface" data-hero-mask="second">
+              <Image
+                src={heroPhotos.second.src}
+                alt={heroPhotos.second.alt}
+                fill
+                sizes="(max-width: 1023px) 46vw, 20vw"
+                quality={82}
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="ed-label mt-3 text-right text-white/55" data-hero-fade>
+              {heroPhotos.second.caption}
+            </figcaption>
+          </figure>
+        </div>
+
+        {/* Texto curto, links e detalhe */}
+        <div className="relative col-span-12 mt-28 grid grid-cols-12 gap-x-4 lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:mt-12 lg:gap-x-6">
+          <div className="col-span-12 sm:col-span-7 lg:pl-14" data-hero-fade>
+            <p className="max-w-[26rem] text-[16px] leading-[1.7] text-white/80">
+              {site.hero.support}{" "}
+              {linked.map((category, index) => (
+                <span key={category.slug}>
+                  <Link
+                    href={`/portfolio/${category.slug}`}
+                    className="text-white underline decoration-white/30 underline-offset-[5px] transition-colors duration-300 hover:decoration-rock"
+                  >
+                    {categoryNames[category.slug]}
+                  </Link>
+                  {index < linked.length - 2 ? ", " : index === linked.length - 2 ? " e " : "."}
+                </span>
+              ))}
+            </p>
+            <div className="mt-9 flex flex-col items-start gap-5">
+              <Link href="/portfolio" className="ed-link text-white">
+                {site.hero.primaryCta}
+                <EdArrow />
+              </Link>
+              <Link href="/contato" className="ed-link text-white/70 hover:text-white">
+                {site.hero.secondaryCta}
+                <EdArrow />
+              </Link>
+            </div>
           </div>
+
+          <figure className="col-span-5 col-start-8 hidden sm:block lg:-mt-20" data-hero-depth="detail">
+            <div className="relative aspect-[4/5] overflow-hidden bg-surface" data-hero-mask="detail">
+              <Image
+                src={heroPhotos.detail.src}
+                alt={heroPhotos.detail.alt}
+                fill
+                sizes="18vw"
+                className="object-cover"
+              />
+            </div>
+          </figure>
         </div>
       </div>
     </section>

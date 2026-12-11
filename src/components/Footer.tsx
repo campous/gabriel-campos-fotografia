@@ -70,6 +70,11 @@ export function Footer() {
         <div className="mt-14 flex flex-col gap-3 border-t border-white/[0.08] pt-7 text-[13px] text-white/50 md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {site.brand.fullName}
+            <span className="mx-2 text-white/25" aria-hidden="true">·</span>
+            <span className="whitespace-nowrap">
+              {site.legal.name} · CNPJ{" "}
+              <span className="tabular-nums">{site.legal.cnpj}</span>
+            </span>
           </p>
           <p>Sergipe, Brasil</p>
         </div>

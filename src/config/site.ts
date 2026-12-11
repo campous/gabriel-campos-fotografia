@@ -7,6 +7,12 @@ export const site = {
     footerTagline: "Fotógrafo em Nossa Senhora do Socorro, Sergipe. Atendo casamentos, aniversários e ensaios.",
   },
 
+  // Identificação comercial (MEI). Sem endereço nem CPF no site.
+  legal: {
+    name: "Gabriel Campos de Lima",
+    cnpj: "69.299.247/0001-57",
+  },
+
   url: "https://gabrielcamposfotografia.com.br",
 
   seo: {
